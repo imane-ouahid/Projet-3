@@ -4,119 +4,109 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
+import "./App.css";
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <header className="navbar">
+        <div className="brand">
+          <img src="/logo.png" alt="RichCook" className="logo" />
+          <span>RichCook</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        <nav>
+          <a href="#accueil">Accueil</a>
+          <a href="#recettes">Recettes</a>
+          <a href="#cuisines">Mes cuisines</a>
+          <button className="btn-secondary">Connexion</button>
+        </nav>
+      </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <main>
+        <section className="hero" id="accueil">
+          <div className="hero-text">
+            <span className="badge">Cuisine mieux, gaspille moins</span>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <h1>
+              Cuisinez avec
+              <span> ce que vous avez déjà.</span>
+            </h1>
+
+            <p>
+              RichCook vous aide à gérer vos ingrédients, partager une cuisine
+              avec vos proches et découvrir des recettes adaptées à votre
+              inventaire.
+            </p>
+
+            <div className="hero-buttons">
+              <button className="btn-primary">Commencer</button>
+              <button className="btn-outline">Découvrir les recettes</button>
+            </div>
+          </div>
+
+          <div className="hero-card">
+            <h3>Dans votre cuisine</h3>
+
+            <div className="ingredients">
+              <div className="ingredient">
+                <span>🍅</span>
+                <p>Tomates</p>
+                <strong>4</strong>
+              </div>
+
+              <div className="ingredient">
+                <span>🥚</span>
+                <p>Œufs</p>
+                <strong>6</strong>
+              </div>
+
+              <div className="ingredient">
+                <span>🧀</span>
+                <p>Fromage</p>
+                <strong>250 g</strong>
+              </div>
+            </div>
+
+            <div className="suggestion">
+              <small>Recette suggérée</small>
+              <h4>Omelette aux tomates</h4>
+              <p>Vous avez déjà presque tous les ingrédients.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="features">
+          <div className="feature-card">
+            <div className="icon green">🥬</div>
+            <h3>Gérez vos ingrédients</h3>
+            <p>
+              Gardez facilement un œil sur les aliments disponibles dans votre
+              cuisine.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon yellow">🍝</div>
+            <h3>Trouvez des recettes</h3>
+            <p>
+              Découvrez des idées de repas selon les ingrédients que vous avez
+              déjà.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon red">👥</div>
+            <h3>Cuisinez ensemble</h3>
+            <p>
+              Partagez une cuisine avec vos amis, votre famille ou vos
+              colocataires.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
