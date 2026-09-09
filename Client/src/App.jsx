@@ -11,7 +11,7 @@ function App() {
     <div className="app">
       <header className="navbar">
         <div className="brand">
-          <img src="/logo.png" alt="RichCook" className="logo" />
+          <img src="/bonLogo.png" alt="RichCook" className="logo" />
           <span>RichCook</span>
         </div>
 
