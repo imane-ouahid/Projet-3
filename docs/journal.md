@@ -4,7 +4,7 @@ Membres de l’équipe : Imane, emmanuella, lestyna,
 
 ---
 
-## Bloc 1 — jeudi 20 août 2026
+## Bloc 1 — mercredi 26 août 2026
 
 - **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
 - **Avancé** : énoncé de la soumission lu en classe ; équipe formée ; premières
@@ -15,7 +15,7 @@ interaction entre utilisateurs).
 
 
 
-## Bloc 2 — lundi 24 août 2026
+## Bloc 2 — vendredi 28 août 2026
 
 - **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
 - **Avancé** : pistes comparées : gérer les ingrédients
@@ -31,9 +31,9 @@ produit.
 
 
 
-## Bloc 3 — jeudi 27 août 2026
+## Bloc 3 — mercredi 2 septembre 2026
 
-- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : imane.
+- **Présences** : imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune
 - **Avancé** : point de contrôle 1. Argumentaire de 5 minutes : le problème
 (gaspillage, « je ne sais pas quoi cuisiner »), les personnes (utilisateur
 solo et membre d’une cuisine partagée), les grandes fonctionnalités
@@ -46,22 +46,26 @@ planification, collaboration temps réel, partage social.
 
 
 
-## Bloc 4 — lundi 31 août 2026
+## Bloc 4 — vendredi 4 septembre 2026
 
-- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : Imane, lestyna
-- **Avancé** : 
+- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : Imane
+- **Avancé** :  début de la vision et du backlog (épiques + récits)
 - **Blocage** : 
 - **Décisions** : 
 
 
 
-## Bloc 5 — jeudi 3 septembre 2026
+## Bloc 5 — mercredi 8 septembre 2026
 
+- **Présences** : lestyna, `[Nom 1]` — absences : Imane, lestyna
+- **Avancé** :  revue du backlog et de la conception (cuisines, inventaire, événements temps réel).
+- **Blocage** : 
+- **Décisions** : 
+
+
+
+## Bloc 6 — vendredi 11 septembre 2026
 - **Présences** : lestyna, `[Nom 1]` — absences : Imane, emmanuella
-- **Avancé** : 
+- **Avancé** : 05-equipe.md, 06-risques.md, journal, maquettes.
 - **Blocage** : 
 - **Décisions** : 
-
-
-
-## Bloc 6 — 
