@@ -1,0 +1,67 @@
+# Journal de bord — RichCook
+
+Membres de l’équipe : Imane, emmanuella, lestyna, 
+
+---
+
+## Bloc 1 — jeudi 20 août 2026
+
+- **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
+- **Avancé** : énoncé de la soumission lu en classe ; équipe formée ; premières
+pistes de sujet discutées (application utile au quotidien, avec une vraie
+interaction entre utilisateurs).
+- **Blocage** : aucun sujet arrêté.
+- **Décisions** : 
+
+
+
+## Bloc 2 — lundi 24 août 2026
+
+- **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
+- **Avancé** : pistes comparées : gérer les ingrédients
+d’une cuisine, trouver des recettes avec ce qu’on a, et surtout partager
+une cuisine entre colocataires / famille / amis. Le temps réel envisagé
+est la mise à jour de l’inventaire.
+- **Blocage** : hésitation entre une appli « recettes personnelles » (trop
+CRUD) et une appli collaborative (plus risquée).
+- **Décisions** : retenir RichCook pour le point de contrôle 1. Le cœur du
+pitch = cuisine partagée + inventaire en direct + concurrence sur les
+quantités. Les photos de plats restent une dimension sociale, pas le
+produit.
+
+
+
+## Bloc 3 — jeudi 27 août 2026
+
+- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : imane.
+- **Avancé** : point de contrôle 1. Argumentaire de 5 minutes : le problème
+(gaspillage, « je ne sais pas quoi cuisiner »), les personnes (utilisateur
+solo et membre d’une cuisine partagée), les grandes fonctionnalités
+(cuisines, inventaire, recettes, temps réel, partage), la fonctionnalité
+temps réel (inventaire collaboratif).
+- **Blocage** :
+- **Décisions** : sujet RichCook retenu par l’équipe. Les 4 à 6 capacités
+(futures épiques) sont : comptes, cuisines, inventaire, recettes /
+planification, collaboration temps réel, partage social.
+
+
+
+## Bloc 4 — lundi 31 août 2026
+
+- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : Imane, lestyna
+- **Avancé** : 
+- **Blocage** : 
+- **Décisions** : 
+
+
+
+## Bloc 5 — jeudi 3 septembre 2026
+
+- **Présences** : lestyna, `[Nom 1]` — absences : Imane, emmanuella
+- **Avancé** : 
+- **Blocage** : 
+- **Décisions** : 
+
+
+
+## Bloc 6 — 
