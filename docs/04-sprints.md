@@ -128,7 +128,7 @@ Pour notre équipe de **4 personnes**, cela représente:
 
 En prévoyant une marge d'environ **20 %** pour les réunions, les imprévus et les corrections, la capacité réelle est estimée à **85 heures-personnes**.
 
-Le Sprint 1 planifié pour **24 points de récit**.
+Le Sprint 1 est planifié pour **24 points de récit**.
 
 ---
 
@@ -138,7 +138,7 @@ Le Sprint 1 planifié pour **24 points de récit**.
 | :-----: | -------- | :----: |
 | Sprint 1 | Version Alpha : Socle de l'application et gestion des cuisines| 24 |
 | Sprint 2 | Version Bêta : Authentification, rôles et temps réel| 29 |
-| Sprint 3 | Version finale : Concurrence, repas et déploiement| 34 |
+| Sprint 3 | Version finale : Concurrence et déploiement| 34 |
 
 **Total : 87 points**
 
