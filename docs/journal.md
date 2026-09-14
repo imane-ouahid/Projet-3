@@ -48,7 +48,7 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 4 — vendredi 4 septembre 2026
 
-- **Présences** : Emmanuella, lestyna, Moussa — absences : Imane
+- **Présences** : Emmanuella, lestyna — absences : Imane, Moussa
 - **Avancé** :  début de la vision et du backlog (épiques + récits)
 - **Blocage** : 
 - **Décisions** : 
