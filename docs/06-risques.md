@@ -1,9 +1,5 @@
 # Risques — RichCook
 
-Trois à cinq risques propres à RichCook. « Manquer de temps » n’en est pas un :
-chaque entrée ci-dessous vise un point où le projet peut vraiment casser, avec
-un signal observable et une mesure concrète.
-
 ## R1 — Le temps réel de l’inventaire ne fonctionne pas de bout en bout
 
 Le cœur de RichCook, ce n’est pas une liste d’ingrédients : c’est de voir
