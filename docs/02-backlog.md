@@ -2,35 +2,41 @@
 
 ## 1. Epics
 
-1. **Utilisateurs et authentification**
-   - Création de compte
-   - Connexion
-   - Gestion des rôles et permissions
+### 1. Utilisateurs et authentification
 
-2. **Cuisines**
-   - Cuisine personnelle
-   - Création de cuisines partagées
-   - Invitation et gestion des membres
+- Création de compte
+- Connexion
+- Gestion des rôles et permissions
 
-3. **Inventaire et ingrédients**
-   - Ajouter un ingrédient
-   - Modifier un ingrédient
-   - Supprimer un ingrédient
-   - Gérer les quantités
+### 2. Cuisines
 
-4. **Recettes et planification**
-   - Trouver des recettes selon les ingrédients disponibles
-   - Consulter une recette
-   - Planifier des repas
+- Cuisine personnelle
+- Création de cuisines partagées
+- Invitation et gestion des membres
 
-5. **Collaboration en temps réel**
-   - Voir les modifications de l'inventaire sans actualiser la page
-   - Voir quels membres sont présents ou en ligne
-   - Gérer correctement les modifications simultanées
+### 3. Inventaire et ingrédients
 
-6. **Partage social**
-   - Publier une photo d'un plat préparé
-   - Voir les publications liées aux cuisines
+- Ajouter un ingrédient
+- Modifier un ingrédient
+- Supprimer un ingrédient
+- Gérer les quantités
+
+### 4. Recettes et planification
+
+- Trouver des recettes selon les ingrédients disponibles
+- Consulter une recette
+- Planifier des repas
+
+### 5. Collaboration en temps réel
+
+- Voir les modifications de l'inventaire sans actualiser la page
+- Voir quels membres sont présents ou en ligne
+- Gérer correctement les modifications simultanées
+
+### 6. Partage social
+
+- Publier une photo d'un plat préparé
+- Voir les publications liées aux cuisines
 
 
 # 2. User Stories
@@ -156,14 +162,51 @@ afin de voir ce que les autres membres ont préparé.
 
 # 3. Priorités, estimations et sprints
 
-Nous utilisons la méthode **MoSCoW** pour les priorités :
+Nous utilisons la méthode **MoSCoW** pour définir les priorités :
 
-- **Must** : indispensable au produit.
-- **Should** : important, mais non indispensable à la première version.
-- **Could** : souhaitable si le temps le permet.
-- **Won't** : volontairement exclu de la version actuelle.
+- **Must** : fonctionnalité indispensable au fonctionnement de RichCook.
+- **Should** : fonctionnalité importante, mais qui peut être réalisée après
+  les fonctions essentielles.
+- **Could** : fonctionnalité intéressante si le temps le permet.
+- **Won't** : fonctionnalité qui ne sera pas développée dans la version actuelle.
 
-à faire ensemble
+Pour les estimations, nous utilisons des **Story Points** avec les valeurs
+1, 2, 3, 5 et 8.
+
+- **1 point** : très petite tâche.
+- **2 points** : petite tâche.
+- **3 points** : tâche de difficulté moyenne.
+- **5 points** : tâche plus complexe.
+- **8 points** : tâche complexe avec plusieurs éléments à développer ou à tester.
+
+| ID | User Story | Priorité | Points | Sprint |
+|---|---|---|---:|---|
+| US-01 | Créer un compte | Must | 5 | Sprint 2 |
+| US-02 | Se connecter | Must | 5 | Sprint 2 |
+| US-03 | Gérer les permissions d'une cuisine | Must | 5 | Sprint 2 |
+| US-04 | Créer une cuisine personnelle | Must | 3 | Sprint 1 |
+| US-05 | Créer une cuisine partagée | Must | 5 | Sprint 1 |
+| US-06 | Rejoindre une cuisine | Must | 5 | Sprint 2 |
+| US-07 | Gérer les membres d'une cuisine | Must | 5 | Sprint 2 |
+| US-08 | Ajouter un ingrédient | Must | 3 | Sprint 1 |
+| US-09 | Modifier un ingrédient | Must | 3 | Sprint 1 |
+| US-10 | Supprimer un ingrédient | Must | 2 | Sprint 1 |
+| US-11 | Gérer les quantités | Must | 3 | Sprint 1 |
+| US-12 | Rechercher des recettes selon les ingrédients disponibles | Must | 8 | Sprint 3 |
+| US-13 | Consulter une recette | Must | 3 | Sprint 1 |
+| US-14 | Planifier un repas | Should | 5 | Sprint 3 |
+| US-15 | Voir les modifications de l'inventaire en temps réel | Must | 8 | Sprint 2 |
+| US-16 | Voir la présence des membres | Should | 5 | Sprint 3 |
+| US-17 | Gérer les modifications simultanées | Must | 8 | Sprint 3 |
+| US-18 | Publier une photo d'un plat | Could | 5 | Sprint 3 |
+| US-19 | Voir les publications | Could | 3 | Sprint 3 |
+
+Les estimations représentent la difficulté relative des fonctionnalités et
+non un nombre d'heures de travail.
+
+Elles pourront être ajustées par l'équipe pendant le développement si une
+fonctionnalité s'avère plus simple ou plus complexe que prévu.
+
 
 # 4. Ordre des fonctionnalités Must
 
@@ -195,6 +238,7 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - La cuisine est enregistrée dans PostgreSQL.
 - La cuisine créée peut être consultée dans l'application.
 
+
 ## US-05 — Créer une cuisine partagée
 
 - L'utilisateur peut créer une nouvelle cuisine partagée.
@@ -202,6 +246,7 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - Le créateur est associé à la cuisine.
 - La cuisine est enregistrée dans PostgreSQL.
 - La cuisine peut être consultée après sa création.
+
 
 ## US-08 — Ajouter un ingrédient
 
@@ -211,6 +256,7 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - L'ingrédient est enregistré dans PostgreSQL.
 - L'ingrédient apparaît dans l'inventaire après son ajout.
 
+
 ## US-09 — Modifier un ingrédient
 
 - L'utilisateur peut sélectionner un ingrédient existant.
@@ -218,11 +264,13 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - Les nouvelles informations sont enregistrées dans PostgreSQL.
 - Les nouvelles informations apparaissent dans l'inventaire.
 
+
 ## US-10 — Supprimer un ingrédient
 
 - L'utilisateur peut supprimer un ingrédient existant.
 - L'ingrédient est supprimé de PostgreSQL.
 - L'ingrédient n'apparaît plus dans l'inventaire.
+
 
 ## US-11 — Gérer les quantités
 
@@ -230,6 +278,7 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - L'utilisateur peut modifier cette quantité.
 - La nouvelle quantité est enregistrée dans PostgreSQL.
 - Une quantité invalide ne doit pas être acceptée.
+
 
 ## US-13 — Consulter une recette
 

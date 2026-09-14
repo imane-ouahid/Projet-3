@@ -1,12 +1,12 @@
 # Journal de bord — RichCook
 
-Membres de l’équipe : Imane, emmanuella, lestyna, 
+Membres de l’équipe : Imane, Emmanuella, Lestyna, Moussa
 
 ---
 
 ## Bloc 1 — mercredi 26 août 2026
 
-- **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
+- **Présences** : Imane, Emmanuella, Lestyna,  — absences : Moussa.
 - **Avancé** : énoncé de la soumission lu en classe ; équipe formée ; premières
 pistes de sujet discutées (application utile au quotidien, avec une vraie
 interaction entre utilisateurs).
@@ -17,7 +17,7 @@ interaction entre utilisateurs).
 
 ## Bloc 2 — vendredi 28 août 2026
 
-- **Présences** : Imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune.
+- **Présences** : Imane, Emmanuella, Lestyna, Moussa — absences : aucune.
 - **Avancé** : pistes comparées : gérer les ingrédients
 d’une cuisine, trouver des recettes avec ce qu’on a, et surtout partager
 une cuisine entre colocataires / famille / amis. Le temps réel envisagé
@@ -33,7 +33,7 @@ produit.
 
 ## Bloc 3 — mercredi 2 septembre 2026
 
-- **Présences** : imane, emmanuella, lestyna, `[Nom 1]` — absences : aucune
+- **Présences** : Imane, Emmanuella, lestyna, Moussa  — absences : aucune
 - **Avancé** : point de contrôle 1. Argumentaire de 5 minutes : le problème
 (gaspillage, « je ne sais pas quoi cuisiner »), les personnes (utilisateur
 solo et membre d’une cuisine partagée), les grandes fonctionnalités
@@ -48,7 +48,7 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 4 — vendredi 4 septembre 2026
 
-- **Présences** : emmanuella, lestyna, `[Nom 1]` — absences : Imane
+- **Présences** : Emmanuella, lestyna, Moussa — absences : Imane
 - **Avancé** :  début de la vision et du backlog (épiques + récits)
 - **Blocage** : 
 - **Décisions** : 
@@ -57,7 +57,7 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 5 — mercredi 8 septembre 2026
 
-- **Présences** : lestyna, `[Nom 1]` — absences : Imane, lestyna
+- **Présences** : lestyna, Emmanuella — absences : Imane, Moussa
 - **Avancé** :  revue du backlog et de la conception (cuisines, inventaire, événements temps réel).
 - **Blocage** : 
 - **Décisions** : 
@@ -65,7 +65,7 @@ planification, collaboration temps réel, partage social.
 
 
 ## Bloc 6 — vendredi 11 septembre 2026
-- **Présences** : lestyna, `[Nom 1]` — absences : Imane, emmanuella
+- **Présences** : Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
 - **Avancé** : 05-equipe.md, 06-risques.md, journal, maquettes.
 - **Blocage** : 
 - **Décisions** : 
