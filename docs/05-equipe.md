@@ -1,6 +1,6 @@
 # Organisation de l’équipe — RichCook
 
-Ce fichier fixe maintenant,à froid, comment l’équipe travaille pendant la session.
+Comment l’équipe travaille pendant la session.
 Imane Ouahid, Emmanuella Lafleur, Lestyna, Moussa 
 
 ## Rôles
@@ -39,7 +39,7 @@ rappelle la définition de « terminé » avant qu’on fusionne.
   suivante.
 
 En dehors des blocs : le canal d’équipe (instagram)
-est le lieu decommunication. On decide le Scrum Master du sprint.
+est le lieu de communication. On decide le Scrum Master du sprint.
 
 ## Définition de « terminé »
 
