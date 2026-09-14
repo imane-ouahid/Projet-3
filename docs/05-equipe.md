@@ -1,7 +1,7 @@
 # Organisation de l’équipe — RichCook
 
 Ce fichier fixe maintenant,à froid, comment l’équipe travaille pendant la session.
-Imane Ouahid, Emmanuella Lafleure, Lestyna,Moussa 
+Imane Ouahid, Emmanuella Lafleur, Lestyna, Moussa 
 
 ## Rôles
 
