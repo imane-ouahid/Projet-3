@@ -36,5 +36,13 @@ du Sprint 1.
 
 ## Documentation
 
-La vision, le backlog et la conception de RichCook se trouvent dans
-le dossier `docs/`.
+## Documentation
+
+- [Vision et portée](docs/01-vision.md)
+- [Backlog](docs/02-backlog.md)
+- [Conception technique](docs/03-conception.md)
+- [Plan des sprints](docs/04-sprints.md)
+- [Organisation de l'équipe](docs/05-equipe.md)
+- [Risques](docs/06-risques.md)
+- [Journal de bord](docs/journal.md)
+- [Maquettes](docs/maquettes/)
