@@ -18,9 +18,9 @@ Mettre en place les bases de RichCook afin d'obtenir une première version fonct
 | #09 | Modifier un ingrédient | 3 |
 | #10 | Supprimer un ingrédient | 2 |
 | #11 | Gérer les quantités d'un ingrédient | 3 |
-| #13 | Consulter une recette | 5 |
+| #13 | Consulter une recette | 3 |
 
-**Total : 24 points**
+**Total : 22 points**
 
 ### Travail technique prévu
 
