@@ -36,8 +36,6 @@ du Sprint 1.
 
 ## Documentation
 
-## Documentation
-
 - [Vision et portée](docs/01-vision.md)
 - [Backlog](docs/02-backlog.md)
 - [Conception technique](docs/03-conception.md)
