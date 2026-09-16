@@ -1,6 +1,6 @@
 # Conception — RichCook
 
-## 1. Modèle de données (un diagrame)
+## 1. Modèle de données (un diagrame) IMANE
 
 RichCook utilisera une base de données PostgreSQL pour conserver les
 informations de l'application.
