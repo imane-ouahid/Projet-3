@@ -7,7 +7,7 @@ De nombreuses personnes ont des ingrédients disponibles à la maison, mais ne s
 RichCook cherche à réduire ce gaspillage en aidant les utilisateurs à mieux utiliser les ingrédients qu’ils possèdent. L’application vise également à rendre la cuisine plus interactive et collaborative en permettant à plusieurs personnes, comme des amis, des colocataires ou des membres d’une famille, de gérer et d’utiliser ensemble les ingrédients d’une cuisine partagée.
 
 
-## 2. Les personnes utilisatrices
+## 2. Les personnes utilisatrices (a faire)
 
 **Utilisateur de RichCook :** une personne qui souhaite gérer ses ingrédients, trouver des recettes réalisables avec ce qu’elle possède et réduire le gaspillage alimentaire. Elle peut utiliser une cuisine personnelle, mais aussi créer ou rejoindre d’autres cuisines virtuelles.
 
