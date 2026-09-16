@@ -16,6 +16,26 @@ RichCook cherche à réduire ce gaspillage en aidant les utilisateurs à mieux u
 Une cuisine partagée peut également être créée pour une occasion particulière. RichCook possède ainsi une dimension sociale permettant aux utilisateurs de partager leur expérience de cuisine, notamment en publiant des photos de ce qu’ils ont préparé.
 
 
+## Rôles applicatifs
+| Action | Visiteur | Membre | Propriétaire |
+|---|---|---|---|
+| Créer un compte / se connecter | oui | — | — |
+| Utiliser l’inventaire, les recettes, en temps réel | non | oui | oui |
+| Consulter une cuisine personnelle (inventaire, recettes, planning, photos/video) | non | — | oui (la sienne, seul) |
+| Créer une cuisine partagée | non | non | oui (il en devient propriétaire) |
+| Rejoindre une cuisine (invitation / code) | non | oui | oui |
+| Ajouter / modifier un ingrédient | non | oui | oui |
+| Changer une quantité | non | oui | oui |
+| Voir l’inventaire se mettre à jour en direct | non | oui | oui |
+| Voir qui est en ligne dans la cuisine | non | oui | oui |
+| Consulter les recettes selon l’inventaire | non | oui | oui |
+| Planifier un repas | non | oui | oui |
+| Publier / voir une photo de plat | non | oui | oui |
+| Inviter ou retirer un membre | non | non | oui |
+| Renommer ou supprimer la cuisine | non | non | oui |
+| Supprimer la publication d’un autre membre dans la cuisine | non | non | oui |
+
+
 ## 3. Proposition en une phrase
 
 **RichCook** est une application web collaborative qui permet aux utilisateurs de gérer leurs ingrédients dans des cuisines personnelles ou partagées, de trouver des recettes adaptées à ce qu’ils possèdent et de partager leur expérience culinaire avec d’autres.
