@@ -63,9 +63,9 @@ implémenté.
   au modèle dès le sprint 1. Une API tierce, si elle est un jour envisagée,
   reste hors portée.
 
-## R4 — Les photos de plats alourdissent un sprint qui n’en a pas besoin
+## R4 — Les photos ou vidéos de plats alourdissent un sprint qui n’en a pas besoin
 
-Le partage de photos (US-18, US-19) donne une dimension sociale, mais il
+Le partage de photos ou de videos (US-18, US-19) donne une dimension sociale, mais il
 amène l’upload de fichiers, le stockage, les permissions et l’affichage
 d’images. Ce n’est pas le cœur du sujet, et ça peut voler du temps au temps
 réel et à la concurrence au sprint 3.
