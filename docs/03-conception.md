@@ -72,6 +72,7 @@ Représente une publication sociale contenant une photo d'un plat préparé.
 Principales données :
 - identifiant
 - photo
+- vidéo
 - description
 - auteur
 - cuisine
@@ -170,7 +171,7 @@ dans RichCook.
 | Méthode | Route | Utilité |
 |---|---|---|
 | GET | `/cuisines/:id/publications` | Voir les publications |
-| POST | `/cuisines/:id/publications` | Publier une photo d'un plat |
+| POST | `/cuisines/:id/publications` | Publier une photo ou vidéo d'un plat |
 
 
 
