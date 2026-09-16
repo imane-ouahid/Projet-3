@@ -1,4 +1,4 @@
-# Risques — RichCook
+# Risques — RichCook (les solutions)
 
 ## R1 — Le temps réel de l’inventaire ne fonctionne pas de bout en bout
 
