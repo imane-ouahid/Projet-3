@@ -151,7 +151,7 @@ les quantités de l'inventaire restent cohérentes.
 
 ### US-18 — Publier une photo d'un plat
 
-En tant qu'utilisateur, je veux publier une photo d'un plat que j'ai
+En tant qu'utilisateur, je veux publier une photo ou vidéo d'un plat que j'ai
 préparé afin de partager mon expérience culinaire avec les autres membres.
 
 ### US-19 — Voir les publications
