@@ -156,7 +156,7 @@ préparé afin de partager mon expérience culinaire avec les autres membres.
 
 ### US-19 — Voir les publications
 
-En tant qu'utilisateur, je veux consulter les photos de plats publiées
+En tant qu'utilisateur, je veux consulter les photos ou vidéos des plats publiées
 afin de voir ce que les autres membres ont préparé.
 
 
@@ -198,8 +198,8 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 | US-15 | Voir les modifications de l'inventaire en temps réel | Must | 8 | Sprint 2 |
 | US-16 | Voir la présence des membres | Should | 5 | Sprint 3 |
 | US-17 | Gérer les modifications simultanées | Must | 8 | Sprint 3 |
-| US-18 | Publier une photo/video d'un plat | Could | 5 | Sprint 3 |
-| US-19 | Voir les publications/photos | Could | 3 | Sprint 3 |
+| US-18 | Publier une photo ou video d'un plat | Could | 5 | Sprint 3 |
+| US-19 | Voir les publications de photos ou viéos | Could | 3 | Sprint 3 |
 
 Les estimations représentent la difficulté relative des fonctionnalités et
 non un nombre d'heures de travail.
