@@ -1,6 +1,6 @@
 # Plan des trois sprints
 
-## Sprint 1 — Version Alpha : Socle de l'application et gestion des cuisines
+## Sprint 1 — Version Alpha : Socle de l'application et gestion des cuisines (changer les recits)
 
 **Durée :** 3 semaines
 
