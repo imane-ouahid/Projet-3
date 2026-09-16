@@ -42,7 +42,7 @@ Une cuisine partagée peut également être créée pour une occasion particuli�
 
 
 
-## 5. Respect des exigences techniques (le comment du pourquoi)
+## 5. Respect des exigences techniques (le comment du pourquoi) EMMANUELLA
 
 | # | Exigence | RichCook |
 |---|---|---|
