@@ -1,272 +1,144 @@
 # Conception — RichCook
 
-## 1. Modèle de données (un diagrame) IMANE
+## 1. Modèle de données
 
 RichCook utilisera une base de données PostgreSQL pour conserver les
 informations de l'application.
 
-### Utilisateur
+```mermaid
+erDiagram
+    UTILISATEUR ||--o{ MEMBRE_CUISINE : "a le role"
+    CUISINE ||--o{ MEMBRE_CUISINE : "regroupe"
+    UTILISATEUR ||--o{ CUISINE : "possede"
+    CUISINE ||--o{ INGREDIENT : "inventaire"
+    RECETTE ||--o{ RECETTE_INGREDIENT : "demande"
+    CUISINE ||--o{ REPAS_PLANIFIE : "planifie"
+    RECETTE ||--o{ REPAS_PLANIFIE : "sert a"
+    UTILISATEUR ||--o{ PUBLICATION : "publie"
+    CUISINE ||--o{ PUBLICATION : "affiche"
 
-Représente une personne qui utilise RichCook.
+    UTILISATEUR {
+        serial id PK
+        varchar nom "NOT NULL"
+        varchar courriel "UNIQUE NOT NULL"
+        varchar mot_de_passe_hash "NOT NULL"
+    }
 
-Principales données :
-- identifiant
-- nom
-- courriel
+    CUISINE {
+        serial id PK
+        varchar nom "NOT NULL"
+        varchar type "personnelle | partagee"
+        varchar code_invitation "UNIQUE, partagee seulement"
+    }
 
-### Cuisine
+    MEMBRE_CUISINE {
+        int utilisateur_id PK_FK
+        int cuisine_id PK_FK
+        varchar role "proprietaire | membre"
+    }
 
-Représente une cuisine personnelle ou partagée.
+    INGREDIENT
+    RECETTE
+    RECETTE_INGREDIENT
+    REPAS_PLANIFIE
+    PUBLICATION
+```
 
-Principales données :
-- identifiant
-- nom
-- type de cuisine (personnelle ou partagée)
-- propriétaire
+**Sprint 1**
 
-### MembreCuisine
+| Entité | Clés / types / contraintes |
+|---|---|
+| Utilisateur | `id` PK ; `nom` obligatoire ; `courriel` unique ; `mot_de_passe_hash` (jamais le mot de passe en clair) |
+| Cuisine | `id` PK ; `nom` obligatoire ; `type` ∈ {`personnelle`, `partagee`} ; `code_invitation` unique si partagée |
+| Membre_cuisine | PK (`utilisateur_id`, `cuisine_id`) ; `role` ∈ {`proprietaire`, `membre`} ; un seul propriétaire par cuisine |
 
-Représente l'appartenance d'un utilisateur à une cuisine et permet
-d'associer un rôle à cet utilisateur dans cette cuisine.
+## 2. Routes et événements temps réel
 
-Principales données :
-- utilisateur
-- cuisine
-- rôle (propriétaire ou membre)
+### Sprint 1 — pages
 
-### Ingrédient
-
-Représente un ingrédient disponible dans l'inventaire d'une cuisine.
-
-Principales données :
-- identifiant
-- nom
-- quantité
-- unité
-- cuisine
-
-### Recette
-
-Représente une recette pouvant être consultée dans RichCook.
-
-Principales données :
-- identifiant
-- nom
-- description
-- étapes de préparation
-
-### RepasPlanifié
-
-Représente une recette planifiée pour un repas.
-
-Principales données :
-- identifiant
-- date
-- recette
-- cuisine
-
-### Publication
-
-Représente une publication sociale contenant une photo d'un plat préparé.
-
-Principales données :
-- identifiant
-- photo
-- vidéo
-- description
-- auteur
-- cuisine
-- date de publication
-
-## 2. Relations entre les données
-
-Les principales relations de RichCook sont les suivantes :
-
-- Un utilisateur peut appartenir à plusieurs cuisines.
-- Une cuisine peut contenir plusieurs utilisateurs.
-- `MembreCuisine` permet de relier un utilisateur à une cuisine et de
-  déterminer son rôle dans cette cuisine.
-- Une cuisine possède plusieurs ingrédients dans son inventaire.
-- Un ingrédient appartient à une cuisine.
-- Une cuisine peut avoir plusieurs repas planifiés.
-- Un repas planifié est associé à une recette.
-- Un utilisateur peut créer plusieurs publications.
-- Une publication est associée à une cuisine.
-
-### Représentation simplifiée
-
-Utilisateur
-    |
-    | 1..*
-    v
-MembreCuisine
-    |
-    | *..1
-    v
-Cuisine
-    |
-    +------> Ingrédient
-    |
-    +------> RepasPlanifié ------> Recette
-    |
-    +------> Publication
-
-
-## 3. Routes principales
-
-Les routes suivantes représentent les principales opérations prévues
-dans RichCook.
-
-### Utilisateurs
-
-| Méthode | Route | Utilité |
+| Page | Rôle | Récit |
 |---|---|---|
-| POST | `/utilisateurs` | Créer un utilisateur |
-| GET | `/utilisateurs/:id` | Consulter un utilisateur |
+| `/inscription` | Créer un compte | US-01 |
+| `/connexion` | Ouvrir une session | US-02 |
+| `/` | Liste des cuisines (session obligatoire) | US-04, US-05 |
+| `/cuisines/nouvelle` | Formulaire nom + type | US-04, US-05 |
+| `/cuisines/rejoindre` | Saisir un code d’invitation | US-06 |
+| `/cuisines/:id` | Fiche d’une cuisine | US-04, US-05 |
+| `/cuisines/:id/membres` | Liste / retirer (propriétaire seulement) | US-03, US-07 |
 
-### Cuisines
+Sans session : redirection vers `/connexion`.
 
-| Méthode | Route | Utilité |
+### Sprint 1 — API
+
+| Méthode | Point d’accès | Rôle |
 |---|---|---|
-| GET | `/cuisines` | Afficher les cuisines de l'utilisateur |
-| POST | `/cuisines` | Créer une cuisine |
-| GET | `/cuisines/:id` | Consulter une cuisine |
-| PUT | `/cuisines/:id` | Modifier une cuisine |
-| DELETE | `/cuisines/:id` | Supprimer une cuisine |
+| POST | `/api/inscription` | Créer un compte (US-01) |
+| POST | `/api/connexion` | Ouvrir une session (US-02) |
+| POST | `/api/deconnexion` | Fermer la session |
+| GET | `/api/cuisines` | Lister les cuisines de l’utilisateur |
+| POST | `/api/cuisines` | Créer personnelle ou partagée (US-04, US-05) |
+| GET | `/api/cuisines/:id` | Voir une cuisine dont on est membre |
+| POST | `/api/cuisines/rejoindre` | Rejoindre avec un code (US-06) |
+| GET | `/api/cuisines/:id/membres` | Lister les membres (US-07) |
+| DELETE | `/api/cuisines/:id/membres/:uid` | Retirer un membre — **propriétaire seulement** (US-03, US-07) |
 
-### Membres d'une cuisine
+Courriel déjà pris, mot de passe faux, code invalide : 400 avec message. Membre qui tente l’admin : 403.
 
-| Méthode | Route | Utilité |
-|---|---|---|
-| GET | `/cuisines/:id/membres` | Afficher les membres d'une cuisine |
-| POST | `/cuisines/:id/membres` | Ajouter ou inviter un membre |
-| DELETE | `/cuisines/:id/membres/:userId` | Retirer un membre |
+### Suite — familles seulement
 
-### Inventaire
+- **Inventaire** — CRUD ingrédients, quantités (US-08 à US-11)
+- **Recettes** — consulter, recherche selon l’inventaire (US-12, US-13)
+- **Temps réel** — sockets inventaire + présence (US-15, US-16)
+- **Concurrence** — deux écritures sur le même ingrédient (US-17)
+- **Planning / publications** — repas et photos (`could`)
 
-| Méthode | Route | Utilité |
-|---|---|---|
-| GET | `/cuisines/:id/ingredients` | Afficher l'inventaire |
-| POST | `/cuisines/:id/ingredients` | Ajouter un ingrédient |
-| PUT | `/cuisines/:id/ingredients/:ingredientId` | Modifier un ingrédient |
-| DELETE | `/cuisines/:id/ingredients/:ingredientId` | Supprimer un ingrédient |
+### Événements temps réel (émis / reçus)
 
-### Recettes
+Pas du sprint 1. Prévoir pour US-15 / US-16 :
 
-| Méthode | Route | Utilité |
-|---|---|---|
-| GET | `/recettes` | Rechercher ou afficher des recettes |
-| GET | `/recettes/:id` | Consulter une recette |
-
-### Planification des repas
-
-| Méthode | Route | Utilité |
-|---|---|---|
-| GET | `/cuisines/:id/repas` | Consulter les repas planifiés |
-| POST | `/cuisines/:id/repas` | Planifier un repas |
-| DELETE | `/cuisines/:id/repas/:repasId` | Retirer un repas planifié |
-
-### Publications
-
-| Méthode | Route | Utilité |
-|---|---|---|
-| GET | `/cuisines/:id/publications` | Voir les publications |
-| POST | `/cuisines/:id/publications` | Publier une photo ou vidéo d'un plat |
+| Événement | Émis par | Reçu par | Effet |
+|---|---|---|---|
+| `ingredient:added` | serveur, après un POST inventaire | clients de la cuisine | la ligne apparaît |
+| `ingredient:updated` | serveur, après un PUT quantité | idem | la quantité change sans F5 |
+| `ingredient:deleted` | serveur, après un DELETE | idem | la ligne disparaît |
+| `member:online` | serveur, à la connexion socket | idem | pastille verte |
+| `member:offline` | serveur, à la déconnexion | idem | pastille grise |
 
 
+## 3. Maquettes
 
-## 4. Événements temps réel
+Quatre à cinq écrans clés, dans [`maquettes/`](maquettes/). L’écran temps réel reste obligatoire (maquette 3), même s’il n’est pas du sprint 1.
 
-RichCook utilisera Socket.IO pour permettre aux membres d'une cuisine
-partagée de recevoir certaines modifications en temps réel sans avoir
-à actualiser la page.
+### Maquette 1 — Accueil / Mes cuisines (sprint 1)
 
-### Événements prévus
+![Maquette 1 — liste des cuisines](maquettes/01-accueil-mes-cuisines.png)
 
-| Événement | Déclenchement | Résultat |
-|---|---|---|
-| `ingredient:added` | Un membre ajoute un ingrédient | Les autres membres voient le nouvel ingrédient |
-| `ingredient:updated` | Un membre modifie un ingrédient ou sa quantité | L'inventaire des autres membres est mis à jour |
-| `ingredient:deleted` | Un membre supprime un ingrédient | L'ingrédient disparaît chez les autres membres |
-| `member:online` | Un membre se connecte à une cuisine | Les autres membres voient qu'il est en ligne |
-| `member:offline` | Un membre quitte ou se déconnecte | Son statut est mis à jour |
+Après connexion. Cuisine personnelle + partagées, bouton créer, badge Propriétaire / Membre. Nom vide → « Le nom de la cuisine est obligatoire ». Seul le propriétaire verra plus tard « Gérer les membres ». Pages inscription / connexion / membres : formulaires simples, pas de maquette dédiée.
 
-### Fonctionnement simplifié
+### Maquette 2 — Inventaire (sprint 2)
 
-Lorsqu'un utilisateur ouvre une cuisine partagée, il rejoint un espace
-temps réel associé à cette cuisine.
+![Maquette 2 — inventaire](maquettes/02-inventaire-cuisine.png)
 
-Par exemple, si deux utilisateurs consultent la même cuisine et que
-l'un d'eux modifie la quantité de lait :
+US-08 à US-11. Pas dans le sprint 1. Quantité invalide refusée ; suppression confirmée.
 
-1. Le serveur reçoit la modification.
-2. PostgreSQL enregistre la nouvelle quantité.
-3. Le serveur envoie l'événement `ingredient:updated`.
-4. Socket.IO transmet l'événement aux autres membres de cette cuisine.
-5. Leur interface affiche la nouvelle quantité sans recharger la page.
+### Maquette 3 — Cuisine partagée en temps réel (obligatoire, sprint 2–3)
 
-Les événements d'une cuisine seront envoyés uniquement aux utilisateurs
-qui participent à cette cuisine.
+![Maquette 3 — inventaire collaboratif en direct](maquettes/03-cuisine-partagee-temps-reel.png)
 
-## 5. Maquettes principales
+Exigence 5. Inventaire sans F5 ; pastilles en ligne ; **Gérer les membres** visible seulement au propriétaire (US-03, déjà vrai au sprint 1). Pas un chat.
 
-Les maquettes permettront de représenter les principaux écrans de
-RichCook avant leur développement.
+### Maquette 4 — Recettes (sprint 2)
 
-### Maquette 1 — Accueil / Mes cuisines
+![Maquette 4 — recettes](maquettes/04-recettes.png)
 
-Cet écran permet à l'utilisateur de voir ses cuisines.
+US-12 / US-13. Recette inconnue → « Cette recette n’existe pas ».
 
-Éléments principaux :
-- cuisine personnelle ;
-- cuisines partagées ;
-- bouton pour créer une nouvelle cuisine ;
-- possibilité d'ouvrir une cuisine.
+### Maquette 5 — Partage des plats (`could`)
 
-### Maquette 2 — Inventaire d'une cuisine
+![Maquette 5 — fil des plats](maquettes/05-partage-plats.png)
 
-Cet écran permet de consulter et gérer les ingrédients disponibles.
 
-Éléments principaux :
-- nom de la cuisine ;
-- liste des ingrédients ;
-- quantité et unité de chaque ingrédient ;
-- bouton pour ajouter un ingrédient ;
-- options pour modifier ou supprimer un ingrédient.
-
-### Maquette 3 — Cuisine partagée en temps réel
-
-Cet écran représente la fonctionnalité collaborative principale de
-RichCook.
-
-Éléments principaux :
-- inventaire partagé ;
-- membres de la cuisine ;
-- indication des membres actuellement en ligne ;
-- modifications de l'inventaire visibles sans actualiser la page.
-
-### Maquette 4 — Recettes
-
-Cet écran permet de rechercher des recettes selon les ingrédients
-disponibles.
-
-Éléments principaux :
-- liste des recettes proposées ;
-- recherche ;
-- ingrédients nécessaires ;
-- possibilité de consulter les détails d'une recette.
-
-### Maquette 5 — Partage des plats
-
-Cet écran représente la partie sociale de RichCook.
-
-Éléments principaux :
-- photos des plats préparés ;
-- nom de l'utilisateur ayant publié la photo ;
-- description de la publication ;
-- bouton pour publier une nouvelle photo.
-
-## 6. Décisions techniques
+## 4. Décisions techniques
 
 ### Décision 1 — PostgreSQL pour la base de données
 
