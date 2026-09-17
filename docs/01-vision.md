@@ -82,3 +82,30 @@ L'architecture de RichCook repose sur **React et React Router v7** pour l'interf
 Les principaux risques techniques concernent les technologies encore peu maîtrisées par l'équipe, particulièrement le rendu serveur, le temps réel et la gestion des modifications simultanées. L'équipe prévoit donc de réaliser des prototypes simples de ces éléments suffisamment tôt afin de détecter les difficultés avant qu'elles ne bloquent un sprint.
 
 Les plans B présentés ici servent principalement de solutions temporaires ou d'approches alternatives. Ils ne visent pas à supprimer une exigence obligatoire du projet : la version finale de RichCook devra toujours respecter les huit exigences techniques.
+
+## 6. Source des recettes
+
+Pour fournir une base initiale de recettes à RichCook, nous utiliserons le
+**1K Recipe Dataset** créé par Aleksandar Aleksandrov.
+
+**Source :**
+https://github.com/aleksandar-aleksandrov/recipes-dataset
+
+Le dataset contient **1 024 recettes**. Chaque recette contient notamment :
+
+- un titre;
+- des catégories;
+- le nombre de portions;
+- les ingrédients;
+- une description de la recette.
+
+Les données sont disponibles dans des formats exploitables comme **JSON et CSV**.
+
+Dans RichCook, ce dataset servira de source initiale pour alimenter notre
+base de données PostgreSQL. L'application ne dépendra donc pas directement
+du fichier pendant son utilisation : les recettes nécessaires seront
+importées et stockées dans notre propre base de données.
+
+Cela permettra ensuite à RichCook de comparer les ingrédients disponibles
+dans l'inventaire d'une cuisine avec les ingrédients nécessaires aux
+recettes afin de proposer des recettes pertinentes aux utilisateurs.
