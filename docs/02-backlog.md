@@ -186,8 +186,8 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 | US-03 | Gérer les permissions d'une cuisine | Must | 5 | Sprint 2 |
 | US-04 | Créer une cuisine personnelle | Must | 3 | Sprint 1 |
 | US-05 | Créer une cuisine partagée | Must | 5 | Sprint 2 |
-| US-06 | Rejoindre une cuisine avec code | Must | 5 | Sprint 2 |
-| US-07 | Gérer les membres d'une cuisine pour admin | Must | 5 | Sprint 2 |
+| US-06 | Rejoindre une cuisine      | Must | 5 | Sprint 2 |
+| US-07 | Gérer les membres d'une cuisine   | Must | 5 | Sprint 2 |
 | US-08 | Ajouter un ingrédient | Must | 3 | Sprint 1 |
 | US-09 | Modifier un ingrédient | Must | 3 | Sprint 1 |
 | US-10 | Supprimer un ingrédient | Must | 2 | Sprint 1 |
@@ -198,8 +198,8 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 | US-15 | Voir les modifications de l'inventaire en temps réel | Must | 8 | Sprint 2 |
 | US-16 | Voir la présence des membres | Should | 5 | Sprint 3 |
 | US-17 | Gérer les modifications simultanées | Must | 8 | Sprint 3 |
-| US-18 | Publier une photo ou video d'un plat | Could | 5 | Sprint 3 |
-| US-19 | Voir les publications de photos ou viéos | Could | 3 | Sprint 3 |
+| US-18 | Publier une photo d'un plat | Could | 5 | Sprint 3 |
+| US-19 | Voir les publications  | Could | 3 | Sprint 3 |
 
 Les estimations représentent la difficulté relative des fonctionnalités et
 non un nombre d'heures de travail.
