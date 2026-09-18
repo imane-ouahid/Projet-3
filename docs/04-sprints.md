@@ -137,7 +137,7 @@ Si l'équipe fait face à un retard sur le calendrier, les fonctionnalités suiv
 1. Publier une photo d'un plat (#18)
 2. Consulter les publications (#19)
 3. Planifier un repas (#14)
-4. Options avancées de la recherche de recettes (#12)
+4. Rechercher des recettes selon les ingrédients disponibles (#12)
 
 Les fonctionnalités suivantes restent prioritaires et ne seront pas abandonnées :
 - Inscription et connexion ;
