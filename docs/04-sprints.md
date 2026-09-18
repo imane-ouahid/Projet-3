@@ -10,15 +10,15 @@ Mettre en place les bases de RichCook, l'accès utilisateur, la création d'une 
 
 ### Récits prévus
 
-| Récit |           Description               | Points |
-| :---: | ----------------------------------- | :----: |
-|  #01  | Créer un compte                     |    3   | imane
-|  #02  | Se connecter                        |    3   | imane/moussa
-|  #04  | Créer une cuisine personnelle       |    3   | emmanuella
-|  #08  | Ajouter un ingrédient               |    3   | emmanuella
-|  #09  | Modifier un ingrédient              |    3   | lestyna
-|  #10  | Supprimer un ingrédient             |    2   | lestyna
-|  #11  | Gérer les quantités d'un ingrédient |    3   | moussa
+| Récit |           Description               | Points |           |
+| :---: | ----------------------------------- | :----: |-----------|
+|  #01  | Créer un compte                     |    3   | imane     |
+|  #02  | Se connecter                        |    3   | imane/moussa |
+|  #04  | Créer une cuisine personnelle       |    3   | emmanuella|
+|  #08  | Ajouter un ingrédient               |    3   | emmanuella|
+|  #09  | Modifier un ingrédient              |    3   | lestyna   |
+|  #10  | Supprimer un ingrédient             |    2   | lestyna   |
+|  #11  | Gérer les quantités d'un ingrédient |    3   | moussa    |
 
 **Total : 20 points**
 
