@@ -181,19 +181,19 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 
 | ID | User Story | Priorité | Points | Sprint |
 |---|---|---|---:|---|
-| US-01 | Créer un compte | Must | 3 | Sprint 2 |
-| US-02 | Se connecter | Must | 3 | Sprint 2 |
+| US-01 | Créer un compte | Must | 3 | Sprint 1 |
+| US-02 | Se connecter | Must | 3 | Sprint 1 |
 | US-03 | Gérer les permissions d'une cuisine | Must | 5 | Sprint 2 |
 | US-04 | Créer une cuisine personnelle | Must | 3 | Sprint 1 |
-| US-05 | Créer une cuisine partagée | Must | 5 | Sprint 1 |
+| US-05 | Créer une cuisine partagée | Must | 5 | Sprint 2 |
 | US-06 | Rejoindre une cuisine avec code | Must | 5 | Sprint 2 |
 | US-07 | Gérer les membres d'une cuisine pour admin | Must | 5 | Sprint 2 |
 | US-08 | Ajouter un ingrédient | Must | 3 | Sprint 1 |
 | US-09 | Modifier un ingrédient | Must | 3 | Sprint 1 |
 | US-10 | Supprimer un ingrédient | Must | 2 | Sprint 1 |
 | US-11 | Gérer les quantités | Must | 3 | Sprint 1 |
-| US-12 | Rechercher des recettes selon les ingrédients disponibles | Must | 8 | Sprint 3 |
-| US-13 | Consulter une recette | Must | 3 | Sprint 1 |
+| US-12 | Rechercher des recettes selon les ingrédients disponibles | Should | 8 | Sprint 3 |
+| US-13 | Consulter une recette | Must | 3 | Sprint 2 |
 | US-14 | Planifier un repas | Should | 5 | Sprint 3 |
 | US-15 | Voir les modifications de l'inventaire en temps réel | Must | 8 | Sprint 2 |
 | US-16 | Voir la présence des membres | Should | 5 | Sprint 3 |
@@ -212,24 +212,39 @@ fonctionnalité s'avère plus simple ou plus complexe que prévu.
 
 Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 
-1. US-04 — Créer une cuisine personnelle
-2. US-05 — Créer une cuisine partagée
-3. US-08 — Ajouter un ingrédient
-4. US-09 — Modifier un ingrédient
-5. US-10 — Supprimer un ingrédient
-6. US-11 — Gérer les quantités
-7. US-13 — Consulter une recette
-8. US-01 — Créer un compte
-9. US-02 — Se connecter
-10. US-03 — Gérer les permissions
-11. US-06 — Rejoindre une cuisine
-12. US-07 — Gérer les membres
-13. US-15 — Inventaire en temps réel
-14. US-12 — Rechercher des recettes
-15. US-17 — Gérer les modifications simultanées
+1. US-01 — Créer un compte
+2. US-02 — Se connecter
+3. US-04 — Créer une cuisine personnelle
+4. US-08 — Ajouter un ingrédient
+5. US-09 — Modifier un ingrédient
+6. US-10 — Supprimer un ingrédient
+7. US-11 — Gérer les quantités
+8. US-05 — Créer une cuisine partagée
+9. US-03 — Gérer les permissions d'une cuisine
+10. US-06 — Rejoindre une cuisine
+11. US-07 — Gérer les membres d'une cuisine
+12. US-13 — Consulter une recette
+13. US-15 — Voir les modifications de l'inventaire en temps réel
+14. US-17 — Gérer les modifications simultanées
 
 
 # 5. Critères d'acceptation — Sprint 1
+
+## US-01 — Créer un compte
+
+- L'utilisateur peut créer un compte.
+- Un nom d'utilisateur, un courriel et un mot de passe sont requis.
+- Le compte est enregistré dans PostgreSQL.
+- Un message d'erreur est affiché si le courriel existe déjà.
+
+
+## US-02 — Se connecter
+
+- L'utilisateur peut se connecter à son compte.
+- La connexion est enregistrée pour la session.
+- Un message d'erreur est affiché en cas d'identifiants invalides.
+- L'utilisateur peut se déconnecter de l'application.
+
 
 ## US-04 — Créer une cuisine personnelle
 
@@ -237,15 +252,6 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - La cuisine possède un nom.
 - La cuisine est enregistrée dans PostgreSQL.
 - La cuisine créée peut être consultée dans l'application.
-
-
-## US-05 — Créer une cuisine partagée
-
-- L'utilisateur peut créer une nouvelle cuisine partagée.
-- La cuisine possède un nom.
-- Le créateur est associé à la cuisine.
-- La cuisine est enregistrée dans PostgreSQL.
-- La cuisine peut être consultée après sa création.
 
 
 ## US-08 — Ajouter un ingrédient
@@ -280,14 +286,6 @@ Les fonctionnalités essentielles sont réalisées dans l'ordre suivant :
 - Une quantité invalide ne doit pas être acceptée.
 
 
-## US-13 — Consulter une recette
-
-- L'utilisateur peut sélectionner une recette.
-- Le nom de la recette est affiché.
-- Les ingrédients nécessaires sont affichés.
-- Les étapes de préparation sont affichées.
-
-
 # 6. Objectif du Sprint 1
 
 L'objectif du Sprint 1 est de produire une première version Alpha de
@@ -298,12 +296,12 @@ La version doit notamment permettre de :
 - démarrer l'application avec Docker ;
 - utiliser PostgreSQL ;
 - afficher l'application avec le cadriciel full stack choisi ;
-- créer et consulter une cuisine ;
-- gérer les ingrédients d'une cuisine ;
-- consulter une recette ;
+- créer un compte utilisateur et se connecter ;
+- créer et consulter une cuisine personnelle ;
+- gérer les ingrédients de son inventaire ;
 - exécuter des tests automatisés ;
 - exécuter les tests automatiquement avec GitHub Actions.
 
-L'authentification complète, les rôles et les fonctionnalités temps réel
+Les cuisines partagées, les rôles, la consultation des recettes et les fonctionnalités temps réel
 seront développés dans les sprints suivants.
 
