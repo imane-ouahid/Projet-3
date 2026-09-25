@@ -15,6 +15,7 @@ const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 function AppShell() {
   const { utilisateur } = useAuth();
   const [page, setPage] = useState("accueil");
+  const [cuisineSelectionnee, setCuisineSelectionnee] = useState(null);
   const isAuth = page === "connexion" || page === "inscription";
 
   useEffect(() => {
@@ -30,6 +31,10 @@ function AppShell() {
     }
     setPage(cible);
   }
+  function ouvrirCuisine(cuisine) {
+    setCuisineSelectionnee(cuisine);
+    setPage("fiche");
+  }
 
   return (
     <div className="rc-app">
@@ -39,10 +44,10 @@ function AppShell() {
         {page === "accueil" && <Accueil onNavigate={aller} />}
         {page === "connexion" && <Connexion onNavigate={aller} />}
         {page === "inscription" && <Inscription onNavigate={aller} />}
-        {page === "cuisines" && <MesCuisines onNavigate={aller} />}
+        {page === "cuisines" && (<MesCuisines onNavigate={aller} onOuvrirCuisine={ouvrirCuisine} />)}
         {page === "nouvelle" && <NouvelleCuisine onNavigate={aller} />}
-        {page === "fiche" && <FicheCuisine onNavigate={aller} />}
-        {page === "inventaire" && <Inventaire onNavigate={aller} />}
+        {page === "fiche" && ( <FicheCuisine  onNavigate={aller} cuisine={cuisineSelectionnee} />)}
+        {page === "inventaire" && (<Inventaire onNavigate={aller} cuisine={cuisineSelectionnee}/>)}
       </div>
 
       {!isAuth && <Footer />}

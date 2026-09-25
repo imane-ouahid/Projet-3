@@ -5,6 +5,9 @@ import cors from "cors";
 import session from "express-session";
 import { creerStoreUtilisateurs } from "./utilisateurs-store.js";
 import { creerRouteurAuth } from "./routes/auth.js";
+import { creerRouteurCuisines } from "./routes/cuisines.js";
+import { creerRouteurIngredients } from "./routes/ingredients.js";
+
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
 
@@ -14,13 +17,19 @@ export function creerApp({ fichierUtilisateurs } = {}) {
   );
 
   const app = express();
+
   app.use(
     cors({
-      origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+      origin: [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+      ],
       credentials: true,
     }),
   );
+
   app.use(express.json());
+
   app.use(
     session({
       secret: process.env.SESSION_SECRET || "richcook-dev-secret",
@@ -35,5 +44,8 @@ export function creerApp({ fichierUtilisateurs } = {}) {
   );
 
   app.use("/api", creerRouteurAuth(store));
+  app.use("/api", creerRouteurCuisines());
+  app.use("/api", creerRouteurIngredients());
+
   return app;
 }

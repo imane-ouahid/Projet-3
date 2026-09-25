@@ -10,5 +10,11 @@
     "nom": "imane",
     "courriel": "imane@test.com",
     "mot_de_passe_hash": "$2b$10$196x0eX6flI9D7NMmKJ0iOAzxmdzm50hTTwPo9Ftv/mBn.8YgfsQ2"
+  },
+  {
+    "id": 3,
+    "nom": "Emmaunella",
+    "courriel": "jinbias7@gmail.com",
+    "mot_de_passe_hash": "$2b$10$Sr5t6AO2eGNR7jzLU75Knev6s9cxtu7ELGzkAp5xJpEWFA4TQJ7qK"
   }
 ]
