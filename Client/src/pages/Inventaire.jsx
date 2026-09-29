@@ -80,6 +80,56 @@ export default function Inventaire({ cuisine }) {
     }
   }
 
+  async function modifierQuantite(ingredientId, nouvelleQuantite) {
+    if (!cuisine) {
+      return;
+    }
+
+    const quantiteNombre = Number(nouvelleQuantite);
+
+    if (
+      nouvelleQuantite === "" ||
+      !Number.isFinite(quantiteNombre) ||
+      quantiteNombre < 0
+    ) {
+      alert("La quantité doit être un nombre positif ou égal à 0.");
+      return;
+    }
+
+    try {
+      const reponse = await fetch(
+        `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientId}/quantite`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            quantite: quantiteNombre,
+          }),
+        },
+      );
+
+      if (!reponse.ok) {
+        throw new Error("Impossible de modifier la quantité.");
+      }
+
+      const ingredientModifie = await reponse.json();
+
+      setIngredients((ingredientsActuels) =>
+        ingredientsActuels.map((ingredient) =>
+          ingredient.id === ingredientModifie.id
+            ? ingredientModifie
+            : ingredient,
+        ),
+      );
+    } catch (erreur) {
+      console.error("Erreur :", erreur);
+      alert("Erreur lors de la modification de la quantité.");
+    }
+  }
+
   return (
     <div className="rc-wrap rc-page">
       <div className="rc-row-between rc-mb-24">
@@ -213,9 +263,41 @@ export default function Inventaire({ cuisine }) {
             >
               <h3>{ingredient.nom}</h3>
 
-              <p className="rc-muted">
-                Quantité : {ingredient.quantite} {ingredient.unite}
-              </p>
+              <div className="rc-field">
+                <span className="rc-label">Quantité</span>
+
+                <div className="rc-btn-group">
+                  <input
+                    className="rc-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    defaultValue={ingredient.quantite}
+                    id={`quantite-${ingredient.id}`}
+                  />
+
+                  <span className="rc-muted">
+                    {ingredient.unite}
+                  </span>
+
+                  <button
+                    className="rc-btn rc-btn--outline"
+                    type="button"
+                    onClick={() => {
+                      const champ = document.getElementById(
+                        `quantite-${ingredient.id}`,
+                      );
+
+                      modifierQuantite(
+                        ingredient.id,
+                        champ.value,
+                      );
+                    }}
+                  >
+                    Modifier la quantité
+                  </button>
+                </div>
+              </div>
 
               <p className="rc-muted">
                 Date d'expiration : {ingredient.dateExpiration}
