@@ -68,4 +68,46 @@ planification, collaboration temps réel, partage social.
 - **Présences** : Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
 - **Avancé** : 05-equipe.md, 06-risques.md, journal, maquettes.
 - **Blocage** : 
-- **Décisions** : 
+- **Décisions** :
+
+## Bloc 7 — mercredi 16 septembre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
+
+## Bloc 8 — vendredi 18 septembre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
+
+## Bloc 9 — mercredi 23 septembre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
+
+## Bloc 10 — vendredi 25 septembre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
+
+## Bloc 11 — mercredi 30 septembre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
+
+## Bloc 12 — vendredi 2 octobre 2026
+
+- **Présences** :
+- **Avancé** :
+- **Blocage** :
+- **Décisions** :
