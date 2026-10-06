@@ -49,3 +49,61 @@ La vision retient Node.js, React Router v7 en mode framework, Docker et GitHub A
 * **Signal d’alerte** : à la fin de la première semaine du sprint 1, un clone neuf ne démarre pas avec `docker compose up`, ou la CI n’exécute aucun test.
 * **Atténuation** : geler le prototype Vite comme référence visuelle seulement. Première tâche du sprint 1 : application React Router v7 framework + PostgreSQL + Docker Compose + un workflow GitHub Actions qui lance les tests, avant d’y recoller l’inventaire. Plan B : si le mode framework bloque l’équipe plus de trois jours, on documente le choix (Vite + Express, ou équivalent) dans le registre de décisions et on assume l’apprentissage, plutôt que de rester coincés sans alpha.
 * **Solution** : utiliser le projet Vite actuel uniquement comme référence visuelle et mettre en place dès le début du sprint 1 la pile prévue : React Router v7, Node.js, PostgreSQL, Docker Compose et GitHub Actions. Vérifier qu’un nouveau clone du projet peut démarrer avec `docker compose up` et que les tests sont exécutés automatiquement par la CI avant de poursuivre le développement des autres fonctionnalités.
+
+# Bilan des risques — Sprint 1
+
+## Risques qui se sont matérialisés
+
+### R5 — Mise en place de la pile technique
+
+Ce risque s'est partiellement matérialisé pendant le Sprint 1. L'intégration des différentes parties du projet a demandé plus de travail que prévu. Certaines fonctionnalités ont été développées séparément et leur intégration complète dans l'application reste à vérifier.
+
+**État :** risque toujours présent, mais réduit.
+
+## Risques qui ne se sont pas encore matérialisés
+
+### R1 — Temps réel de l'inventaire
+
+Le temps réel est principalement prévu pour le Sprint 2. Ce risque n'a donc pas encore pu être réellement évalué.
+
+**État :** à surveiller au Sprint 2.
+
+### R2 — Modifications simultanées de l'inventaire
+
+La gestion de la concurrence est prévue plus tard dans le projet. Aucun problème important lié à deux modifications simultanées n'a encore été observé pendant le Sprint 1.
+
+**État :** à surveiller dans les prochains sprints.
+
+### R3 — Source des recettes
+
+Les recettes ne faisaient pas partie des récits engagés dans le Sprint 1. Ce risque n'a donc pas bloqué la réalisation de l'Alpha.
+
+**État :** à traiter avant le développement des fonctionnalités de recettes.
+
+### R4 — Photos et vidéos
+
+Les fonctionnalités sociales ne faisaient pas partie du Sprint 1 et n'ont pas ralenti le développement de l'Alpha.
+
+**État :** risque non matérialisé pour le moment.
+
+## Nouveaux risques apparus pendant le Sprint 1
+
+### R6 — Intégration des fonctionnalités développées par plusieurs membres
+
+Plusieurs membres travaillent sur des parties différentes de RichCook. Une fonctionnalité peut fonctionner seule, mais rencontrer des problèmes lorsqu'elle est intégrée avec le travail des autres membres.
+
+- **Probabilité :** moyenne.
+- **Impact :** élevé.
+- **Atténuation :** intégrer et tester les fonctionnalités régulièrement au lieu d'attendre la fin du sprint. Faire des `pull` et des `push` régulièrement et vérifier l'application complète après les fusions.
+
+### R7 — Suivi irrégulier du travail et de la documentation
+
+Certaines absences et le travail effectué à différents moments rendent plus difficile le suivi de l'avancement de chaque membre et la mise à jour régulière des documents.
+
+- **Probabilité :** moyenne.
+- **Impact :** moyen.
+- **Atténuation :** mettre à jour les tickets GitHub et le journal à chaque bloc de cours et communiquer l'avancement entre les membres de l'équipe.
+
+## Conclusion du Sprint 1
+
+Les principaux risques techniques liés au temps réel, à la concurrence et aux recettes restent à surveiller puisqu'ils concernent surtout les prochains sprints. Le Sprint 1 a surtout montré l'importance de mieux intégrer le travail des différents membres et de maintenir un suivi régulier du projet.
