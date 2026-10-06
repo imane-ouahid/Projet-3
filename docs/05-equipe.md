@@ -109,4 +109,23 @@ pas « avoir tout fait ».
 | Moussa    |                                                                                 |
 
 
+## Contributions individuelles — Sprint 1
 
+| Membre | Récits sous sa responsabilité | Contributions réalisées pendant le Sprint 1 |
+|---|---|---|
+| Imane | #01 Créer un compte ; #02 Se connecter | Développement de l'inscription et de la connexion des utilisateurs. |
+| Emmanuella | #04 Créer une cuisine personnelle ; #08 Ajouter un ingrédient | Développement de la création d'une cuisine personnelle et de l'ajout d'ingrédients à l'inventaire. Mise à jour de certains documents du projet. |
+| Lestyna | #09 Modifier un ingrédient ; #10 Supprimer un ingrédient | Développement de la modification et de la suppression des ingrédients de l'inventaire. |
+| Moussa | #11 Gérer les quantités d'un ingrédient ; déploiement Docker | Travail sur la gestion des quantités des ingrédients et sur la configuration Docker du projet. |
+
+### Contributions sur GitHub
+
+Les contributions de chaque membre doivent être associées aux tickets, commits et demandes de tirage correspondants dans le dépôt GitHub.
+
+Les liens vers les demandes de tirage seront ajoutés lorsque les récits du Sprint 1 seront terminés et fusionnés dans `main`.
+
+### Définition de « terminé »
+
+La définition de « terminé » reste celle établie par l'équipe : un récit est considéré comme terminé seulement lorsqu'il respecte ses critères d'acceptation, fonctionne dans l'environnement prévu et est intégré dans `main`.
+
+Un récit incomplet à la fin du Sprint 1 n'est pas compté comme livré et sera déplacé au sprint suivant.
