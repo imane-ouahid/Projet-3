@@ -21,6 +21,44 @@ Cette première version se concentre principalement sur :
 ## Technologies utilisées
 
 - Node.js
+- Express
+- React
+- React Router
+- PostgreSQL
+- Docker
+- Socket.IO
+- GitHub Actions
+
+## Démarrage de l'application
+
+Pour démarrer RichCook, il faut avoir **Docker Desktop** installé et démarré.
+
+À la racine du projet, exécuter :
+
+```bash
+docker compose up --build# RichCook
+
+RichCook est une application web collaborative permettant de gérer les ingrédients disponibles dans des cuisines personnelles ou partagées et de trouver des recettes selon les ingrédients disponibles.
+
+## Objectif
+
+L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
+
+## État du projet
+
+Le projet est actuellement à la **Version Alpha — Sprint 1**.
+
+Cette première version se concentre principalement sur :
+
+- la création d'un compte ;
+- la connexion d'un utilisateur ;
+- la création d'une cuisine personnelle ;
+- l'ajout, la modification et la suppression d'ingrédients ;
+- la gestion des quantités de l'inventaire.
+
+## Technologies utilisées
+
+- Node.js
 - React
 - React Router
 - PostgreSQL
