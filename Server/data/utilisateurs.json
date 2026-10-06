@@ -16,5 +16,11 @@
     "nom": "Emmaunella",
     "courriel": "jinbias7@gmail.com",
     "mot_de_passe_hash": "$2b$10$Sr5t6AO2eGNR7jzLU75Knev6s9cxtu7ELGzkAp5xJpEWFA4TQJ7qK"
+  },
+  {
+    "id": 4,
+    "nom": "glo",
+    "courriel": "glo@test.com",
+    "mot_de_passe_hash": "$2b$10$wrOp1YwoPSZs1LezgghkiubPkkfhfAg2pWduOu4mUV68gD4y4msfq"
   }
 ]

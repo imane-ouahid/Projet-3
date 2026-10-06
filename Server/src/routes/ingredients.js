@@ -94,6 +94,60 @@ export function creerRouteurIngredients() {
     },
   );
 
+  // Modifier un ingrédient 
+  routeur.put(
+    "/cuisines/:cuisineId/ingredients/:ingredientId",
+    (req, res) => {
+      const cuisineId = Number(req.params.cuisineId);
+      const ingredientId = Number(req.params.ingredientId);
+      const { nom, quantite, unite, dateExpiration } = req.body;
+
+      const ingredient = ingredients.find(
+        (item) =>
+          item.id === ingredientId &&
+          item.cuisineId === cuisineId,
+      );
+
+      if (!ingredient) {
+        return res.status(404).json({
+          erreur: "Ingrédient introuvable.",
+        });
+      }
+
+      if (nom) ingredient.nom = nom.trim();
+      if (quantite !== undefined) ingredient.quantite = Number(quantite);
+      if (unite) ingredient.unite = unite;
+      if (dateExpiration) ingredient.dateExpiration = dateExpiration;
+
+      res.json(ingredient);
+    },
+  );
+
+  // Supprimer un ingrédient
+  routeur.delete(
+    "/cuisines/:cuisineId/ingredients/:ingredientId",
+    (req, res) => {
+      const cuisineId = Number(req.params.cuisineId);
+      const ingredientId = Number(req.params.ingredientId);
+
+      const index = ingredients.findIndex(
+        (item) =>
+          item.id === ingredientId &&
+          item.cuisineId === cuisineId,
+      );
+
+      if (index === -1) {
+        return res.status(404).json({
+          erreur: "Ingrédient introuvable.",
+        });
+      }
+
+      ingredients.splice(index, 1);
+
+      res.status(204).end();
+    },
+  );
+
   // Vérifier la priorité entre deux demandes
   routeur.post(
     "/cuisines/:cuisineId/ingredients/:ingredientId/priorite",
