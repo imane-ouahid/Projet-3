@@ -72,42 +72,42 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 7 — mercredi 16 septembre 2026
 
-- **Présences** :
-- **Avancé** :
+- **Présences** : Imane, lestyna, Emmanuella, Moussa
+- **Avancé** : Distribution et discussion des tâches
 - **Blocage** :
-- **Décisions** :
+- **Décisions** :Chaque membre de l'équipe à 2 taches a faires
 
 ## Bloc 8 — vendredi 18 septembre 2026
 
-- **Présences** :
-- **Avancé** :
-- **Blocage** :
-- **Décisions** :
+- **Présences** : Imane, lestyna, Emmanuella - absences : Moussa
+- **Avancé** :Discussion et confirmation des tâches
+- **Blocage** : conflits d'horaire de Moussa
+- **Décisions** :Comfirmation des tâches
 
 ## Bloc 9 — mercredi 23 septembre 2026
 
-- **Présences** :
-- **Avancé** :
+- **Présences** : Imane, lestyna, Emmanuella, Moussa
+- **Avancé** : Commencement des premières tâche par Imane
 - **Blocage** :
-- **Décisions** :
+- **Décisions** :Date limite pour chaque tâche et membre de l'équipe
 
 ## Bloc 10 — vendredi 25 septembre 2026
 
-- **Présences** :
-- **Avancé** :
-- **Blocage** :
-- **Décisions** :
+- **Présences** : Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
+- **Avancé** : Emmanuella = ( finis mes récits 4 et 8 )
+- **Blocage** :Emmanuella = (Comprendre l'architecture du projet)
+- **Décisions** : Emmanuella = (recherche et obsevation des tâches faites par les membres de l'équipe)
 
 ## Bloc 11 — mercredi 30 septembre 2026
 
-- **Présences** :
-- **Avancé** :
+- **Présences** : Emmanuella — absences : Imane, lestyna, Moussa
+- **Avancé** : (Imane: tâche fini, Emmanuella: tâche fini)
 - **Blocage** :
-- **Décisions** :
+- **Décisions** :(Communication)
 
 ## Bloc 12 — vendredi 2 octobre 2026
 
-- **Présences** :
-- **Avancé** :
+- **Présences** :Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
+- **Avancé** :(Moussa : tâche fini)
 - **Blocage** :
-- **Décisions** :
+- **Décisions** :Communication 
