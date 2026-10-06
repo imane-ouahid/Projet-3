@@ -111,7 +111,3 @@ planification, collaboration temps réel, partage social.
 - **Avancé** : les tâches de Moussa sont indiquées comme terminées.
 - **Blocage** : absence de l’équipe pendant le bloc.
 - **Décisions** : maintenir la communication entre les membres afin de terminer et vérifier le Sprint 1.
-- **Présences** :Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
-- **Avancé** :(Moussa : tâche fini)
-- **Blocage** :
-- **Décisions** :Communication 
