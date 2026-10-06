@@ -7,6 +7,7 @@ export default function Inventaire({ cuisine }) {
   const [unite, setUnite] = useState("");
   const [dateExpiration, setDateExpiration] = useState("");
   const [afficherFormulaire, setAfficherFormulaire] = useState(false);
+
   const [ingredientEnEditionId, setIngredientEnEditionId] = useState(null);
   const [nomEdit, setNomEdit] = useState("");
   const [quantiteEdit, setQuantiteEdit] = useState("");
@@ -34,7 +35,6 @@ export default function Inventaire({ cuisine }) {
         }
 
         const donnees = await reponse.json();
-
         setIngredients(donnees);
       } catch (erreur) {
         console.error("Erreur :", erreur);
@@ -46,6 +46,7 @@ export default function Inventaire({ cuisine }) {
 
   async function ajouterIngredient(e) {
     e.preventDefault();
+
     if (!cuisine) {
       return;
     }
@@ -56,21 +57,22 @@ export default function Inventaire({ cuisine }) {
         {
           method: "POST",
           headers: {
-             "Content-Type": "application/json" 
+            "Content-Type": "application/json",
           },
           credentials: "include",
-          body: JSON.stringify({ 
-            nom, 
-            quantite, 
-            unite, 
-            dateExpiration 
+          body: JSON.stringify({
+            nom,
+            quantite,
+            unite,
+            dateExpiration,
           }),
-        }
+        },
       );
 
       if (!reponse.ok) {
         throw new Error("Impossible d'ajouter l'ingrédient.");
       }
+
       const nouvelIngredient = await reponse.json();
       setIngredients([...ingredients, nouvelIngredient]);
 
@@ -88,11 +90,12 @@ export default function Inventaire({ cuisine }) {
     if (!cuisine) {
       return;
     }
+
     const quantiteNombre = Number(nouvelleQuantite);
 
     if (
-      nouvelleQuantite === "" || 
-      !Number.isFinite(quantiteNombre) || 
+      nouvelleQuantite === "" ||
+      !Number.isFinite(quantiteNombre) ||
       quantiteNombre < 0
     ) {
       alert("La quantité doit être un nombre positif ou égal à 0.");
@@ -104,20 +107,22 @@ export default function Inventaire({ cuisine }) {
         `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientId}/quantite`,
         {
           method: "PATCH",
-          headers: { 
-            "Content-Type": "application/json" 
+          headers: {
+            "Content-Type": "application/json",
           },
           credentials: "include",
-          body: JSON.stringify({ 
-            quantite: quantiteNombre, 
+          body: JSON.stringify({
+            quantite: quantiteNombre,
           }),
-        }
+        },
       );
 
       if (!reponse.ok) {
         throw new Error("Impossible de modifier la quantité.");
       }
+
       const ingredientModifie = await reponse.json();
+
       setIngredients((ingredientsActuels) =>
         ingredientsActuels.map((ingredient) =>
           ingredient.id === ingredientModifie.id
@@ -133,6 +138,7 @@ export default function Inventaire({ cuisine }) {
 
   async function enregistrerModification(e, ingredientId) {
     e.preventDefault();
+
     if (!cuisine) {
       return;
     }
@@ -142,8 +148,8 @@ export default function Inventaire({ cuisine }) {
         `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientId}`,
         {
           method: "PUT",
-          headers: { 
-            "Content-Type": "application/json" 
+          headers: {
+            "Content-Type": "application/json",
           },
           credentials: "include",
           body: JSON.stringify({
@@ -152,12 +158,15 @@ export default function Inventaire({ cuisine }) {
             unite: uniteEdit,
             dateExpiration: dateExpirationEdit,
           }),
-        }
+        },
       );
 
-      if (!reponse.ok) throw new Error("Impossible de modifier l'ingrédient.");
+      if (!reponse.ok) {
+        throw new Error("Impossible de modifier l'ingrédient.");
+      }
 
       const ingredientModifie = await reponse.json();
+
       setIngredients((ingredientsActuels) =>
         ingredientsActuels.map((ingredient) =>
           ingredient.id === ingredientModifie.id
@@ -174,7 +183,9 @@ export default function Inventaire({ cuisine }) {
   }
 
   async function supprimerIngredient() {
-    if (!cuisine || !ingredientASupprimer) return;
+    if (!cuisine || !ingredientASupprimer) {
+      return;
+    }
 
     try {
       const reponse = await fetch(
@@ -182,19 +193,43 @@ export default function Inventaire({ cuisine }) {
         {
           method: "DELETE",
           credentials: "include",
-        }
+        },
       );
 
-      if (!reponse.ok) throw new Error("Impossible de supprimer l'ingrédient.");
+      if (!reponse.ok) {
+        throw new Error("Impossible de supprimer l'ingrédient.");
+      }
 
       setIngredients((actuels) =>
-        actuels.filter((item) => item.id !== ingredientASupprimer.id)
+        actuels.filter((item) => item.id !== ingredientASupprimer.id),
       );
+
       setIngredientASupprimer(null);
     } catch (erreur) {
       console.error("Erreur :", erreur);
       alert("Erreur lors de la suppression.");
     }
+  }
+
+  function afficherDate(date) {
+    if (!date) {
+      return "";
+    }
+
+    return new Date(date).toLocaleDateString("fr-CA", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  }
+
+  function datePourInput(date) {
+    if (!date) {
+      return "";
+    }
+
+    return String(date).split("T")[0];
   }
 
   return (
@@ -203,6 +238,7 @@ export default function Inventaire({ cuisine }) {
         <div>
           <p className="rc-kicker">Inventaire</p>
           <h1 className="rc-title">Inventaire</h1>
+
           <p className="rc-subtitle rc-mt-8">
             Les ingrédients de votre cuisine apparaîtront ici.
           </p>
@@ -224,6 +260,7 @@ export default function Inventaire({ cuisine }) {
         >
           <label className="rc-field">
             <span className="rc-label">Nom de l'ingrédient</span>
+
             <input
               className="rc-input"
               type="text"
@@ -236,6 +273,7 @@ export default function Inventaire({ cuisine }) {
 
           <label className="rc-field">
             <span className="rc-label">Quantité</span>
+
             <input
               className="rc-input"
               type="number"
@@ -250,6 +288,7 @@ export default function Inventaire({ cuisine }) {
 
           <label className="rc-field">
             <span className="rc-label">Unité</span>
+
             <select
               className="rc-input"
               value={unite}
@@ -267,6 +306,7 @@ export default function Inventaire({ cuisine }) {
 
           <label className="rc-field">
             <span className="rc-label">Date d'expiration</span>
+
             <input
               className="rc-input"
               type="date"
@@ -284,6 +324,7 @@ export default function Inventaire({ cuisine }) {
             >
               Annuler
             </button>
+
             <button className="rc-btn rc-btn--primary" type="submit">
               Ajouter
             </button>
@@ -293,29 +334,50 @@ export default function Inventaire({ cuisine }) {
 
       {ingredients.length === 0 ? (
         <div className="rc-empty">
-          <div className="rc-icon-box rc-icon-box--lg" style={{ margin: "0 auto 16px" }}>
+          <div
+            className="rc-icon-box rc-icon-box--lg"
+            style={{ margin: "0 auto 16px" }}
+          >
             🥬
           </div>
+
           <h3 style={{ margin: "0 0 8px" }}>Aucun ingrédient</h3>
-          <p className="rc-muted" style={{ maxWidth: 420, margin: "0 auto" }}>
+
+          <p
+            className="rc-muted"
+            style={{ maxWidth: 420, margin: "0 auto" }}
+          >
             L'inventaire est vide.
           </p>
         </div>
       ) : (
-        <div className="rc-stack rc-stack-20">
+        <div
+          className="rc-stack rc-stack-20"
+          style={{ maxWidth: "700px" }}
+        >
           {ingredients.map((ingredient) => {
             const enEdition = ingredientEnEditionId === ingredient.id;
 
             return (
-              <div className="rc-card rc-card--pad" key={ingredient.id}>
+              <div
+                className="rc-card rc-card--pad"
+                key={ingredient.id}
+                style={{ width: "100%" }}
+              >
                 {enEdition ? (
                   <form
-                    onSubmit={(e) => enregistrerModification(e, ingredient.id)}
+                    onSubmit={(e) =>
+                      enregistrerModification(e, ingredient.id)
+                    }
                     className="rc-stack rc-stack-20"
                   >
                     <h3>Modifier l'ingrédient</h3>
+
                     <label className="rc-field">
-                      <span className="rc-label">Nom de l'ingrédient</span>
+                      <span className="rc-label">
+                        Nom de l'ingrédient
+                      </span>
+
                       <input
                         className="rc-input"
                         type="text"
@@ -327,6 +389,7 @@ export default function Inventaire({ cuisine }) {
 
                     <label className="rc-field">
                       <span className="rc-label">Quantité</span>
+
                       <input
                         className="rc-input"
                         type="number"
@@ -340,6 +403,7 @@ export default function Inventaire({ cuisine }) {
 
                     <label className="rc-field">
                       <span className="rc-label">Unité</span>
+
                       <select
                         className="rc-input"
                         value={uniteEdit}
@@ -355,12 +419,17 @@ export default function Inventaire({ cuisine }) {
                     </label>
 
                     <label className="rc-field">
-                      <span className="rc-label">Date d'expiration</span>
+                      <span className="rc-label">
+                        Date d'expiration
+                      </span>
+
                       <input
                         className="rc-input"
                         type="date"
                         value={dateExpirationEdit}
-                        onChange={(e) => setDateExpirationEdit(e.target.value)}
+                        onChange={(e) =>
+                          setDateExpirationEdit(e.target.value)
+                        }
                         required
                       />
                     </label>
@@ -373,18 +442,32 @@ export default function Inventaire({ cuisine }) {
                       >
                         Annuler
                       </button>
-                      <button className="rc-btn rc-btn--primary" type="submit">
+
+                      <button
+                        className="rc-btn rc-btn--primary"
+                        type="submit"
+                      >
                         Modifier
                       </button>
                     </div>
                   </form>
                 ) : (
                   <div>
-                    <h3>{ingredient.nom}</h3>
+                    <h3 style={{ marginTop: 0, marginBottom: "18px" }}>
+                      {ingredient.nom}
+                    </h3>
 
-                    <div className="rc-field rc-mt-12">
+                    <div className="rc-field">
                       <span className="rc-label">Quantité</span>
-                      <div className="rc-btn-group" style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          flexWrap: "wrap",
+                        }}
+                      >
                         <input
                           className="rc-input"
                           type="number"
@@ -392,16 +475,31 @@ export default function Inventaire({ cuisine }) {
                           step="0.01"
                           defaultValue={ingredient.quantite}
                           id={`quantite-${ingredient.id}`}
-                          style={{ width: "100px" }}
+                          style={{
+                            width: "100px",
+                            flex: "none",
+                          }}
                         />
-                        <span className="rc-muted">{ingredient.unite}</span>
+
+                        <span
+                          className="rc-muted"
+                          style={{ minWidth: "40px" }}
+                        >
+                          {ingredient.unite}
+                        </span>
 
                         <button
                           className="rc-btn rc-btn--outline"
                           type="button"
                           onClick={() => {
-                            const champ = document.getElementById(`quantite-${ingredient.id}`);
-                            modifierQuantite(ingredient.id, champ.value);
+                            const champ = document.getElementById(
+                              `quantite-${ingredient.id}`,
+                            );
+
+                            modifierQuantite(
+                              ingredient.id,
+                              champ.value,
+                            );
                           }}
                         >
                           Modifier la quantité
@@ -415,7 +513,9 @@ export default function Inventaire({ cuisine }) {
                             setNomEdit(ingredient.nom);
                             setQuantiteEdit(ingredient.quantite);
                             setUniteEdit(ingredient.unite);
-                            setDateExpirationEdit(ingredient.dateExpiration);
+                            setDateExpirationEdit(
+                              datePourInput(ingredient.dateExpiration),
+                            );
                           }}
                         >
                           Modifier l'ingrédient
@@ -424,16 +524,30 @@ export default function Inventaire({ cuisine }) {
                         <button
                           className="rc-btn rc-btn--outline"
                           type="button"
-                          style={{ color: "#d9534f", borderColor: "#d9534f" }}
-                          onClick={() => setIngredientASupprimer(ingredient)}
+                          style={{
+                            color: "#d9534f",
+                            borderColor: "#d9534f",
+                          }}
+                          onClick={() =>
+                            setIngredientASupprimer(ingredient)
+                          }
                         >
                           Supprimer
                         </button>
                       </div>
                     </div>
 
-                    <p className="rc-muted rc-mt-12">
-                      Date d'expiration : {ingredient.dateExpiration}
+                    <p
+                      className="rc-muted"
+                      style={{
+                        marginTop: "18px",
+                        marginBottom: 0,
+                      }}
+                    >
+                      Date d'expiration :{" "}
+                      <strong>
+                        {afficherDate(ingredient.dateExpiration)}
+                      </strong>
                     </p>
                   </div>
                 )}
@@ -458,12 +572,29 @@ export default function Inventaire({ cuisine }) {
             zIndex: 1000,
           }}
         >
-          <div className="rc-card rc-card--pad" style={{ maxWidth: "400px", width: "100%", background: "white" }}>
+          <div
+            className="rc-card rc-card--pad"
+            style={{
+              maxWidth: "400px",
+              width: "100%",
+              background: "white",
+            }}
+          >
             <h3>Confirmer la suppression</h3>
+
             <p className="rc-muted rc-mt-8">
-              Êtes-vous sûr de vouloir supprimer l'ingrédient <strong>{ingredientASupprimer.nom}</strong> ?
+              Êtes-vous sûr de vouloir supprimer l'ingrédient{" "}
+              <strong>{ingredientASupprimer.nom}</strong> ?
             </p>
-            <div className="rc-btn-group rc-mt-24" style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}>
+
+            <div
+              className="rc-btn-group rc-mt-24"
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "10px",
+              }}
+            >
               <button
                 className="rc-btn rc-btn--outline"
                 type="button"
@@ -471,10 +602,14 @@ export default function Inventaire({ cuisine }) {
               >
                 Annuler
               </button>
+
               <button
                 className="rc-btn rc-btn--primary"
                 type="button"
-                style={{ backgroundColor: "#d9534f", borderColor: "#d9534f" }}
+                style={{
+                  backgroundColor: "#d9534f",
+                  borderColor: "#d9534f",
+                }}
                 onClick={supprimerIngredient}
               >
                 Supprimer
