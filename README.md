@@ -28,43 +28,69 @@ Cette première version se concentre principalement sur :
 - Socket.IO
 - GitHub Actions
 
-## Démarrage de l'application avec Docker
+## Démarrage de l'application
 
-À partir de la racine du projet :
+Pour démarrer RichCook, il faut avoir **Docker Desktop** installé et démarré.
+
+À la racine du projet, exécuter :
 
 ```bash
-À COMPLÉTER — commande Docker utilisée par l'équipe
+docker compose up --build
 ```
 
-Une fois l'application démarrée, ouvrir :
+Docker démarre automatiquement :
+
+- le client React;
+- le serveur Node.js / Express;
+- la base de données PostgreSQL.
+
+Une fois les services démarrés, ouvrir l'application à l'adresse :
+
+http://localhost:5173
+
+L'API fonctionne sur le port `3001`.
+
+## Base de données
+
+La base de données PostgreSQL est créée automatiquement lors du premier démarrage avec Docker.
+
+Le fichier utilisé pour créer les tables est :
 
 ```text
-À COMPLÉTER — adresse de l'application
+Server/database/schema.sql
 ```
 
-## Exécution des tests
+Les données enregistrées dans PostgreSQL sont conservées grâce à un volume Docker.
 
-Pour lancer les tests :
+Cela permet de conserver les cuisines et les ingrédients même après l'arrêt et le redémarrage de l'application.
+
+## Fonctionnalités du Sprint 1
+
+Le Sprint 1 comprend notamment :
+
+- création d'un compte;
+- connexion;
+- création d'une cuisine personnelle;
+- ajout d'un ingrédient dans une cuisine;
+- modification d'une quantité;
+- suppression d'un ingrédient;
+- gestion des quantités.
+
+## Arrêter l'application
+
+Dans le terminal où Docker fonctionne :
+
+```text
+Ctrl + C
+```
+
+Les données PostgreSQL restent enregistrées après l'arrêt.
+
+Pour redémarrer l'application :
 
 ```bash
-À COMPLÉTER — commande utilisée pour exécuter les tests
+docker compose up
 ```
-
-## Comptes de démonstration
-
-Les comptes de démonstration sont chargés automatiquement au démarrage de l'application.
-
-| Rôle | Courriel | Mot de passe |
-|---|---|---|
-| Utilisateur | À COMPLÉTER | À COMPLÉTER |
-
-## Fonctionnalités simulées dans l'Alpha
-
-Certaines fonctionnalités prévues pour les prochains sprints ne sont pas encore complètement implémentées dans la Version Alpha.
-
-**À COMPLÉTER avec les éléments réellement simulés dans l'application.**
-
-Les fonctionnalités de collaboration en temps réel, de recettes, de planification et de partage social sont prévues dans les prochains sprints.
 
 ## Structure du projet
 
