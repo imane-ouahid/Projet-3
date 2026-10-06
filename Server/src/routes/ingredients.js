@@ -42,7 +42,7 @@ export function creerRouteurIngredients() {
           quantiteNombre,
           unite,
           dateExpiration,
-        ]
+        ],
       );
 
       const ligne = resultat.rows[0];
@@ -76,7 +76,7 @@ export function creerRouteurIngredients() {
          FROM ingredient
          WHERE cuisine_id = $1
          ORDER BY id`,
-        [cuisineId]
+        [cuisineId],
       );
 
       const ingredients = resultat.rows.map((ligne) => ({
@@ -98,7 +98,7 @@ export function creerRouteurIngredients() {
     }
   });
 
-  // Modifier la quantité d'un ingrédient
+  // Modifier seulement la quantité d'un ingrédient
   routeur.patch(
     "/cuisines/:cuisineId/ingredients/:ingredientId/quantite",
     async (req, res) => {
@@ -124,7 +124,7 @@ export function creerRouteurIngredients() {
            SET quantite = $1
            WHERE id = $2 AND cuisine_id = $3
            RETURNING id, cuisine_id, nom, quantite, unite, date_expiration`,
-          [quantiteNombre, ingredientId, cuisineId]
+          [quantiteNombre, ingredientId, cuisineId],
         );
 
         if (resultat.rows.length === 0) {
@@ -150,60 +150,112 @@ export function creerRouteurIngredients() {
           erreur: "Impossible de modifier la quantité.",
         });
       }
-    }
+    },
   );
 
-  // Modifier un ingrédient 
+  // Modifier complètement un ingrédient
   routeur.put(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
-    (req, res) => {
-      const cuisineId = Number(req.params.cuisineId);
-      const ingredientId = Number(req.params.ingredientId);
-      const { nom, quantite, unite, dateExpiration } = req.body;
+    async (req, res) => {
+      try {
+        const cuisineId = Number(req.params.cuisineId);
+        const ingredientId = Number(req.params.ingredientId);
 
-      const ingredient = ingredients.find(
-        (item) =>
-          item.id === ingredientId &&
-          item.cuisineId === cuisineId,
-      );
+        const { nom, quantite, unite, dateExpiration } = req.body;
+        const quantiteNombre = Number(quantite);
 
-      if (!ingredient) {
-        return res.status(404).json({
-          erreur: "Ingrédient introuvable.",
+        if (
+          !nom ||
+          quantite === "" ||
+          quantite === null ||
+          quantite === undefined ||
+          !unite ||
+          !dateExpiration
+        ) {
+          return res.status(400).json({
+            erreur: "Tous les champs sont obligatoires.",
+          });
+        }
+
+        if (!Number.isFinite(quantiteNombre) || quantiteNombre < 0) {
+          return res.status(400).json({
+            erreur: "La quantité doit être un nombre positif ou égal à 0.",
+          });
+        }
+
+        const resultat = await db.query(
+          `UPDATE ingredient
+           SET nom = $1,
+               quantite = $2,
+               unite = $3,
+               date_expiration = $4
+           WHERE id = $5 AND cuisine_id = $6
+           RETURNING id, cuisine_id, nom, quantite, unite, date_expiration`,
+          [
+            nom.trim(),
+            quantiteNombre,
+            unite,
+            dateExpiration,
+            ingredientId,
+            cuisineId,
+          ],
+        );
+
+        if (resultat.rows.length === 0) {
+          return res.status(404).json({
+            erreur: "Ingrédient introuvable.",
+          });
+        }
+
+        const ligne = resultat.rows[0];
+
+        res.json({
+          id: ligne.id,
+          cuisineId: ligne.cuisine_id,
+          nom: ligne.nom,
+          quantite: Number(ligne.quantite),
+          unite: ligne.unite,
+          dateExpiration: ligne.date_expiration,
+        });
+      } catch (erreur) {
+        console.error(erreur);
+
+        res.status(500).json({
+          erreur: "Impossible de modifier l'ingrédient.",
         });
       }
-
-      if (nom) ingredient.nom = nom.trim();
-      if (quantite !== undefined) ingredient.quantite = Number(quantite);
-      if (unite) ingredient.unite = unite;
-      if (dateExpiration) ingredient.dateExpiration = dateExpiration;
-
-      res.json(ingredient);
     },
   );
 
   // Supprimer un ingrédient
   routeur.delete(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
-    (req, res) => {
-      const cuisineId = Number(req.params.cuisineId);
-      const ingredientId = Number(req.params.ingredientId);
+    async (req, res) => {
+      try {
+        const cuisineId = Number(req.params.cuisineId);
+        const ingredientId = Number(req.params.ingredientId);
 
-      const index = ingredients.findIndex(
-        (item) =>
-          item.id === ingredientId &&
-          item.cuisineId === cuisineId,
-      );
+        const resultat = await db.query(
+          `DELETE FROM ingredient
+           WHERE id = $1 AND cuisine_id = $2
+           RETURNING id`,
+          [ingredientId, cuisineId],
+        );
 
-      if (index === -1) {
-        return res.status(404).json({
-          erreur: "Ingrédient introuvable.",
+        if (resultat.rows.length === 0) {
+          return res.status(404).json({
+            erreur: "Ingrédient introuvable.",
+          });
+        }
+
+        res.status(204).end();
+      } catch (erreur) {
+        console.error(erreur);
+
+        res.status(500).json({
+          erreur: "Impossible de supprimer l'ingrédient.",
         });
       }
-
-      ingredients.splice(index, 1);
-
-      res.status(204).end();
     },
   );
 
@@ -219,7 +271,7 @@ export function creerRouteurIngredients() {
           `SELECT id, nom, quantite, unite
            FROM ingredient
            WHERE id = $1 AND cuisine_id = $2`,
-          [ingredientId, cuisineId]
+          [ingredientId, cuisineId],
         );
 
         if (recherche.rows.length === 0) {
@@ -240,7 +292,7 @@ export function creerRouteurIngredients() {
         const resultat = determinerPriorite(
           demandeA,
           demandeB,
-          Number(ingredient.quantite)
+          Number(ingredient.quantite),
         );
 
         if (resultat.statut === "erreur") {
@@ -263,7 +315,7 @@ export function creerRouteurIngredients() {
           erreur: "Impossible de vérifier la priorité.",
         });
       }
-    }
+    },
   );
 
   return routeur;
