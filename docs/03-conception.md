@@ -44,29 +44,30 @@ erDiagram
     PUBLICATION
 ```
 
-**Sprint 1**
+**Sprint 1 — Version Alpha**
 
 | Entité | Clés / types / contraintes |
 |---|---|
-| Utilisateur | `id` PK ; `nom` obligatoire ; `courriel` unique ; `mot_de_passe_hash` (jamais le mot de passe en clair) |
-| Cuisine | `id` PK ; `nom` obligatoire ; `type` ∈ {`personnelle`, `partagee`} ; `code_invitation` unique si partagée |
-| Membre_cuisine | PK (`utilisateur_id`, `cuisine_id`) ; `role` ∈ {`proprietaire`, `membre`} ; un seul propriétaire par cuisine |
+| Utilisateur | `id` PK ; `nom` obligatoire ; `courriel` unique ; mot de passe protégé |
+| Cuisine | `id` PK ; `nom` obligatoire ; cuisine associée à son utilisateur |
+| Ingredient | `id` PK ; `cuisine_id` ; `nom` obligatoire ; `quantite` ; `unite` ; `date_expiration` |
 
-## 2. Routes et événements temps réel
+Pour le Sprint 1, le modèle se concentre sur les utilisateurs, les cuisines
+personnelles et leur inventaire.
 
+Les entités liées aux cuisines partagées, aux recettes, au temps réel,
+à la planification et aux publications sont prévues pour les prochains sprints.
 ### Sprint 1 — pages
 
 | Page | Rôle | Récit |
 |---|---|---|
-| `/inscription` | Créer un compte | US-01 |
-| `/connexion` | Ouvrir une session | US-02 |
-| `/` | Liste des cuisines (session obligatoire) | US-04, US-05 |
-| `/cuisines/nouvelle` | Formulaire nom + type | US-04, US-05 |
-| `/cuisines/rejoindre` | Saisir un code d’invitation | US-06 |
-| `/cuisines/:id` | Fiche d’une cuisine | US-04, US-05 |
-| `/cuisines/:id/membres` | Liste / retirer (propriétaire seulement) | US-03, US-07 |
+| Inscription | Créer un compte | US-01 |
+| Connexion | Se connecter | US-02 |
+| Mes cuisines | Afficher les cuisines de l'utilisateur | US-04 |
+| Nouvelle cuisine | Créer une cuisine personnelle | US-04 |
+| Fiche cuisine | Consulter une cuisine | US-04 |
+| Inventaire | Consulter et gérer les ingrédients | US-08 à US-11 |
 
-Sans session : redirection vers `/connexion`.
 
 ### Sprint 1 — API
 
@@ -75,22 +76,21 @@ Sans session : redirection vers `/connexion`.
 | POST | `/api/inscription` | Créer un compte (US-01) |
 | POST | `/api/connexion` | Ouvrir une session (US-02) |
 | POST | `/api/deconnexion` | Fermer la session |
-| GET | `/api/cuisines` | Lister les cuisines de l’utilisateur |
-| POST | `/api/cuisines` | Créer personnelle ou partagée (US-04, US-05) |
-| GET | `/api/cuisines/:id` | Voir une cuisine dont on est membre |
-| POST | `/api/cuisines/rejoindre` | Rejoindre avec un code (US-06) |
-| GET | `/api/cuisines/:id/membres` | Lister les membres (US-07) |
-| DELETE | `/api/cuisines/:id/membres/:uid` | Retirer un membre — **propriétaire seulement** (US-03, US-07) |
+| GET | `/api/cuisines` | Lister les cuisines |
+| POST | `/api/cuisines` | Créer une cuisine (US-04) |
+| GET | `/api/cuisines/:id/ingredients` | Afficher les ingrédients d’une cuisine |
+| POST | `/api/cuisines/:id/ingredients` | Ajouter un ingrédient (US-08) |
+| PATCH | `/api/cuisines/:cuisineId/ingredients/:ingredientId/quantite` | Modifier la quantité d’un ingrédient (US-11) |
+| POST | `/api/cuisines/:cuisineId/ingredients/:ingredientId/priorite` | Vérifier la priorité entre deux demandes sur un ingrédient |
 
-Courriel déjà pris, mot de passe faux, code invalide : 400 avec message. Membre qui tente l’admin : 403.
+### Fonctionnalités prévues pour les prochains sprints
 
-### Suite — familles seulement
-
-- **Inventaire** — CRUD ingrédients, quantités (US-08 à US-11)
-- **Recettes** — consulter, recherche selon l’inventaire (US-12, US-13)
-- **Temps réel** — sockets inventaire + présence (US-15, US-16)
-- **Concurrence** — deux écritures sur le même ingrédient (US-17)
-- **Planning / publications** — repas et photos (`could`)
+- **Cuisines partagées** — rejoindre une cuisine, membres et permissions (US-03, US-05 à US-07)
+- **Recettes** — consultation et recherche selon l'inventaire (US-12, US-13)
+- **Temps réel** — synchronisation de l'inventaire et présence (US-15, US-16)
+- **Concurrence** — gestion des modifications simultanées (US-17)
+- **Planification** — planification des repas (US-14)
+- **Partage social** — publications de plats (US-18, US-19)
 
 ### Événements temps réel (émis / reçus)
 
@@ -115,11 +115,13 @@ Quatre à cinq écrans clés, dans [`maquettes/`](maquettes/). L’écran temps 
 
 Après connexion. Cuisine personnelle + partagées, bouton créer, badge Propriétaire / Membre. Nom vide → « Le nom de la cuisine est obligatoire ». Seul le propriétaire verra plus tard « Gérer les membres ». Pages inscription / connexion / membres : formulaires simples, pas de maquette dédiée.
 
-### Maquette 2 — Inventaire (sprint 2)
+### Maquette 2 — Inventaire (sprint 1)
 
 ![Maquette 2 — inventaire](maquettes/02-inventaire-cuisine.png)
 
-US-08 à US-11. Pas dans le sprint 1. Quantité invalide refusée ; suppression confirmée.
+Cette interface correspond aux récits US-08 à US-11 du Sprint 1.
+Elle permet d'ajouter, modifier et supprimer des ingrédients ainsi que
+de gérer leurs quantités.
 
 ### Maquette 3 — Cuisine partagée en temps réel (obligatoire, sprint 2–3)
 
@@ -175,3 +177,18 @@ de l'application tout en respectant les exigences techniques du projet.
 
 Docker et Docker Compose seront utilisés pour faciliter le démarrage
 de l'application et de PostgreSQL dans un environnement uniforme.
+
+### Décision 4 — Architecture utilisée pour la Version Alpha
+
+Pendant le Sprint 1, l'équipe a retenu une séparation entre le client
+et le serveur.
+
+Le client utilise React avec Vite pour l'interface et le serveur utilise
+Node.js avec Express pour exposer les routes de l'API.
+
+Ce choix a été conservé pour la Version Alpha parce que cette structure
+était déjà amorcée dans le projet et permettait à l'équipe d'avancer
+plus simplement sur les récits du Sprint 1.
+
+Cette décision représente un changement par rapport à la conception
+initiale qui prévoyait React Router en mode framework.
