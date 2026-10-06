@@ -147,3 +147,15 @@ Les fonctionnalités suivantes restent prioritaires et ne seront pas abandonnée
 - Gestion complète de l'inventaire d'ingrédients ;
 - Collaboration en temps réel et gestion de la concurrence ;
 - Configuration Docker, PostgreSQL, tests automatisés et déploiement final.
+
+### Responsable de la mêlée
+
+**Responsable :** Emmanuella
+
+### Bilan du Sprint 1
+
+- **Points engagés :** 20 points.
+- **Points livrés :** à confirmer selon les récits complètement terminés à la fin du sprint.
+- **Vélocité réelle :** à confirmer selon le nombre de points réellement livrés.
+- **Récits abandonnés :** à confirmer à la fin du Sprint 1.
+- **Bilan :** certaines fonctionnalités ont été développées pendant le sprint, mais seuls les récits complètement terminés et fonctionnels seront comptés comme livrés. Les fonctionnalités incomplètes seront déplacées au Sprint 2.
