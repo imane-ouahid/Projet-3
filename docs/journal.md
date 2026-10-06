@@ -72,41 +72,45 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 7 — mercredi 16 septembre 2026
 
-- **Présences** : Imane, lestyna, Emmanuella, Moussa
-- **Avancé** : Distribution et discussion des tâches
-- **Blocage** :
-- **Décisions** :Chaque membre de l'équipe à 2 taches a faires
+- **Présences** : Imane, Lestyna, Emmanuella, Moussa — absences : aucune.
+- **Avancé** : distribution et discussion des tâches du Sprint 1.
+- **Blocage** : aucun blocage majeur.
+- **Décisions** : chaque membre de l’équipe prend en charge deux tâches principales.
 
 ## Bloc 8 — vendredi 18 septembre 2026
 
-- **Présences** : Imane, lestyna, Emmanuella - absences : Moussa
-- **Avancé** :Discussion et confirmation des tâches
-- **Blocage** : conflits d'horaire de Moussa
-- **Décisions** :Comfirmation des tâches
+- **Présences** : Imane, Lestyna, Emmanuella — absence : Moussa.
+- **Avancé** : discussion et confirmation de la répartition des tâches.
+- **Blocage** : conflits d’horaire de Moussa.
+- **Décisions** : confirmation des tâches attribuées à chaque membre.
 
 ## Bloc 9 — mercredi 23 septembre 2026
 
-- **Présences** : Imane, lestyna, Emmanuella, Moussa
-- **Avancé** : Commencement des premières tâche par Imane
-- **Blocage** :
-- **Décisions** :Date limite pour chaque tâche et membre de l'équipe
+- **Présences** : Imane, Lestyna, Emmanuella, Moussa — absences : aucune.
+- **Avancé** : début des premières tâches du Sprint 1, notamment celles d’Imane.
+- **Blocage** : aucun blocage majeur.
+- **Décisions** : fixer une date limite pour les tâches attribuées à chaque membre de l’équipe.
 
 ## Bloc 10 — vendredi 25 septembre 2026
 
-- **Présences** : Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
-- **Avancé** : Emmanuella = ( finis mes récits 4 et 8 )
-- **Blocage** :Emmanuella = (Comprendre l'architecture du projet)
-- **Décisions** : Emmanuella = (recherche et obsevation des tâches faites par les membres de l'équipe)
+- **Présences** : aucune — absences : Imane, Lestyna, Emmanuella, Moussa.
+- **Avancé** : Emmanuella a terminé ses récits #04 et #08.
+- **Blocage** : Emmanuella a eu besoin de mieux comprendre l’architecture générale du projet.
+- **Décisions** : Emmanuella fait des recherches et observe le travail réalisé par les autres membres afin de mieux comprendre les différentes parties du projet.
 
 ## Bloc 11 — mercredi 30 septembre 2026
 
-- **Présences** : Emmanuella — absences : Imane, lestyna, Moussa
-- **Avancé** : (Imane: tâche fini, Emmanuella: tâche fini)
-- **Blocage** :
-- **Décisions** :(Communication)
+- **Présences** : Emmanuella — absences : Imane, Lestyna, Moussa.
+- **Avancé** : les tâches d’Imane et d’Emmanuella sont indiquées comme terminées.
+- **Blocage** : communication limitée en raison des absences.
+- **Décisions** : améliorer la communication entre les membres et faire le suivi des tâches restantes.
 
 ## Bloc 12 — vendredi 2 octobre 2026
 
+- **Présences** : aucune — absences : Imane, Lestyna, Emmanuella, Moussa.
+- **Avancé** : les tâches de Moussa sont indiquées comme terminées.
+- **Blocage** : absence de l’équipe pendant le bloc.
+- **Décisions** : maintenir la communication entre les membres afin de terminer et vérifier le Sprint 1.
 - **Présences** :Aucune  — absences : Imane, lestyna, Emmanuella, Moussa
 - **Avancé** :(Moussa : tâche fini)
 - **Blocage** :
