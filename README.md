@@ -1,21 +1,24 @@
 # RichCook
 
-RichCook est une application web collaborative permettant de gérer
-les ingrédients disponibles dans des cuisines personnelles ou partagées
-et de trouver des recettes selon les ingrédients disponibles.
+RichCook est une application web collaborative permettant de gérer les ingrédients disponibles dans des cuisines personnelles ou partagées et de trouver des recettes selon les ingrédients disponibles.
 
 ## Objectif
 
-L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser
-les aliments qu'ils possèdent, réduire le gaspillage alimentaire et
-faciliter la cuisine collaborative.
+L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
 
 ## État du projet
 
-Le projet est actuellement en phase de conception et de préparation
-du Sprint 1.
+Le projet est actuellement à la **Version Alpha — Sprint 1**.
 
-## Technologies prévues
+Cette première version se concentre principalement sur :
+
+- la création d'un compte ;
+- la connexion d'un utilisateur ;
+- la création d'une cuisine personnelle ;
+- l'ajout, la modification et la suppression d'ingrédients ;
+- la gestion des quantités de l'inventaire.
+
+## Technologies utilisées
 
 - Node.js
 - React
@@ -24,6 +27,44 @@ du Sprint 1.
 - Docker
 - Socket.IO
 - GitHub Actions
+
+## Démarrage de l'application avec Docker
+
+À partir de la racine du projet :
+
+```bash
+À COMPLÉTER — commande Docker utilisée par l'équipe
+```
+
+Une fois l'application démarrée, ouvrir :
+
+```text
+À COMPLÉTER — adresse de l'application
+```
+
+## Exécution des tests
+
+Pour lancer les tests :
+
+```bash
+À COMPLÉTER — commande utilisée pour exécuter les tests
+```
+
+## Comptes de démonstration
+
+Les comptes de démonstration sont chargés automatiquement au démarrage de l'application.
+
+| Rôle | Courriel | Mot de passe |
+|---|---|---|
+| Utilisateur | À COMPLÉTER | À COMPLÉTER |
+
+## Fonctionnalités simulées dans l'Alpha
+
+Certaines fonctionnalités prévues pour les prochains sprints ne sont pas encore complètement implémentées dans la Version Alpha.
+
+**À COMPLÉTER avec les éléments réellement simulés dans l'application.**
+
+Les fonctionnalités de collaboration en temps réel, de recettes, de planification et de partage social sont prévues dans les prochains sprints.
 
 ## Structure du projet
 
@@ -43,4 +84,5 @@ du Sprint 1.
 - [Organisation de l'équipe](docs/05-equipe.md)
 - [Risques](docs/06-risques.md)
 - [Journal de bord](docs/journal.md)
+- [Rétrospective du Sprint 1](docs/retrospectives/sprint-1.md)
 - [Maquettes](docs/maquettes/)
