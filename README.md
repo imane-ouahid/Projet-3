@@ -66,6 +66,13 @@ Certaines fonctionnalités prévues pour les prochains sprints ne sont pas encor
 
 Les fonctionnalités de collaboration en temps réel, de recettes, de planification et de partage social sont prévues dans les prochains sprints.
 
+Fichier JSON pour "user" à la place de PostgreSQL (table utilisateur au Sprint 2).
+Inscription et connexion.
+Céer une cuisine personnelle.
+Inventaire ingrédients (Ajouter - modifier - supprimer).
+
+
+
 ## Structure du projet
 
 - `Client/` : interface de l'application
