@@ -62,8 +62,6 @@ Les comptes de démonstration sont chargés automatiquement au démarrage de l'a
 
 Certaines fonctionnalités prévues pour les prochains sprints ne sont pas encore complètement implémentées dans la Version Alpha.
 
-**À COMPLÉTER avec les éléments réellement simulés dans l'application.**
-
 Les fonctionnalités de collaboration en temps réel, de recettes, de planification et de partage social sont prévues dans les prochains sprints.
 
 Fichier JSON pour "user" à la place de PostgreSQL (table utilisateur au Sprint 2).
