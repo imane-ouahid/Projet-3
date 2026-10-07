@@ -65,6 +65,13 @@ Les données enregistrées dans PostgreSQL sont conservées grâce à un volume 
 
 Cela permet de conserver les cuisines et les ingrédients même après l'arrêt et le redémarrage de l'application.
 
+## Compte de démonstration
+
+Pour tester la connexion à l'application :
+
+- Courriel : imane@test.com
+- Mot de passe : imanetest
+
 ## Fonctionnalités du Sprint 1
 
 Le Sprint 1 comprend notamment :
