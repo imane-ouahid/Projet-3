@@ -111,3 +111,10 @@ planification, collaboration temps réel, partage social.
 - **Avancé** : les tâches de Moussa sont indiquées comme terminées.
 - **Blocage** : absence de l’équipe pendant le bloc.
 - **Décisions** : maintenir la communication entre les membres afin de terminer et vérifier le Sprint 1.
+
+## Bloc 13 — Mardi 6 octobre 2026
+
+- **Présences** : Lestyna — absences : aucune
+- **Avancé** : les tâches de Lestyna sont indiquées comme terminées.
+- **Blocage** : aucun blocage majeur.
+- **Décisions** : Valider l'intégration de PostgreSQL
