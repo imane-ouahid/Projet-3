@@ -36,50 +36,13 @@ Pour démarrer RichCook, il faut avoir **Docker Desktop** installé et démarré
 À la racine du projet, exécuter :
 
 ```bash
-docker compose up --build# RichCook
-
-RichCook est une application web collaborative permettant de gérer les ingrédients disponibles dans des cuisines personnelles ou partagées et de trouver des recettes selon les ingrédients disponibles.
-
-## Objectif
-
-L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
-
-## État du projet
-
-Le projet est actuellement à la **Version Alpha — Sprint 1**.
-
-Cette première version se concentre principalement sur :
-
-- la création d'un compte ;
-- la connexion d'un utilisateur ;
-- la création d'une cuisine personnelle ;
-- l'ajout, la modification et la suppression d'ingrédients ;
-- la gestion des quantités de l'inventaire.
-
-## Technologies utilisées
-
-- Node.js
-- React
-- React Router
-- PostgreSQL
-- Docker
-- Socket.IO
-- GitHub Actions
-
-## Démarrage de l'application
-
-Pour démarrer RichCook, il faut avoir **Docker Desktop** installé et démarré.
-
-À la racine du projet, exécuter :
-
-```bash
 docker compose up --build
 ```
 
 Docker démarre automatiquement :
 
-- le client React;
-- le serveur Node.js / Express;
+- le client React ;
+- le serveur Node.js / Express ;
 - la base de données PostgreSQL.
 
 Une fois les services démarrés, ouvrir l'application à l'adresse :
@@ -106,13 +69,29 @@ Cela permet de conserver les cuisines et les ingrédients même après l'arrêt 
 
 Le Sprint 1 comprend notamment :
 
-- création d'un compte;
-- connexion;
-- création d'une cuisine personnelle;
-- ajout d'un ingrédient dans une cuisine;
-- modification d'une quantité;
-- suppression d'un ingrédient;
+- création d'un compte ;
+- connexion ;
+- création d'une cuisine personnelle ;
+- ajout d'un ingrédient dans une cuisine ;
+- modification d'un ingrédient ;
+- modification d'une quantité ;
+- suppression d'un ingrédient ;
 - gestion des quantités.
+
+## Tests
+
+Pour exécuter les tests automatisés, utiliser la commande suivante à la racine du projet :
+
+```bash
+npm test
+```
+
+Les tests automatisés vérifient notamment :
+
+- la création d'un compte ;
+- la connexion d'un utilisateur.
+
+Les tests sont également exécutés automatiquement avec **GitHub Actions** lors des Pull Requests vers `main`.
 
 ## Arrêter l'application
 
@@ -134,7 +113,7 @@ docker compose up
 
 - `Client/` : interface de l'application
 - `Server/` : partie serveur
-- `database/` : base de données et scripts PostgreSQL
+- `Server/database/` : base de données et scripts PostgreSQL
 - `docs/` : documentation du projet
 - `tests/` : tests automatisés
 - `.github/workflows/` : automatisation des tests avec GitHub Actions
