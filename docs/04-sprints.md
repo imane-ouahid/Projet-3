@@ -48,14 +48,14 @@ Permettre la collaboration entre plusieurs utilisateurs via les cuisines partag�
 
 ### Récits prévus
 
-| Récit |                     Description                       | Points |
-| :---: | ----------------------------------------------------- | :----: | :----: |
+| Récit |                     Description                       | Points |           | 
+| :---: | ----------------------------------------------------- | :----: |-----------|
 |  #03  | Gérer les permissions d'une cuisine                   |   5    |Moussa     |
 |  #05  | Créer une cuisine partagée                            |   5    |Emmanuella |
 |  #06  | Rejoindre une cuisine                                 |   5    |Emmanuella |
-|  #07  | Gérer les membres d'une cuisine                       |   5    |Lestyna   |
-|  #13  | Consulter une recette                                 |   3    |Lestyna   |
-|  #15  | Voir les modifications de l'inventaire en temps réel  |   8    |Imane     |
+|  #07  | Gérer les membres d'une cuisine                       |   5    |Lestyna    |
+|  #13  | Consulter une recette                                 |   3    |Lestyna    |
+|  #15  | Voir les modifications de l'inventaire en temps réel  |   8    |Imane      |
 
 **Total : 31 points**
 
