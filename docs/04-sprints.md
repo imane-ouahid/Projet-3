@@ -155,7 +155,42 @@ Les fonctionnalités suivantes restent prioritaires et ne seront pas abandonnée
 ### Bilan du Sprint 1
 
 - **Points engagés :** 20 points.
-- **Points livrés :** à confirmer selon les récits complètement terminés à la fin du sprint.
-- **Vélocité réelle :** à confirmer selon le nombre de points réellement livrés.
-- **Récits abandonnés :** à confirmer à la fin du Sprint 1.
-- **Bilan :** certaines fonctionnalités ont été développées pendant le sprint, mais seuls les récits complètement terminés et fonctionnels seront comptés comme livrés. Les fonctionnalités incomplètes seront déplacées au Sprint 2.
+- **Points livrés :** 20 points.
+- **Vélocité réelle :** 20 points.
+- **Récits abandonnés :** aucun.
+- **Bilan :** Les sept récits engagés ont été terminés. L'équipe a livré l'inscription, la connexion, la création d'une cuisine personnelle et la gestion complète de l'inventaire. La version Alpha fonctionne avec Docker Compose et PostgreSQL. La vélocité de 20 points servira de référence pour planifier le Sprint 2.
+  
+### Responsable de la mêlée — Sprint 2
+
+**Responsable :** Lestyna
+
+### Planification du Sprint 2
+
+**Points engagés prévus :** 31 points.
+
+**Capacité de référence :** 20 points, selon la vélocité du Sprint 1.
+
+**Écart :** 11 points supplémentaires par rapport au Sprint 1.
+
+L'équipe prévoit de développer les cuisines partagées, les permissions, la gestion des membres, la consultation des recettes et la synchronisation de l'inventaire en temps réel.
+
+La charge prévue dépasse la vélocité précédente. L'équipe devra donc suivre l'avancement des récits et appliquer son ordre d'abandon en cas de retard.
+
+### Bilan du Sprint 2
+
+*À compléter à la fin du sprint.*
+
+- **Points engagés :** 31 points, à confirmer selon l'engagement final.
+- **Points livrés :** à compléter.
+- **Vélocité réelle :** à compléter.
+- **Récits abandonnés :** à compléter.
+- **Bilan :** à rédiger selon les fonctionnalités réellement terminées et testées.
+
+### Ordre d'abandon — Sprint 2
+
+Si l'équipe prend du retard, les récits suivants seront retirés du Sprint 2 dans cet ordre :
+
+1. **#13 — Consulter une recette (3 points)** : cette fonctionnalité peut être reportée au Sprint 3.
+2. **#07 — Gérer les membres d'une cuisine (5 points)** : les fonctionnalités avancées de gestion des membres peuvent être reportées, tout en conservant les permissions nécessaires à la bêta.
+
+Les priorités restent la connexion GitHub, les rôles et permissions, la création et le partage des cuisines, ainsi que la synchronisation de l'inventaire en temps réel.
