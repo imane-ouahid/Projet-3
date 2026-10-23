@@ -47,7 +47,7 @@ Un récit n’est pas terminé quand « ça marche sur mon ordinateur ». Il l�
 quand tout ceci est vrai :
 
 - le code est fusionné dans `main` par une demande de tirage revue par un coéquipier;
-- l’intégration continue  ;
+- la chaîne d'intégration continue (CI) est verte et les tests automatisés réussissent ;
 - des tests couvrent le comportement ajouté, y compris les
   cas d’erreur qui figurent dans les critères d’acceptation ;
 - tous les critères d’acceptation du récit sont satisfaits, de façon
@@ -64,6 +64,18 @@ pas dans l’incrément.
 ## Conventions
 
 ### Branches
+
+Chaque membre travaille sur une branche créée à partir de `main`.
+
+Exemples :
+- `feat/03-permissions`
+- `feat/05-cuisine-partagee`
+- `feat/06-rejoindre-cuisine`
+- `feat/07-gestion-membres`
+- `feat/13-consulter-recette`
+- `feat/15-temps-reel`
+
+Une fois le travail terminé, le membre ouvre une demande de tirage (PR). Un autre membre vérifie le code et les tests avant la fusion dans `main`.
 
 
 
@@ -122,10 +134,64 @@ pas « avoir tout fait ».
 
 Les contributions de chaque membre doivent être associées aux tickets, commits et demandes de tirage correspondants dans le dépôt GitHub.
 
-Les liens vers les demandes de tirage seront ajoutés lorsque les récits du Sprint 1 seront terminés et fusionnés dans `main`.
+Les contributions du Sprint 1 sont terminées. Les liens vers les demandes de tirage et les commits seront ajoutés ou vérifiés à partir de l'historique GitHub.
 
 ### Définition de « terminé »
 
 La définition de « terminé » reste celle établie par l'équipe : un récit est considéré comme terminé seulement lorsqu'il respecte ses critères d'acceptation, fonctionne dans l'environnement prévu et est intégré dans `main`.
 
 Un récit incomplet à la fin du Sprint 1 n'est pas compté comme livré et sera déplacé au sprint suivant.
+
+---
+
+## Contributions individuelles — Sprint 2
+
+Le Sprint 2 vise à développer les cuisines partagées, les permissions, la consultation des recettes et la mise à jour de l'inventaire en temps réel.
+
+### Répartition des récits
+
+| Membre | Récits sous sa responsabilité | Points | Travail prévu |
+|---|---|---|---|
+| Moussa | #03 — Gérer les permissions d'une cuisine | 5 | Mettre en place les rôles propriétaire et membre et vérifier les autorisations côté serveur. |
+| Emmanuella | #05 — Créer une cuisine partagée ; #06 — Rejoindre une cuisine | 10 | Permettre la création d'une cuisine partagée, la génération d'un code d'invitation et l'adhésion d'un utilisateur à une cuisine. |
+| Lestyna | #07 — Gérer les membres d'une cuisine ; #13 — Consulter une recette | 8 | Permettre la gestion des membres selon les permissions et la consultation des recettes. |
+| Imane | #15 — Voir les modifications de l'inventaire en temps réel | 8 | Intégrer Socket.IO pour synchroniser les modifications de l'inventaire entre plusieurs utilisateurs. |
+
+**Total prévu : 31 points.**
+
+### Responsable de la mêlée — Sprint 2
+
+**Lestyna** est la Scrum Master du Sprint 2.
+
+Elle assure le suivi de l'avancement des récits, aide à identifier les blocages et veille à ce que les demandes de tirage soient vérifiées avant leur fusion.
+
+### Travail technique commun
+
+En plus des récits, l'équipe doit assurer :
+
+- La connexion et la déconnexion avec GitHub OAuth 2.
+- La création automatique d'un utilisateur lors de sa première connexion GitHub.
+- L'attribution du rôle par défaut.
+- La vérification des permissions côté serveur.
+- Le fonctionnement de Docker Compose avec un fichier `.env`.
+- Les tests automatisés et la validation par GitHub Actions.
+- La mise à jour des documents et du journal.
+
+Les responsables de ces travaux techniques seront précisés avec l'équipe.
+
+### Suivi des contributions réalisées
+
+*À compléter pendant le Sprint 2 selon le travail réellement effectué.*
+
+| Membre | Réalisations effectives | Liens vers les PR |
+|---|---|---|
+| Moussa | À compléter | À ajouter |
+| Emmanuella | À compléter | À ajouter |
+| Lestyna | À compléter | À ajouter |
+| Imane | À compléter | À ajouter |
+
+### Bilan des contributions — Sprint 2
+
+À la fin du sprint, chaque membre indiquera les récits terminés, les tests réalisés, les autres contributions au projet et les demandes de tirage correspondantes.
+
+Les contributions devront correspondre à l'historique GitHub.
