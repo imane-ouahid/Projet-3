@@ -1,4 +1,4 @@
-# Risques — RichCook (les solutions) MOUSSA
+# Risques — RichCook (les solutions) 
 
 ## R1 — Le temps réel de l’inventaire ne fonctionne pas de bout en bout
 
@@ -7,7 +7,7 @@ Le cœur de RichCook, ce n’est pas une liste d’ingrédients : c’est de voi
 * **Probabilité** : élevée.
 * **Impact** : élevé — c’est l’exigence technique 5, et l’argumentaire du sujet au point de contrôle 1.
 * **Signal d’alerte** : à la mi-sprint 2, deux navigateurs ouverts sur la même cuisine : modifier le lait dans l’un ne change rien dans l’autre en moins d’une seconde.
-* **Atténuation** : dès le sprint 1, isoler un événement unique (`ingredient:updated`) dans une page de démonstration à deux clients, avant d’y brancher l’interface complète. Plan B si le signal se déclenche : basculer sur un rafraîchissement périodique (polling toutes les 2 secondes) pour l’inventaire, et reporter la présence en ligne (US-16) en `could`.
+* **Atténuation** : - **Atténuation :** pendant le Sprint 2, commencer par un seul événement Socket.IO, par exemple `ingredient:updated`. Tester avec deux navigateurs connectés à la même cuisine pour vérifier que les modifications apparaissent sans rechargement. En cas de difficulté, réduire le nombre d'événements à gérer et se concentrer sur un seul parcours fonctionnel. Le polling peut servir de solution temporaire, mais ne remplace pas l'exigence WebSocket de la bêta.
 * **Solution** : mettre en place Socket.IO côté serveur et côté client afin que chaque modification de l’inventaire soit envoyée automatiquement à tous les membres connectés à la même cuisine. Tester la fonctionnalité avec au moins deux navigateurs avant de l’intégrer à l’interface complète.
 
 ## R2 — Deux membres vident le même ingrédient et l’inventaire devient faux
@@ -16,7 +16,7 @@ Le point de concurrence (exigence 6, US-17) n’est pas un cas d’école : dans
 
 * **Probabilité** : moyenne.
 * **Impact** : élevé — un inventaire incohérent casse la recherche de recettes et la confiance dans l’application.
-* **Signal d’alerte** : un test automatisé qui envoie deux `PUT` simultanés sur le même ingrédient échoue encore à la fin du sprint 2 (quantité négative, ou total différent de la somme des opérations).
+* **Signal d’alerte** : pendant le Sprint 3, deux utilisateurs modifient simultanément la quantité du même ingrédient et l'inventaire affiche une quantité incorrecte, négative ou incohérente.
 * **Atténuation** : traiter la quantité par une opération SQL atomique (`UPDATE … SET quantite = quantite - $1 WHERE … AND quantite >= $1`) plutôt que lire-modifier-écrire dans l’application. Plan B : refuser la seconde écriture avec un message explicite (« l’inventaire a changé, rechargez ») et forcer un rafraîchissement, plutôt que d’afficher un chiffre faux.
 * **Solution** : utiliser une opération SQL atomique pour modifier les quantités directement dans PostgreSQL et empêcher qu’une quantité devienne négative. En cas de conflit entre deux modifications simultanées, refuser la seconde opération et actualiser automatiquement l’inventaire afin d’afficher la quantité correcte.
 
@@ -26,9 +26,8 @@ Le point de concurrence (exigence 6, US-17) n’est pas un cas d’école : dans
 
 * **Probabilité** : élevée (le trou est déjà visible dans `03-conception.md`).
 * **Impact** : élevé — sans source de recettes, US-12 et US-13 n’ont rien à afficher, et le sprint 1 qui prévoit « consulter une recette » tourne à vide.
-* **Signal d’alerte** : au début du sprint 1, on n’a toujours pas un jeu de 15 à 20 recettes avec leurs ingrédients, stocké dans PostgreSQL, utilisable hors ligne.
-* **Atténuation** : décider maintenant que les recettes du sprint 1 sont **internes** (jeu de données chargé au démarrage de Docker). Aucune API externe dans la version de session. La table `RecetteIngredient` est ajoutée au modèle dès le sprint 1. Une API tierce, si elle est un jour envisagée, reste hors portée.
-* **Solution** : créer une base interne contenant au minimum 15 à 20 recettes enregistrées directement dans PostgreSQL avec leurs ingrédients. Ajouter une table `RecetteIngredient` permettant d’associer chaque recette à ses ingrédients. RichCook pourra ainsi rechercher des recettes selon l’inventaire disponible sans dépendre d’une API externe.
+* **Signal d'alerte :** au début du développement du récit #13 pendant le Sprint 2, aucune source de recettes n'est disponible et aucune recette ne peut être consultée dans l'application.
+* **Atténuation :** choisir une source de recettes simple et fiable. Privilégier un catalogue interne enregistré dans PostgreSQL pour éviter de dépendre d'une API externe. Prévoir les données nécessaires à la consultation des recettes et à leur association avec les ingrédients.
 
 ## R4 — Les photos ou vidéos de plats alourdissent un sprint qui n’en a pas besoin
 
@@ -48,7 +47,7 @@ La vision retient Node.js, React Router v7 en mode framework, Docker et GitHub A
 * **Impact** : élevé — l’incrément alpha du sprint 1 est le socle, pas l’accueil marketing.
 * **Signal d’alerte** : à la fin de la première semaine du sprint 1, un clone neuf ne démarre pas avec `docker compose up`, ou la CI n’exécute aucun test.
 * **Atténuation** : geler le prototype Vite comme référence visuelle seulement. Première tâche du sprint 1 : application React Router v7 framework + PostgreSQL + Docker Compose + un workflow GitHub Actions qui lance les tests, avant d’y recoller l’inventaire. Plan B : si le mode framework bloque l’équipe plus de trois jours, on documente le choix (Vite + Express, ou équivalent) dans le registre de décisions et on assume l’apprentissage, plutôt que de rester coincés sans alpha.
-* **Solution** : utiliser le projet Vite actuel uniquement comme référence visuelle et mettre en place dès le début du sprint 1 la pile prévue : React Router v7, Node.js, PostgreSQL, Docker Compose et GitHub Actions. Vérifier qu’un nouveau clone du projet peut démarrer avec `docker compose up` et que les tests sont exécutés automatiquement par la CI avant de poursuivre le développement des autres fonctionnalités.
+* **Solution :** conserver et stabiliser la pile technique utilisée pour la version Alpha : React, Vite, Node.js, Express, PostgreSQL, Docker Compose et GitHub Actions. Vérifier que l'application démarre sur un clone neuf avec la commande indiquée dans le README et que les tests automatisés s'exécutent correctement dans la CI. Documenter les choix techniques réels dans `03-conception.md`.
 
 # Bilan des risques — Sprint 1
 
@@ -107,3 +106,44 @@ Certaines absences et le travail effectué à différents moments rendent plus d
 ## Conclusion du Sprint 1
 
 Les principaux risques techniques liés au temps réel, à la concurrence et aux recettes restent à surveiller puisqu'ils concernent surtout les prochains sprints. Le Sprint 1 a surtout montré l'importance de mieux intégrer le travail des différents membres et de maintenir un suivi régulier du projet.
+
+# Risques à surveiller — Sprint 2
+
+## R8 — La connexion GitHub ne fonctionne pas pour un nouvel utilisateur
+
+- **Probabilité :** moyenne.
+- **Impact :** élevé.
+- **Risque :** la connexion GitHub peut fonctionner avec les comptes de l'équipe, mais échouer avec un compte inconnu.
+- **Signal d'alerte :** un nouveau compte GitHub ne peut pas se connecter ou ne reçoit pas le rôle par défaut.
+- **Atténuation :** tester OAuth 2 avec un compte GitHub jamais utilisé dans RichCook. Vérifier les variables du `.env`, l'adresse de retour et la création automatique de l'utilisateur.
+
+## R9 — Les permissions ne sont pas correctement vérifiées
+
+- **Probabilité :** moyenne.
+- **Impact :** élevé.
+- **Risque :** un membre pourrait effectuer une action réservée au propriétaire de la cuisine.
+- **Signal d'alerte :** un membre réussit à effectuer une action interdite en envoyant directement une requête à l'API.
+- **Atténuation :** vérifier les rôles et les permissions dans les routes du serveur. Ajouter des tests automatisés pour les actions autorisées et refusées.
+
+## R10 — Le partage des cuisines ne fonctionne pas entre plusieurs utilisateurs
+
+- **Probabilité :** moyenne.
+- **Impact :** élevé.
+- **Risque :** un utilisateur pourrait créer une cuisine partagée, mais un autre utilisateur ne pourrait pas la rejoindre ou consulter son inventaire.
+- **Signal d'alerte :** le code d'invitation est généré, mais un deuxième compte ne peut pas rejoindre la cuisine.
+- **Atténuation :** tester le parcours complet avec deux comptes : création de la cuisine, génération du code, invitation, adhésion et consultation de l'inventaire.
+
+## Suivi des risques du Sprint 2
+
+Les risques R1, R3, R6 et R7 restent à surveiller pendant le Sprint 2.
+
+Les nouveaux risques R8, R9 et R10 seront évalués pendant le développement et les tests. Leur état sera mis à jour à la fin du sprint.
+
+## Bilan des risques — Sprint 2
+
+*À compléter à la fin du Sprint 2.*
+
+- **Risques matérialisés :** à compléter.
+- **Risques disparus ou réduits :** à compléter.
+- **Nouveaux risques :** à compléter.
+- **Mesures appliquées :** à compléter.
