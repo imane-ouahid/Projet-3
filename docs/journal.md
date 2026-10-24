@@ -118,3 +118,25 @@ planification, collaboration temps réel, partage social.
 - **Avancé** : les tâches de Lestyna sont indiquées comme terminées.
 - **Blocage** : aucun blocage majeur.
 - **Décisions** : Valider l'intégration de PostgreSQL
+
+---
+
+# Sprint 2 — Version Bêta
+
+##  Bloc 13  — Vendredi 23 octobre 2026
+
+- **Présences :** à confirmer (préparation documentaire).
+- **Avancé :** révision des documents `04-sprints.md`, `05-equipe.md`, `06-risques.md` et `03-conception.md` pour préparer le Sprint 2.
+- **Blocage :** plusieurs éléments techniques restent à développer ou à vérifier, notamment la connexion GitHub OAuth 2, les permissions et le temps réel.
+- **Décisions :** Lestyna est Scrum Master du Sprint 2. Les priorités sont les cuisines partagées, les rôles et permissions, la connexion GitHub et la synchronisation de l'inventaire avec Socket.IO.
+
+## Bloc — Lundi 26 octobre 2026
+
+*À compléter après le point de contrôle.*
+
+- **Présences :** à compléter.
+- **Avancé :** à compléter selon la démonstration réellement effectuée.
+- **Blocage :** à compléter.
+- **Décisions :** à compléter.
+
+
