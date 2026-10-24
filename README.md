@@ -8,15 +8,21 @@ L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les alimen
 
 ## État du projet
 
-Le projet est actuellement à la **Version Alpha — Sprint 1**.
+La **Version Alpha — Sprint 1** est terminée.
 
-Cette première version se concentre principalement sur :
+L'équipe travaille maintenant sur la **Version Bêta — Sprint 2**.
 
-- la création d'un compte ;
-- la connexion d'un utilisateur ;
-- la création d'une cuisine personnelle ;
-- l'ajout, la modification et la suppression d'ingrédients ;
-- la gestion des quantités de l'inventaire.
+La version Alpha comprend l'inscription, la connexion, la création d'une cuisine personnelle et la gestion des ingrédients.
+
+Le Sprint 2 prévoit :
+- la connexion avec GitHub OAuth 2 ;
+- la création et l'adhésion aux cuisines partagées ;
+- la gestion des rôles et permissions ;
+- la gestion des membres ;
+- la consultation des recettes ;
+- la première synchronisation de l'inventaire en temps réel avec Socket.IO.
+
+Ces fonctionnalités sont en cours de préparation ou de développement. Elles ne sont pas toutes disponibles dans la version actuelle.
 
 ## Technologies utilisées
 
@@ -51,6 +57,26 @@ http://localhost:5173
 
 L'API fonctionne sur le port `3001`.
 
+## Configuration de l'environnement
+
+Le projet utilise un fichier `.env` pour certaines informations de configuration.
+
+Un fichier `.env.example` est fourni avec le projet pour présenter les variables nécessaires.
+
+Avant de démarrer l'application :
+
+1. Copier `.env.example` et renommer la copie `.env`.
+2. Remplir les variables avec les valeurs nécessaires.
+3. Vérifier que Docker Desktop est démarré.
+
+Les identifiants et secrets GitHub OAuth 2 doivent être placés dans `.env`.
+
+Le fichier `.env` réel ne doit jamais être envoyé sur GitHub. Il est transmis au professeur par le moyen privé demandé.
+
+L'adresse de retour OAuth doit correspondre à celle configurée dans l'application GitHub OAuth.
+
+**Remarque :** les noms exacts des variables doivent correspondre à ceux utilisés dans le code et dans Docker Compose.
+
 ## Base de données
 
 La base de données PostgreSQL est créée automatiquement lors du premier démarrage avec Docker.
@@ -71,6 +97,17 @@ Pour tester la connexion à l'application :
 
 - Courriel : imane@test.com
 - Mot de passe : imanetest
+  
+### Comptes de démonstration — Version Bêta
+
+Les comptes nécessaires à la démonstration des différents rôles seront ajoutés après leur création et leur vérification.
+
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Propriétaire | À compléter | À compléter |
+| Membre | À compléter si nécessaire | À compléter si nécessaire |
+
+La connexion GitHub OAuth 2 sera également testée avec un nouvel utilisateur.
 
 ## Fonctionnalités du Sprint 1
 
@@ -84,6 +121,27 @@ Le Sprint 1 comprend notamment :
 - modification d'une quantité ;
 - suppression d'un ingrédient ;
 - gestion des quantités.
+
+  
+## Démonstration prévue — Sprint 2
+
+Pour la Version Bêta, l'équipe devra pouvoir démontrer :
+
+1. Le démarrage de l'application à partir d'un nouveau clone du dépôt avec Docker Compose.
+2. La connexion avec un compte GitHub jamais utilisé dans RichCook.
+3. La création automatique de l'utilisateur et l'attribution de son rôle par défaut.
+4. Le respect des permissions selon le rôle de l'utilisateur.
+5. Une modification de l'inventaire visible dans deux navigateurs sans recharger la page.
+6. La conservation des modifications dans PostgreSQL après un redémarrage.
+7. La réussite des tests automatisés et de GitHub Actions.
+
+Les fonctionnalités qui ne sont pas encore disponibles ne doivent pas être présentées comme terminées.
+
+### Simulations
+
+Les éventuelles fonctionnalités simulées seront indiquées explicitement ici et dans l'interface de l'application.
+
+**Simulations actuellement déclarées :** à confirmer avec l'équipe.
 
 ## Tests
 
