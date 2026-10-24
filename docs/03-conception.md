@@ -308,3 +308,18 @@ Les permissions seront également testées avec des requêtes directes à l'API.
 Chaque cuisine disposera de son propre espace Socket.IO.
 
 **À compléter :** méthode exacte de partage de session entre Express et Socket.IO, selon l'implémentation retenue.
+
+### Décision 8 — Deux méthodes de connexion
+
+RichCook permettra aux utilisateurs de choisir entre deux méthodes d'authentification :
+
+- **Courriel et mot de passe :** l'utilisateur peut créer un compte et se connecter avec ses identifiants.
+- **GitHub OAuth 2 :** l'utilisateur peut se connecter avec son compte GitHub, sans créer de mot de passe RichCook.
+
+Lors de la première connexion avec GitHub, le serveur créera automatiquement un compte RichCook et lui attribuera le rôle par défaut.
+
+Les deux méthodes utiliseront le système de session de l'application.
+
+L'authentification sera gérée côté serveur. Les mots de passe locaux seront conservés sous forme de hachages sécurisés.
+
+L'équipe devra également prévoir la gestion des comptes existants afin d'éviter les doublons et les associations de comptes non autorisées.
