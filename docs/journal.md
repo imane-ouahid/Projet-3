@@ -130,7 +130,7 @@ planification, collaboration temps réel, partage social.
 - **Blocage :** plusieurs éléments techniques restent à développer ou à vérifier, notamment la connexion GitHub OAuth 2, les permissions et le temps réel.
 - **Décisions :** Lestyna est Scrum Master du Sprint 2. Les priorités sont les cuisines partagées, les rôles et permissions, la connexion GitHub et la synchronisation de l'inventaire avec Socket.IO.
 
-## Bloc — Lundi 26 octobre 2026
+## Bloc 14 — Lundi 26 octobre 2026
 
 *À compléter après le point de contrôle.*
 
