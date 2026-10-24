@@ -9,12 +9,14 @@ services:
       - VITE_API_PROXY=http://server:3001
     depends_on:
       - server
-  server:
+    server:
     build:
       context: ./Server
       dockerfile: Dockerfile
     ports:
       - "3001:3001"
+    env_file:
+      - .env
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@database:5432/richcook
     depends_on:
