@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -13,6 +14,25 @@ jobs:
   tests:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: richcook_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d richcook_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/richcook_test
+      SESSION_SECRET: secret-temporaire-pour-les-tests
+
     steps:
       - name: Recuperer le projet
         uses: actions/checkout@v4
@@ -25,6 +45,15 @@ jobs:
 
       - name: Installer les dependances
         run: npm ci
+
+      - name: Creer les tables PostgreSQL
+        run: |
+          PGPASSWORD=postgres psql \
+            -h localhost \
+            -U postgres \
+            -d richcook_test \
+            -v ON_ERROR_STOP=1 \
+            -f Server/database/schema.sql
 
       - name: Executer les tests
         run: npm test

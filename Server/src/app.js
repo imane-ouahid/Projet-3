@@ -1,5 +1,4 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+
 import express from "express";
 import cors from "cors";
 import session from "express-session";
@@ -10,12 +9,8 @@ import { creerRouteurIngredients } from "./routes/ingredients.js";
 import { creerRouteurGithub } from "./routes/github.js";
 
 
-const ici = path.dirname(fileURLToPath(import.meta.url));
-
-export function creerApp({ fichierUtilisateurs } = {}) {
-  const store = creerStoreUtilisateurs(
-    fichierUtilisateurs || path.join(ici, "..", "data", "utilisateurs.json"),
-  );
+export function creerApp() {
+  const store = creerStoreUtilisateurs();
 
   const app = express();
 
