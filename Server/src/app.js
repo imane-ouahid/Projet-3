@@ -7,6 +7,7 @@ import { creerStoreUtilisateurs } from "./utilisateurs-store.js";
 import { creerRouteurAuth } from "./routes/auth.js";
 import { creerRouteurCuisines } from "./routes/cuisines.js";
 import { creerRouteurIngredients } from "./routes/ingredients.js";
+import { creerRouteurGithub } from "./routes/github.js";
 
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +45,7 @@ export function creerApp({ fichierUtilisateurs } = {}) {
   );
 
   app.use("/api", creerRouteurAuth(store));
+  app.use("/api", creerRouteurGithub(store));
   app.use("/api", creerRouteurCuisines());
   app.use("/api", creerRouteurIngredients());
 

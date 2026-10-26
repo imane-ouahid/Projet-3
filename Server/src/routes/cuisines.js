@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import { db } from "../db.js";
 
@@ -9,83 +10,201 @@ export function creerRouteurCuisines() {
     let code = "RC-";
 
     for (let i = 0; i < 5; i++) {
-      const index = Math.floor(Math.random() * caracteres.length);
-      code += caracteres[index];
+      code += caracteres[
+        Math.floor(Math.random() * caracteres.length)
+      ];
     }
 
     return code;
   }
 
-  routeur.post("/cuisines", async (req, res) => {
+  // Vérifie si l'utilisateur est connecté
+  function verifierConnexion(req, res, next) {
+    if (!req.session?.utilisateurId) {
+      return res.status(401).json({
+        erreur: "Authentification requise.",
+      });
+    }
+
+    next();
+  }
+
+  // Créer une cuisine
+  routeur.post("/cuisines", verifierConnexion, async (req, res) => {
+    const { nom, type } = req.body;
+
+    if (!nom || !type) {
+      return res.status(400).json({
+        erreur: "Le nom et le type sont obligatoires.",
+      });
+    }
+
+    if (type !== "personnelle" && type !== "partagee") {
+      return res.status(400).json({
+        erreur: "Le type de cuisine est invalide.",
+      });
+    }
+
+    const client = await db.connect();
+
     try {
-      const { nom, type } = req.body;
+      await client.query("BEGIN");
 
-      if (!nom || !type) {
-        return res.status(400).json({
-          erreur: "Le nom et le type sont obligatoires.",
-        });
-      }
+      const codeInvitation =
+        type === "partagee" ? genererCodeInvitation() : null;
 
-      if (type !== "personnelle" && type !== "partagee") {
-        return res.status(400).json({
-          erreur: "Le type de cuisine est invalide.",
-        });
-      }
-
-      let codeInvitation = null;
-
-      if (type === "partagee") {
-        codeInvitation = genererCodeInvitation();
-      }
-
-      const resultat = await db.query(
+      // Crée la cuisine
+      const resultat = await client.query(
         `INSERT INTO cuisine (nom, type, code_invitation)
          VALUES ($1, $2, $3)
          RETURNING id, nom, type, code_invitation`,
-        [nom.trim(), type, codeInvitation]
+        [String(nom).trim(), type, codeInvitation]
       );
 
-      const cuisine = {
-        id: resultat.rows[0].id,
-        nom: resultat.rows[0].nom,
-        type: resultat.rows[0].type,
-        codeInvitation: resultat.rows[0].code_invitation,
-      };
+      const cuisine = resultat.rows[0];
 
-      res.status(201).json(cuisine);
-    } catch (erreur) {
-      console.error(erreur);
-
-      res.status(500).json({
-        erreur: "Impossible de créer la cuisine.",
-      });
-    }
-  });
-
-  routeur.get("/cuisines", async (req, res) => {
-    try {
-      const resultat = await db.query(
-        `SELECT id, nom, type, code_invitation
-         FROM cuisine
-         ORDER BY id`
+      // Associe la cuisine à l'utilisateur connecté
+      await client.query(
+        `INSERT INTO membre_cuisine
+           (utilisateur_id, cuisine_id, role)
+         VALUES ($1, $2, 'proprietaire')`,
+        [req.session.utilisateurId, cuisine.id]
       );
 
-      const cuisines = resultat.rows.map((cuisine) => ({
+      await client.query("COMMIT");
+
+      return res.status(201).json({
         id: cuisine.id,
         nom: cuisine.nom,
         type: cuisine.type,
         codeInvitation: cuisine.code_invitation,
-      }));
+      });
+    } catch (erreur) {
+      await client.query("ROLLBACK");
+      console.error(erreur);
 
-      res.json(cuisines);
+      return res.status(500).json({
+        erreur: "Impossible de créer la cuisine.",
+      });
+    } finally {
+      client.release();
+    }
+  });
+
+  // Afficher uniquement les cuisines accessibles
+  routeur.get("/cuisines", verifierConnexion, async (req, res) => {
+    try {
+      const resultat = await db.query(
+        `SELECT c.id, c.nom, c.type, c.code_invitation
+         FROM cuisine c
+         JOIN membre_cuisine m ON m.cuisine_id = c.id
+         WHERE m.utilisateur_id = $1
+         ORDER BY c.id`,
+        [req.session.utilisateurId]
+      );
+
+      return res.json(
+        resultat.rows.map((cuisine) => ({
+          id: cuisine.id,
+          nom: cuisine.nom,
+          type: cuisine.type,
+          codeInvitation: cuisine.code_invitation,
+        }))
+      );
     } catch (erreur) {
       console.error(erreur);
 
-      res.status(500).json({
+      return res.status(500).json({
         erreur: "Impossible de récupérer les cuisines.",
       });
     }
   });
+
+  // Rejoindre une cuisine partagée avec un code
+  routeur.post(
+    "/cuisines/rejoindre",
+    verifierConnexion,
+    async (req, res) => {
+      try {
+        const codeInvitation = String(
+          req.body?.codeInvitation || ""
+        ).trim().toUpperCase();
+
+        const utilisateurId = req.session.utilisateurId;
+
+        // Vérifie que le code a été fourni
+        if (!codeInvitation) {
+          return res.status(400).json({
+            erreur: "Le code d'invitation est obligatoire.",
+          });
+        }
+
+        // Cherche une cuisine partagée avec ce code
+        const recherche = await db.query(
+          `SELECT id, nom, type, code_invitation
+           FROM cuisine
+           WHERE code_invitation = $1
+             AND type = 'partagee'`,
+          [codeInvitation]
+        );
+
+        if (recherche.rows.length === 0) {
+          return res.status(404).json({
+            erreur: "Code d'invitation invalide.",
+          });
+        }
+
+        const cuisine = recherche.rows[0];
+
+        // Vérifie si l'utilisateur est déjà membre
+        const membre = await db.query(
+          `SELECT 1
+           FROM membre_cuisine
+           WHERE utilisateur_id = $1
+             AND cuisine_id = $2`,
+          [utilisateurId, cuisine.id]
+        );
+
+        if (membre.rows.length > 0) {
+          return res.status(409).json({
+            erreur: "Tu es déjà membre de cette cuisine.",
+          });
+        }
+
+        // Ajoute l'utilisateur comme membre
+        const ajout = await db.query(
+          `INSERT INTO membre_cuisine
+             (utilisateur_id, cuisine_id, role)
+           VALUES ($1, $2, 'membre')
+           ON CONFLICT (utilisateur_id, cuisine_id)
+           DO NOTHING
+           RETURNING utilisateur_id`,
+          [utilisateurId, cuisine.id]
+        );
+
+        if (ajout.rows.length === 0) {
+          return res.status(409).json({
+            erreur: "Tu es déjà membre de cette cuisine.",
+          });
+        }
+
+        // Retourne les informations de la cuisine rejointe
+        return res.status(200).json({
+          id: cuisine.id,
+          nom: cuisine.nom,
+          type: cuisine.type,
+          codeInvitation: cuisine.code_invitation,
+          role: "membre",
+        });
+      } catch (erreur) {
+        console.error(erreur);
+
+        return res.status(500).json({
+          erreur: "Impossible de rejoindre la cuisine.",
+        });
+      }
+    }
+  );
 
   return routeur;
 }

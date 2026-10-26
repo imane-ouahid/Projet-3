@@ -1,52 +1,84 @@
-import fs from "node:fs";
-import path from "node:path";
 
-export function creerStoreUtilisateurs(fichier) {
-  const dossier = path.dirname(fichier);
+import { db } from "./db.js";
 
-  function lire() {
-    if (!fs.existsSync(fichier)) {
-      return [];
-    }
-    return JSON.parse(fs.readFileSync(fichier, "utf8"));
-  }
-
-  function ecrire(liste) {
-    fs.mkdirSync(dossier, { recursive: true });
-    fs.writeFileSync(fichier, JSON.stringify(liste, null, 2), "utf8");
-  }
-
+export function creerStoreUtilisateurs() {
   function publicUtilisateur(u) {
-    return { id: u.id, nom: u.nom, courriel: u.courriel };
+    return {
+      id: u.id,
+      nom: u.nom,
+      courriel: u.courriel,
+    };
   }
 
   return {
     publicUtilisateur,
 
-    lister() {
-      return lire();
+    async lister() {
+      const resultat = await db.query(
+        "SELECT * FROM utilisateur ORDER BY id"
+      );
+      return resultat.rows;
     },
 
-    trouverParCourriel(courriel) {
+    async trouverParCourriel(courriel) {
       const cible = String(courriel || "").trim().toLowerCase();
-      return lire().find((u) => u.courriel === cible) || null;
+
+      const resultat = await db.query(
+        "SELECT * FROM utilisateur WHERE courriel = $1",
+        [cible]
+      );
+
+      return resultat.rows[0] || null;
     },
 
-    trouverParId(id) {
-      return lire().find((u) => u.id === id) || null;
+    async trouverParGithubId(githubId) {
+      const resultat = await db.query(
+        "SELECT * FROM utilisateur WHERE github_id = $1",
+        [String(githubId)]
+      );
+
+      return resultat.rows[0] || null;
     },
 
-    creer({ nom, courriel, motDePasseHash }) {
-      const liste = lire();
-      const utilisateur = {
-        id: liste.length ? Math.max(...liste.map((u) => u.id)) + 1 : 1,
-        nom: nom.trim(),
-        courriel: courriel.trim().toLowerCase(),
-        mot_de_passe_hash: motDePasseHash,
-      };
-      liste.push(utilisateur);
-      ecrire(liste);
-      return utilisateur;
+    async trouverParId(id) {
+      const resultat = await db.query(
+        "SELECT * FROM utilisateur WHERE id = $1",
+        [id]
+      );
+
+      return resultat.rows[0] || null;
+    },
+
+    async creerAvecGithub({ nom, githubId, courriel = null }) {
+      const resultat = await db.query(
+        `INSERT INTO utilisateur
+          (nom, courriel, mot_de_passe_hash, github_id)
+         VALUES ($1, $2, NULL, $3)
+         RETURNING *`,
+        [
+          nom.trim(),
+          courriel ? courriel.trim().toLowerCase() : null,
+          String(githubId),
+        ]
+      );
+
+      return resultat.rows[0];
+    },
+
+    async creer({ nom, courriel, motDePasseHash }) {
+      const resultat = await db.query(
+        `INSERT INTO utilisateur
+          (nom, courriel, mot_de_passe_hash)
+         VALUES ($1, $2, $3)
+         RETURNING *`,
+        [
+          nom.trim(),
+          courriel.trim().toLowerCase(),
+          motDePasseHash,
+        ]
+      );
+
+      return resultat.rows[0];
     },
   };
 }

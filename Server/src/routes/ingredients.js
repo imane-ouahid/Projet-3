@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import { determinerPriorite } from "../priorite-quantite.js";
 import { db } from "../db.js";
@@ -5,102 +6,153 @@ import { db } from "../db.js";
 export function creerRouteurIngredients() {
   const routeur = Router();
 
-  // Ajouter un ingrédient
-  routeur.post("/cuisines/:id/ingredients", async (req, res) => {
+  // Vérifie que l'utilisateur appartient à la cuisine
+  async function verifierAccesCuisine(req, res, next) {
     try {
-      const { nom, quantite, unite, dateExpiration } = req.body;
-      const cuisineId = Number(req.params.id);
-      const quantiteNombre = Number(quantite);
+      const utilisateurId = req.session?.utilisateurId;
 
-      if (
-        !nom ||
-        quantite === "" ||
-        quantite === null ||
-        quantite === undefined ||
-        !unite ||
-        !dateExpiration
-      ) {
-        return res.status(400).json({
-          erreur: "Tous les champs sont obligatoires.",
+      // L'utilisateur doit être connecté
+      if (!utilisateurId) {
+        return res.status(401).json({
+          erreur: "Tu dois être connecté.",
         });
       }
 
-      if (!Number.isFinite(quantiteNombre) || quantiteNombre < 0) {
+      const cuisineId = Number(
+        req.params.cuisineId ?? req.params.id
+      );
+
+      if (!Number.isInteger(cuisineId) || cuisineId <= 0) {
         return res.status(400).json({
-          erreur: "La quantité doit être un nombre positif ou égal à 0.",
+          erreur: "Identifiant de cuisine invalide.",
         });
       }
 
+      // Vérifie si l'utilisateur est membre de la cuisine
       const resultat = await db.query(
-        `INSERT INTO ingredient
-          (cuisine_id, nom, quantite, unite, date_expiration)
-         VALUES ($1, $2, $3, $4, $5)
-         RETURNING id, cuisine_id, nom, quantite, unite, date_expiration`,
-        [
-          cuisineId,
-          nom.trim(),
-          quantiteNombre,
-          unite,
-          dateExpiration,
-        ],
+        `SELECT 1
+         FROM membre_cuisine
+         WHERE utilisateur_id = $1
+           AND cuisine_id = $2`,
+        [utilisateurId, cuisineId]
       );
 
-      const ligne = resultat.rows[0];
+      if (resultat.rows.length === 0) {
+        return res.status(403).json({
+          erreur: "Tu n'as pas accès à cette cuisine.",
+        });
+      }
 
-      const ingredient = {
-        id: ligne.id,
-        cuisineId: ligne.cuisine_id,
-        nom: ligne.nom,
-        quantite: Number(ligne.quantite),
-        unite: ligne.unite,
-        dateExpiration: ligne.date_expiration,
-      };
-
-      res.status(201).json(ingredient);
+      next();
     } catch (erreur) {
       console.error(erreur);
-
-      res.status(500).json({
-        erreur: "Impossible d'ajouter l'ingrédient.",
+      return res.status(500).json({
+        erreur: "Impossible de vérifier l'accès à la cuisine.",
       });
     }
-  });
+  }
 
-  // Récupérer les ingrédients d'une cuisine
-  routeur.get("/cuisines/:id/ingredients", async (req, res) => {
-    try {
-      const cuisineId = Number(req.params.id);
+  // Transforme une ligne PostgreSQL en objet JavaScript
+  function convertirIngredient(ligne) {
+    return {
+      id: ligne.id,
+      cuisineId: ligne.cuisine_id,
+      nom: ligne.nom,
+      quantite: Number(ligne.quantite),
+      unite: ligne.unite,
+      dateExpiration: ligne.date_expiration,
+    };
+  }
 
-      const resultat = await db.query(
-        `SELECT id, cuisine_id, nom, quantite, unite, date_expiration
-         FROM ingredient
-         WHERE cuisine_id = $1
-         ORDER BY id`,
-        [cuisineId],
-      );
+  // 1. Ajouter un ingrédient
+  routeur.post(
+    "/cuisines/:id/ingredients",
+    verifierAccesCuisine,
+    async (req, res) => {
+      try {
+        const { nom, quantite, unite, dateExpiration } = req.body;
+        const cuisineId = Number(req.params.id);
+        const quantiteNombre = Number(quantite);
 
-      const ingredients = resultat.rows.map((ligne) => ({
-        id: ligne.id,
-        cuisineId: ligne.cuisine_id,
-        nom: ligne.nom,
-        quantite: Number(ligne.quantite),
-        unite: ligne.unite,
-        dateExpiration: ligne.date_expiration,
-      }));
+        if (
+          !nom ||
+          quantite === "" ||
+          quantite === null ||
+          quantite === undefined ||
+          !unite ||
+          !dateExpiration
+        ) {
+          return res.status(400).json({
+            erreur: "Tous les champs sont obligatoires.",
+          });
+        }
 
-      res.json(ingredients);
-    } catch (erreur) {
-      console.error(erreur);
+        if (!Number.isFinite(quantiteNombre) || quantiteNombre < 0) {
+          return res.status(400).json({
+            erreur: "La quantité doit être un nombre positif ou égal à 0.",
+          });
+        }
 
-      res.status(500).json({
-        erreur: "Impossible de récupérer les ingrédients.",
-      });
+        const resultat = await db.query(
+          `INSERT INTO ingredient
+             (cuisine_id, nom, quantite, unite, date_expiration)
+           VALUES ($1, $2, $3, $4, $5)
+           RETURNING id, cuisine_id, nom, quantite,
+                     unite, date_expiration`,
+          [
+            cuisineId,
+            nom.trim(),
+            quantiteNombre,
+            unite,
+            dateExpiration,
+          ]
+        );
+
+        return res.status(201).json(
+          convertirIngredient(resultat.rows[0])
+        );
+      } catch (erreur) {
+        console.error(erreur);
+        return res.status(500).json({
+          erreur: "Impossible d'ajouter l'ingrédient.",
+        });
+      }
     }
-  });
+  );
 
-  // Modifier seulement la quantité d'un ingrédient
+  // 2. Afficher les ingrédients d'une cuisine
+  routeur.get(
+    "/cuisines/:id/ingredients",
+    verifierAccesCuisine,
+    async (req, res) => {
+      try {
+        const cuisineId = Number(req.params.id);
+
+        const resultat = await db.query(
+          `SELECT id, cuisine_id, nom, quantite,
+                  unite, date_expiration
+           FROM ingredient
+           WHERE cuisine_id = $1
+           ORDER BY id`,
+          [cuisineId]
+        );
+
+        return res.json(
+          resultat.rows.map(convertirIngredient)
+        );
+      } catch (erreur) {
+        console.error(erreur);
+        return res.status(500).json({
+          erreur: "Impossible de récupérer les ingrédients.",
+        });
+      }
+    }
+  );
+
+  // 3. Modifier seulement la quantité
   routeur.patch(
     "/cuisines/:cuisineId/ingredients/:ingredientId/quantite",
+    verifierAccesCuisine,
     async (req, res) => {
       try {
         const cuisineId = Number(req.params.cuisineId);
@@ -123,8 +175,9 @@ export function creerRouteurIngredients() {
           `UPDATE ingredient
            SET quantite = $1
            WHERE id = $2 AND cuisine_id = $3
-           RETURNING id, cuisine_id, nom, quantite, unite, date_expiration`,
-          [quantiteNombre, ingredientId, cuisineId],
+           RETURNING id, cuisine_id, nom, quantite,
+                     unite, date_expiration`,
+          [quantiteNombre, ingredientId, cuisineId]
         );
 
         if (resultat.rows.length === 0) {
@@ -133,34 +186,26 @@ export function creerRouteurIngredients() {
           });
         }
 
-        const ligne = resultat.rows[0];
-
-        res.json({
-          id: ligne.id,
-          cuisineId: ligne.cuisine_id,
-          nom: ligne.nom,
-          quantite: Number(ligne.quantite),
-          unite: ligne.unite,
-          dateExpiration: ligne.date_expiration,
-        });
+        return res.json(
+          convertirIngredient(resultat.rows[0])
+        );
       } catch (erreur) {
         console.error(erreur);
-
-        res.status(500).json({
+        return res.status(500).json({
           erreur: "Impossible de modifier la quantité.",
         });
       }
-    },
+    }
   );
 
-  // Modifier complètement un ingrédient
+  // 4. Modifier complètement un ingrédient
   routeur.put(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
+    verifierAccesCuisine,
     async (req, res) => {
       try {
         const cuisineId = Number(req.params.cuisineId);
         const ingredientId = Number(req.params.ingredientId);
-
         const { nom, quantite, unite, dateExpiration } = req.body;
         const quantiteNombre = Number(quantite);
 
@@ -190,7 +235,8 @@ export function creerRouteurIngredients() {
                unite = $3,
                date_expiration = $4
            WHERE id = $5 AND cuisine_id = $6
-           RETURNING id, cuisine_id, nom, quantite, unite, date_expiration`,
+           RETURNING id, cuisine_id, nom, quantite,
+                     unite, date_expiration`,
           [
             nom.trim(),
             quantiteNombre,
@@ -198,7 +244,7 @@ export function creerRouteurIngredients() {
             dateExpiration,
             ingredientId,
             cuisineId,
-          ],
+          ]
         );
 
         if (resultat.rows.length === 0) {
@@ -207,29 +253,22 @@ export function creerRouteurIngredients() {
           });
         }
 
-        const ligne = resultat.rows[0];
-
-        res.json({
-          id: ligne.id,
-          cuisineId: ligne.cuisine_id,
-          nom: ligne.nom,
-          quantite: Number(ligne.quantite),
-          unite: ligne.unite,
-          dateExpiration: ligne.date_expiration,
-        });
+        return res.json(
+          convertirIngredient(resultat.rows[0])
+        );
       } catch (erreur) {
         console.error(erreur);
-
-        res.status(500).json({
+        return res.status(500).json({
           erreur: "Impossible de modifier l'ingrédient.",
         });
       }
-    },
+    }
   );
 
-  // Supprimer un ingrédient
+  // 5. Supprimer un ingrédient
   routeur.delete(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
+    verifierAccesCuisine,
     async (req, res) => {
       try {
         const cuisineId = Number(req.params.cuisineId);
@@ -239,7 +278,7 @@ export function creerRouteurIngredients() {
           `DELETE FROM ingredient
            WHERE id = $1 AND cuisine_id = $2
            RETURNING id`,
-          [ingredientId, cuisineId],
+          [ingredientId, cuisineId]
         );
 
         if (resultat.rows.length === 0) {
@@ -248,20 +287,20 @@ export function creerRouteurIngredients() {
           });
         }
 
-        res.status(204).end();
+        return res.status(204).end();
       } catch (erreur) {
         console.error(erreur);
-
-        res.status(500).json({
+        return res.status(500).json({
           erreur: "Impossible de supprimer l'ingrédient.",
         });
       }
-    },
+    }
   );
 
-  // Vérifier la priorité entre deux demandes
+  // 6. Vérifier la priorité entre deux demandes
   routeur.post(
     "/cuisines/:cuisineId/ingredients/:ingredientId/priorite",
+    verifierAccesCuisine,
     async (req, res) => {
       try {
         const cuisineId = Number(req.params.cuisineId);
@@ -271,7 +310,7 @@ export function creerRouteurIngredients() {
           `SELECT id, nom, quantite, unite
            FROM ingredient
            WHERE id = $1 AND cuisine_id = $2`,
-          [ingredientId, cuisineId],
+          [ingredientId, cuisineId]
         );
 
         if (recherche.rows.length === 0) {
@@ -292,14 +331,14 @@ export function creerRouteurIngredients() {
         const resultat = determinerPriorite(
           demandeA,
           demandeB,
-          Number(ingredient.quantite),
+          Number(ingredient.quantite)
         );
 
         if (resultat.statut === "erreur") {
           return res.status(400).json(resultat);
         }
 
-        res.json({
+        return res.json({
           ingredient: {
             id: ingredient.id,
             nom: ingredient.nom,
@@ -310,12 +349,11 @@ export function creerRouteurIngredients() {
         });
       } catch (erreur) {
         console.error(erreur);
-
-        res.status(500).json({
+        return res.status(500).json({
           erreur: "Impossible de vérifier la priorité.",
         });
       }
-    },
+    }
   );
 
   return routeur;

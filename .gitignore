@@ -20,3 +20,7 @@ build/
 # Système
 .DS_Store
 Thumbs.db
+
+# Fichiers de sauvegarde
+utilisateurs-sauvegarde.json
+import-utilisateurs.sql

@@ -9,6 +9,7 @@ import MesCuisines from "./pages/MesCuisines.jsx";
 import NouvelleCuisine from "./pages/NouvelleCuisine.jsx";
 import FicheCuisine from "./pages/FicheCuisine.jsx";
 import Inventaire from "./pages/Inventaire.jsx";
+import RejoindreCuisine from "./pages/RejoindreCuisine.jsx";
 
 const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 
@@ -48,6 +49,7 @@ function AppShell() {
         {page === "nouvelle" && <NouvelleCuisine onNavigate={aller} />}
         {page === "fiche" && ( <FicheCuisine  onNavigate={aller} cuisine={cuisineSelectionnee} />)}
         {page === "inventaire" && (<Inventaire onNavigate={aller} cuisine={cuisineSelectionnee}/>)}
+        {page === "rejoindre" && <RejoindreCuisine onNavigate={aller} />}
       </div>
 
       {!isAuth && <Footer />}

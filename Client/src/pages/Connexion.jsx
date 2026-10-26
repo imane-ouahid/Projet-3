@@ -79,6 +79,22 @@ export default function Connexion({ onNavigate }) {
           </button>
         </form>
 
+        <div className="rc-mt-24">
+          <p className="rc-tiny" style={{ textAlign: "center" }}>
+            Ou continuer avec
+          </p>
+
+          <button
+            className="rc-btn rc-btn--outline rc-btn--lg rc-w-full"
+            type="button"
+            onClick={() => {
+              window.location.href = "http://localhost:3001/api/auth/github";
+            }}
+          >
+            Se connecter avec GitHub
+          </button>
+        </div>
+
         <p className="rc-tiny rc-mt-24">
           Pas encore de compte ?{" "}
           <button className="rc-btn rc-btn--ghost rc-btn--sm" type="button" onClick={() => onNavigate?.("inscription")}>
