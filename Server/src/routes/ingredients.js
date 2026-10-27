@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import { determinerPriorite } from "../priorite-quantite.js";
 import { db } from "../db.js";
@@ -6,12 +5,10 @@ import { db } from "../db.js";
 export function creerRouteurIngredients() {
   const routeur = Router();
 
-  // Vérifie que l'utilisateur appartient à la cuisine
   async function verifierAccesCuisine(req, res, next) {
     try {
       const utilisateurId = req.session?.utilisateurId;
 
-      // L'utilisateur doit être connecté
       if (!utilisateurId) {
         return res.status(401).json({
           erreur: "Tu dois être connecté.",
@@ -28,7 +25,6 @@ export function creerRouteurIngredients() {
         });
       }
 
-      // Vérifie si l'utilisateur est membre de la cuisine
       const resultat = await db.query(
         `SELECT 1
          FROM membre_cuisine
@@ -52,7 +48,6 @@ export function creerRouteurIngredients() {
     }
   }
 
-  // Transforme une ligne PostgreSQL en objet JavaScript
   function convertirIngredient(ligne) {
     return {
       id: ligne.id,
@@ -64,7 +59,10 @@ export function creerRouteurIngredients() {
     };
   }
 
-  // 1. Ajouter un ingrédient
+  function diffuser(req, cuisineId, evenement, payload) {
+    req.app.get("io")?.to(`cuisine:${cuisineId}`).emit(evenement, payload);
+  }
+
   routeur.post(
     "/cuisines/:id/ingredients",
     verifierAccesCuisine,
@@ -108,9 +106,9 @@ export function creerRouteurIngredients() {
           ]
         );
 
-        return res.status(201).json(
-          convertirIngredient(resultat.rows[0])
-        );
+        const ingredient = convertirIngredient(resultat.rows[0]);
+        diffuser(req, cuisineId, "ingredient:added", ingredient);
+        return res.status(201).json(ingredient);
       } catch (erreur) {
         console.error(erreur);
         return res.status(500).json({
@@ -120,7 +118,6 @@ export function creerRouteurIngredients() {
     }
   );
 
-  // 2. Afficher les ingrédients d'une cuisine
   routeur.get(
     "/cuisines/:id/ingredients",
     verifierAccesCuisine,
@@ -149,7 +146,6 @@ export function creerRouteurIngredients() {
     }
   );
 
-  // 3. Modifier seulement la quantité
   routeur.patch(
     "/cuisines/:cuisineId/ingredients/:ingredientId/quantite",
     verifierAccesCuisine,
@@ -186,9 +182,9 @@ export function creerRouteurIngredients() {
           });
         }
 
-        return res.json(
-          convertirIngredient(resultat.rows[0])
-        );
+        const ingredient = convertirIngredient(resultat.rows[0]);
+        diffuser(req, cuisineId, "ingredient:updated", ingredient);
+        return res.json(ingredient);
       } catch (erreur) {
         console.error(erreur);
         return res.status(500).json({
@@ -198,7 +194,6 @@ export function creerRouteurIngredients() {
     }
   );
 
-  // 4. Modifier complètement un ingrédient
   routeur.put(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
     verifierAccesCuisine,
@@ -253,9 +248,9 @@ export function creerRouteurIngredients() {
           });
         }
 
-        return res.json(
-          convertirIngredient(resultat.rows[0])
-        );
+        const ingredient = convertirIngredient(resultat.rows[0]);
+        diffuser(req, cuisineId, "ingredient:updated", ingredient);
+        return res.json(ingredient);
       } catch (erreur) {
         console.error(erreur);
         return res.status(500).json({
@@ -265,7 +260,6 @@ export function creerRouteurIngredients() {
     }
   );
 
-  // 5. Supprimer un ingrédient
   routeur.delete(
     "/cuisines/:cuisineId/ingredients/:ingredientId",
     verifierAccesCuisine,
@@ -287,6 +281,7 @@ export function creerRouteurIngredients() {
           });
         }
 
+        diffuser(req, cuisineId, "ingredient:deleted", { id: ingredientId });
         return res.status(204).end();
       } catch (erreur) {
         console.error(erreur);
@@ -297,7 +292,6 @@ export function creerRouteurIngredients() {
     }
   );
 
-  // 6. Vérifier la priorité entre deux demandes
   routeur.post(
     "/cuisines/:cuisineId/ingredients/:ingredientId/priorite",
     verifierAccesCuisine,
