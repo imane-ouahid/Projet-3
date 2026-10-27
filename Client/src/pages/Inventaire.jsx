@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { io } from "socket.io-client";
 
 export default function Inventaire({ cuisine }) {
   const [ingredients, setIngredients] = useState([]);
@@ -43,6 +44,43 @@ export default function Inventaire({ cuisine }) {
 
     chargerIngredients();
   }, [cuisine]);
+
+  useEffect(() => {
+    if (!cuisine?.id) {
+      return;
+    }
+
+    const socket = io("http://localhost:3001", { withCredentials: true });
+    socket.emit("cuisine:join", cuisine.id);
+
+    socket.on("ingredient:added", (ingredient) => {
+      setIngredients((actuels) => {
+        if (actuels.some((item) => item.id === ingredient.id)) {
+          return actuels;
+        }
+        return [...actuels, ingredient];
+      });
+    });
+
+    socket.on("ingredient:updated", (ingredient) => {
+      setIngredients((actuels) =>
+        actuels.map((item) =>
+          item.id === ingredient.id ? ingredient : item,
+        ),
+      );
+    });
+
+    socket.on("ingredient:deleted", ({ id }) => {
+      setIngredients((actuels) =>
+        actuels.filter((item) => item.id !== id),
+      );
+    });
+
+    return () => {
+      socket.emit("cuisine:leave", cuisine.id);
+      socket.disconnect();
+    };
+  }, [cuisine?.id]);
 
   async function ajouterIngredient(e) {
     e.preventDefault();

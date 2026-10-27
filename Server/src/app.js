@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import session from "express-session";
@@ -7,7 +6,6 @@ import { creerRouteurAuth } from "./routes/auth.js";
 import { creerRouteurCuisines } from "./routes/cuisines.js";
 import { creerRouteurIngredients } from "./routes/ingredients.js";
 import { creerRouteurGithub } from "./routes/github.js";
-
 
 export function creerApp() {
   const store = creerStoreUtilisateurs();
@@ -26,18 +24,19 @@ export function creerApp() {
 
   app.use(express.json());
 
-  app.use(
-    session({
-      secret: process.env.SESSION_SECRET || "richcook-dev-secret",
-      resave: false,
-      saveUninitialized: false,
-      cookie: {
-        httpOnly: true,
-        sameSite: "lax",
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      },
-    }),
-  );
+  const sessionMiddleware = session({
+    secret: process.env.SESSION_SECRET || "richcook-dev-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
+  });
+
+  app.use(sessionMiddleware);
+  app.set("sessionMiddleware", sessionMiddleware);
 
   app.use("/api", creerRouteurAuth(store));
   app.use("/api", creerRouteurGithub(store));
