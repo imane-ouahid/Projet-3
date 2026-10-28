@@ -23,7 +23,7 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
           Retour
         </button>
       </div>
-      {cuisine?.type === "partagee" && cuisine?.codeInvitation && (
+      {cuisine?.type === "partagee" && cuisine?.role === "proprietaire" && cuisine?.codeInvitation && (
   <div className="rc-card rc-card--pad">
     <p className="rc-kicker">Code d'invitation</p>
 
@@ -133,7 +133,9 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
               <h3>Membres</h3>
 
               <p className="rc-muted">
-                Consultez les membres et invitez des personnes dans cette cuisine.
+                {cuisine?.role === "proprietaire"
+                  ? "Gérez les membres et partagez le code d’invitation."
+                  : "Consultez les membres de cette cuisine."}
               </p>
 
               <button
@@ -141,7 +143,7 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
                 type="button"
                 onClick={() => onNavigate("membres")}
               >
-                Voir les membres
+                {cuisine?.role === "proprietaire" ? "Gérer les membres" : "Voir les membres"}
               </button>
             </div>
             

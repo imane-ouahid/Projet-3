@@ -10,6 +10,9 @@ import NouvelleCuisine from "./pages/NouvelleCuisine.jsx";
 import FicheCuisine from "./pages/FicheCuisine.jsx";
 import Inventaire from "./pages/Inventaire.jsx";
 import RejoindreCuisine from "./pages/RejoindreCuisine.jsx";
+import Membres from "./pages/Membres.jsx";
+import Recettes from "./pages/Recettes.jsx";
+import RecetteDetail from "./pages/RecetteDetail.jsx";
 
 const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 
@@ -17,6 +20,7 @@ function AppShell() {
   const { utilisateur } = useAuth();
   const [page, setPage] = useState("accueil");
   const [cuisineSelectionnee, setCuisineSelectionnee] = useState(null);
+  const [recetteId, setRecetteId] = useState(null);
   const isAuth = page === "connexion" || page === "inscription";
 
   useEffect(() => {
@@ -37,6 +41,11 @@ function AppShell() {
     setPage("fiche");
   }
 
+  function ouvrirRecette(id) {
+    setRecetteId(id);
+    setPage("recette");
+  }
+
   return (
     <div className="rc-app">
       {!isAuth && <Navbar page={page} onNavigate={aller} />}
@@ -50,6 +59,9 @@ function AppShell() {
         {page === "fiche" && ( <FicheCuisine  onNavigate={aller} cuisine={cuisineSelectionnee} />)}
         {page === "inventaire" && (<Inventaire onNavigate={aller} cuisine={cuisineSelectionnee}/>)}
         {page === "rejoindre" && <RejoindreCuisine onNavigate={aller} />}
+        {page === "membres" && <Membres onNavigate={aller} cuisine={cuisineSelectionnee} />}
+        {page === "recettes" && <Recettes onNavigate={aller} onOuvrirRecette={ouvrirRecette} />}
+        {page === "recette" && <RecetteDetail onNavigate={aller} recetteId={recetteId} />}
       </div>
 
       {!isAuth && <Footer />}

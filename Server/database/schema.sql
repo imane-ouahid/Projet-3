@@ -79,3 +79,64 @@ CREATE TABLE demande_ingredient (
     REFERENCES utilisateur(id)
     ON DELETE CASCADE
 );
+
+CREATE TABLE recette (
+  id SERIAL PRIMARY KEY,
+  nom VARCHAR NOT NULL,
+  description TEXT,
+  portions INT,
+  duree_minutes INT,
+  difficulte VARCHAR NOT NULL DEFAULT 'Facile',
+  etapes TEXT NOT NULL
+);
+
+CREATE TABLE recette_ingredient (
+  id SERIAL PRIMARY KEY,
+  recette_id INT NOT NULL,
+  nom VARCHAR NOT NULL,
+  quantite NUMERIC(10, 2),
+  unite VARCHAR,
+
+  FOREIGN KEY (recette_id)
+    REFERENCES recette(id)
+    ON DELETE CASCADE
+);
+
+INSERT INTO recette (nom, description, portions, duree_minutes, difficulte, etapes)
+VALUES
+(
+  'Omelette aux herbes',
+  'Un classique rapide pour utiliser les œufs du frigo.',
+  2,
+  15,
+  'Facile',
+  'Battre les œufs avec un peu de sel.\nFaire chauffer une poêle avec un peu de beurre.\nVerser les œufs, ajouter les herbes, plier et servir.'
+),
+(
+  'Pâtes à l’ail',
+  'Un plat simple quand il reste des pâtes et de l’ail.',
+  2,
+  20,
+  'Facile',
+  'Faire bouillir les pâtes.\nFaire revenir l’ail dans l’huile.\nMélanger, poivrer, servir chaud.'
+),
+(
+  'Salade de pois chiches',
+  'Une salade froide pour un lunch sans cuisson longue.',
+  2,
+  10,
+  'Facile',
+  'Rincer les pois chiches.\nCouper le concombre et la tomate.\nMélanger avec l’huile, le sel et le citron.'
+);
+
+INSERT INTO recette_ingredient (recette_id, nom, quantite, unite)
+VALUES
+  (1, 'Œufs', 4, 'unité'),
+  (1, 'Beurre', 10, 'g'),
+  (1, 'Fines herbes', 5, 'g'),
+  (2, 'Pâtes', 250, 'g'),
+  (2, 'Ail', 2, 'unité'),
+  (2, 'Huile d’olive', 15, 'ml'),
+  (3, 'Pois chiches', 250, 'g'),
+  (3, 'Concombre', 1, 'unité'),
+  (3, 'Tomate', 1, 'unité');
