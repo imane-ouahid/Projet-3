@@ -305,3 +305,46 @@ La version doit notamment permettre de :
 Les cuisines partagées, les rôles, la consultation des recettes et les fonctionnalités temps réel
 seront développés dans les sprints suivants.
 
+# 7. Suivi du Sprint 2 — Version Bêta
+
+## Objectif du Sprint 2
+
+L'objectif du Sprint 2 est de permettre aux utilisateurs de collaborer dans une cuisine partagée, de se connecter avec GitHub OAuth 2 et de voir les modifications de l'inventaire en temps réel avec Socket.IO.
+
+## Fonctionnalités réalisées
+
+| ID | Fonctionnalité | Points | Réalisation | Statut |
+|---|---|---:|---|---|
+| US-03 | Gérer les permissions d'une cuisine | 5 | Imane (initialement Moussa) | Terminé |
+| US-05 | Créer une cuisine partagée | 5 | Emmanuella | Terminé |
+| US-06 | Rejoindre une cuisine partagée | 5 | Emmanuella | Terminé |
+| US-07 | Gérer les membres d'une cuisine | 5 | Imane (tâche réattribuée) | Terminé |
+| US-13 | Consulter une recette | 3 | Imane (tâche réattribuée) | Terminé |
+| US-15 | Voir les modifications de l'inventaire en temps réel | 8 | Imane | Terminé |
+
+## Travaux techniques supplémentaires
+
+- **Emmanuella :** intégration de GitHub OAuth 2, migration des utilisateurs vers PostgreSQL, tests automatisés des cuisines partagées et configuration de la CI.
+- **Imane :** intégration de Socket.IO et réalisation des tâches initialement attribuées à Moussa et à Lestyna.
+
+## Bilan du Sprint 2
+
+- **Points prévus :** 31
+- **Points réalisés :** 31, selon le bilan de l'équipe.
+- **Récits terminés :** US-03, US-05, US-06, US-07, US-13 et US-15.
+- **Récits reportés :** aucun selon le bilan de l'équipe.
+- **Tests automatisés :** tests des cuisines partagées ajoutés.
+- **CI :** vérification réussie lors des derniers tests connus.
+
+## Difficultés rencontrées
+
+- Problèmes de configuration du fichier `.env` après avoir recloné le projet.
+- Difficultés pour faire fonctionner GitHub OAuth 2 et le temps réel sur différents ordinateurs.
+- Répartition déséquilibrée des tâches, car Imane a dû prendre en charge des fonctionnalités supplémentaires.
+
+## Améliorations pour le Sprint 3
+
+- Mieux répartir les tâches entre les membres.
+- Améliorer la communication et le suivi du travail.
+- Vérifier les fonctionnalités sur plusieurs ordinateurs.
+- Continuer le développement des fonctionnalités prévues pour le Sprint 3.
