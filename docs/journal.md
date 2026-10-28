@@ -123,20 +123,23 @@ planification, collaboration temps réel, partage social.
 
 # Sprint 2 — Version Bêta
 
-##  Bloc 13  — Vendredi 23 octobre 2026
+## Bloc 13 — Vendredi 23 octobre 2026
 
-- **Présences :** à confirmer (préparation documentaire).
-- **Avancé :** révision des documents `04-sprints.md`, `05-equipe.md`, `06-risques.md` et `03-conception.md` pour préparer le Sprint 2.
-- **Blocage :** plusieurs éléments techniques restent à développer ou à vérifier, notamment la connexion GitHub OAuth 2, les permissions et le temps réel.
-- **Décisions :** Lestyna est Scrum Master du Sprint 2. Les priorités sont les cuisines partagées, les rôles et permissions, la connexion GitHub et la synchronisation de l'inventaire avec Socket.IO.
+- **Présences :** à confirmer.
+- **Avancé :** mise à jour des documents du projet et avancement des fonctionnalités du Sprint 2. Emmanuella a travaillé sur la connexion GitHub OAuth 2, les cuisines partagées, l'intégration de PostgreSQL et les tests automatisés. Imane a travaillé sur la synchronisation de l'inventaire en temps réel avec Socket.IO.
+- **Blocage :** difficultés liées à l'intégration des fonctionnalités et à la configuration de la base de données.
+- **Décisions :** poursuivre le développement et préparer les fonctionnalités pour les tests.
 
 ## Bloc 14 — Lundi 26 octobre 2026
 
-*À compléter après le point de contrôle.*
+- **Présences :** à confirmer.
+- **Avancé :** les tâches d'Emmanuella sont terminées. La connexion GitHub OAuth 2 fonctionne, ainsi que la création et l'adhésion aux cuisines partagées avec un code d'invitation. Les tests automatisés des cuisines partagées ont été réalisés et la CI a été validée. Imane a également avancé sur le temps réel avec Socket.IO.
+- **Blocage :** certaines difficultés de configuration locale, notamment avec le fichier `.env` et la connexion GitHub. Des tâches initialement attribuées à Moussa et à Lestyna restent à prendre en charge.
+- **Décisions :** poursuivre les vérifications et terminer les fonctionnalités restantes du Sprint 2.
 
-- **Présences :** à compléter.
-- **Avancé :** à compléter selon la démonstration réellement effectuée.
-- **Blocage :** à compléter.
-- **Décisions :** à compléter.
+## Bloc 15 — Mardi 27 octobre 2026
 
-
+- **Présences :** à confirmer.
+- **Avancé :** Imane a terminé la synchronisation de l'inventaire en temps réel avec Socket.IO. Elle a également réalisé les tâches initialement attribuées à Moussa et à Lestyna, notamment celles liées aux permissions et aux autres fonctionnalités restantes. Les fonctionnalités prévues pour le Sprint 2 ont ainsi été réalisées.
+- **Blocage :** répartition du travail déséquilibrée, car Imane a dû prendre en charge plusieurs tâches supplémentaires. Certaines vérifications restent nécessaires pour s'assurer que les fonctionnalités fonctionnent sur tous les ordinateurs.
+- **Décisions :** finaliser les vérifications du Sprint 2 et améliorer la communication ainsi que la répartition des responsabilités pour le Sprint 3.
