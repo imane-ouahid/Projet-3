@@ -77,6 +77,7 @@ export function creerRouteurCuisines() {
         id: cuisine.id,
         nom: cuisine.nom,
         type: cuisine.type,
+        role: "proprietaire",
         codeInvitation: cuisine.code_invitation,
       });
     } catch (erreur) {
@@ -95,7 +96,7 @@ export function creerRouteurCuisines() {
   routeur.get("/cuisines", verifierConnexion, async (req, res) => {
     try {
       const resultat = await db.query(
-        `SELECT c.id, c.nom, c.type, c.code_invitation
+        `SELECT c.id, c.nom, c.type, c.code_invitation, m.role
          FROM cuisine c
          JOIN membre_cuisine m ON m.cuisine_id = c.id
          WHERE m.utilisateur_id = $1
@@ -108,7 +109,9 @@ export function creerRouteurCuisines() {
           id: cuisine.id,
           nom: cuisine.nom,
           type: cuisine.type,
-          codeInvitation: cuisine.code_invitation,
+          role: cuisine.role,
+          codeInvitation:
+            cuisine.role === "proprietaire" ? cuisine.code_invitation : null,
         }))
       );
     } catch (erreur) {
@@ -193,7 +196,7 @@ export function creerRouteurCuisines() {
           id: cuisine.id,
           nom: cuisine.nom,
           type: cuisine.type,
-          codeInvitation: cuisine.code_invitation,
+          codeInvitation: null,
           role: "membre",
         });
       } catch (erreur) {
@@ -204,6 +207,109 @@ export function creerRouteurCuisines() {
         });
       }
     }
+  );
+
+  async function trouverRole(utilisateurId, cuisineId) {
+    const resultat = await db.query(
+      `SELECT role
+       FROM membre_cuisine
+       WHERE utilisateur_id = $1 AND cuisine_id = $2`,
+      [utilisateurId, cuisineId],
+    );
+    return resultat.rows[0]?.role || null;
+  }
+
+  routeur.get("/cuisines/:id/membres", verifierConnexion, async (req, res) => {
+    try {
+      const cuisineId = Number(req.params.id);
+      const role = await trouverRole(req.session.utilisateurId, cuisineId);
+
+      if (!role) {
+        return res.status(403).json({
+          erreur: "Tu n'as pas accès à cette cuisine.",
+        });
+      }
+
+      const resultat = await db.query(
+        `SELECT u.id, u.nom, u.courriel, m.role
+         FROM membre_cuisine m
+         JOIN utilisateur u ON u.id = m.utilisateur_id
+         WHERE m.cuisine_id = $1
+         ORDER BY m.role DESC, u.nom`,
+        [cuisineId],
+      );
+
+      return res.json({
+        role,
+        membres: resultat.rows.map((membre) => ({
+          id: membre.id,
+          nom: membre.nom,
+          courriel: membre.courriel,
+          role: membre.role,
+        })),
+      });
+    } catch (erreur) {
+      console.error(erreur);
+      return res.status(500).json({
+        erreur: "Impossible de récupérer les membres.",
+      });
+    }
+  });
+
+  routeur.delete(
+    "/cuisines/:id/membres/:utilisateurId",
+    verifierConnexion,
+    async (req, res) => {
+      try {
+        const cuisineId = Number(req.params.id);
+        const cibleId = Number(req.params.utilisateurId);
+        const role = await trouverRole(req.session.utilisateurId, cuisineId);
+
+        if (!role) {
+          return res.status(403).json({
+            erreur: "Tu n'as pas accès à cette cuisine.",
+          });
+        }
+
+        if (role !== "proprietaire") {
+          return res.status(403).json({
+            erreur: "Seul le propriétaire peut retirer un membre.",
+          });
+        }
+
+        if (cibleId === req.session.utilisateurId) {
+          return res.status(400).json({
+            erreur: "Tu ne peux pas te retirer toi-même.",
+          });
+        }
+
+        const cible = await trouverRole(cibleId, cuisineId);
+        if (!cible) {
+          return res.status(404).json({
+            erreur: "Ce membre n'est pas dans la cuisine.",
+          });
+        }
+
+        if (cible === "proprietaire") {
+          return res.status(400).json({
+            erreur: "Impossible de retirer le propriétaire.",
+          });
+        }
+
+        await db.query(
+          `DELETE FROM membre_cuisine
+           WHERE utilisateur_id = $1 AND cuisine_id = $2`,
+          [cibleId, cuisineId],
+        );
+
+        return res.status(204).end();
+      } catch (erreur) {
+        console.error(erreur);
+        return res.status(500).json({
+          erreur: "Impossible de retirer le membre.",
+        });
+      }
+    },
   );
 
   return routeur;

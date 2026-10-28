@@ -129,6 +129,7 @@ export default function MesCuisines({ onNavigate, onOuvrirCuisine }) {
                     {cuisine.type === "personnelle"
                       ? "Cuisine personnelle"
                       : "Cuisine partagée"}
+                    {cuisine.role === "proprietaire" ? " · Propriétaire" : " · Membre"}
                   </p>
                 </div>
 
