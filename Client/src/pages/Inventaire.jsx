@@ -16,6 +16,8 @@ export default function Inventaire({ cuisine }) {
   const [dateExpirationEdit, setDateExpirationEdit] = useState("");
 
   const [ingredientASupprimer, setIngredientASupprimer] = useState(null);
+  const [ingredientQuantiteId, setIngredientQuantiteId] = useState(null);
+  const [quantiteSeule, setQuantiteSeule] = useState("");
 
   useEffect(() => {
     async function chargerIngredients() {
@@ -51,7 +53,9 @@ export default function Inventaire({ cuisine }) {
     }
 
     const socket = io("http://localhost:3001", { withCredentials: true });
-    socket.emit("cuisine:join", cuisine.id);
+    socket.on("connect", () => {
+      socket.emit("cuisine:join", cuisine.id);
+    });
 
     socket.on("ingredient:added", (ingredient) => {
       setIngredients((actuels) => {
@@ -168,6 +172,7 @@ export default function Inventaire({ cuisine }) {
             : ingredient,
         ),
       );
+      setIngredientQuantiteId(null);
     } catch (erreur) {
       console.error("Erreur :", erreur);
       alert("Erreur lors de la modification de la quantité.");
@@ -395,6 +400,7 @@ export default function Inventaire({ cuisine }) {
         >
           {ingredients.map((ingredient) => {
             const enEdition = ingredientEnEditionId === ingredient.id;
+            const enEditionQuantite = ingredientQuantiteId === ingredient.id;
 
             return (
               <div
@@ -402,7 +408,51 @@ export default function Inventaire({ cuisine }) {
                 key={ingredient.id}
                 style={{ width: "100%" }}
               >
-                {enEdition ? (
+                {enEditionQuantite ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      modifierQuantite(ingredient.id, quantiteSeule);
+                    }}
+                    className="rc-stack rc-stack-20"
+                  >
+                    <h3>Modifier la quantité</h3>
+
+                    <p className="rc-muted" style={{ margin: 0 }}>
+                      {ingredient.nom}
+                    </p>
+
+                    <label className="rc-field">
+                      <span className="rc-label">Quantité</span>
+                      <input
+                        className="rc-input"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={quantiteSeule}
+                        onChange={(e) => setQuantiteSeule(e.target.value)}
+                        required
+                      />
+                    </label>
+
+                    <p className="rc-muted" style={{ margin: 0 }}>
+                      Unité : {ingredient.unite}
+                    </p>
+
+                    <div className="rc-btn-group">
+                      <button
+                        className="rc-btn rc-btn--outline"
+                        type="button"
+                        onClick={() => setIngredientQuantiteId(null)}
+                      >
+                        Annuler
+                      </button>
+                      <button className="rc-btn rc-btn--primary" type="submit">
+                        Enregistrer
+                      </button>
+                    </div>
+                  </form>
+                ) : enEdition ? (
                   <form
                     onSubmit={(e) =>
                       enregistrerModification(e, ingredient.id)
@@ -498,6 +548,10 @@ export default function Inventaire({ cuisine }) {
                     <div className="rc-field">
                       <span className="rc-label">Quantité</span>
 
+                      <p style={{ margin: "0 0 12px", fontWeight: 700 }}>
+                        {ingredient.quantite} {ingredient.unite}
+                      </p>
+
                       <div
                         style={{
                           display: "flex",
@@ -506,38 +560,13 @@ export default function Inventaire({ cuisine }) {
                           flexWrap: "wrap",
                         }}
                       >
-                        <input
-                          className="rc-input"
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          defaultValue={ingredient.quantite}
-                          id={`quantite-${ingredient.id}`}
-                          style={{
-                            width: "100px",
-                            flex: "none",
-                          }}
-                        />
-
-                        <span
-                          className="rc-muted"
-                          style={{ minWidth: "40px" }}
-                        >
-                          {ingredient.unite}
-                        </span>
-
                         <button
                           className="rc-btn rc-btn--outline"
                           type="button"
                           onClick={() => {
-                            const champ = document.getElementById(
-                              `quantite-${ingredient.id}`,
-                            );
-
-                            modifierQuantite(
-                              ingredient.id,
-                              champ.value,
-                            );
+                            setIngredientEnEditionId(null);
+                            setIngredientQuantiteId(ingredient.id);
+                            setQuantiteSeule(String(ingredient.quantite));
                           }}
                         >
                           Modifier la quantité
@@ -547,6 +576,7 @@ export default function Inventaire({ cuisine }) {
                           className="rc-btn rc-btn--outline"
                           type="button"
                           onClick={() => {
+                            setIngredientQuantiteId(null);
                             setIngredientEnEditionId(ingredient.id);
                             setNomEdit(ingredient.nom);
                             setQuantiteEdit(ingredient.quantite);
