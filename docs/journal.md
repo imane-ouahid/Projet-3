@@ -132,21 +132,22 @@ planification, collaboration temps réel, partage social.
 
 ## Bloc 14 — Lundi 26 octobre 2026
 
-- **Présences :** à confirmer.
+- **Présences :** aucune — absences : Imane, Lestyna, Emmanuella, Moussa.
 - **Avancé :** les tâches d'Emmanuella sont terminées. La connexion GitHub OAuth 2 fonctionne, ainsi que la création et l'adhésion aux cuisines partagées avec un code d'invitation. Les tests automatisés des cuisines partagées ont été réalisés et la CI a été validée. Imane a également avancé sur le temps réel avec Socket.IO.
 - **Blocage :** certaines difficultés de configuration locale, notamment avec le fichier `.env` et la connexion GitHub. Des tâches initialement attribuées à Moussa et à Lestyna restent à prendre en charge.
 - **Décisions :** poursuivre les vérifications et terminer les fonctionnalités restantes du Sprint 2.
 
 ## Bloc 15 — Mardi 27 octobre 2026
 
-- **Présences :** à confirmer.
+- **Présences :** aucune — absences : Imane, Lestyna, Emmanuella, Moussa.
 - **Avancé :** Imane a terminé la synchronisation de l'inventaire en temps réel avec Socket.IO. Elle a également réalisé les tâches initialement attribuées à Moussa et à Lestyna, notamment celles liées aux permissions et aux autres fonctionnalités restantes. Les fonctionnalités prévues pour le Sprint 2 ont ainsi été réalisées.
 - **Blocage :** répartition du travail déséquilibrée, car Imane a dû prendre en charge plusieurs tâches supplémentaires. Certaines vérifications restent nécessaires pour s'assurer que les fonctionnalités fonctionnent sur tous les ordinateurs.
 - **Décisions :** finaliser les vérifications du Sprint 2 et améliorer la communication ainsi que la répartition des responsabilités pour le Sprint 3.
 
+## Bloc 16 — Mercredi octobre 2026
 
-## Bloc 16 — Vendredi 30 octobre 2026
-- **Présences :** Imane, Emmanuella, Lestyna, Moussa — absences : aucune.
-- **Avancé :** finalisation des fonctionnalités du Sprint 2 et préparation de la version bêta. Lestyna a terminé la consultation des recettes et ajouté les tests automatisés associés. Moussa a terminé les fonctionnalités liées aux permissions. Les membres ont poursuivi les vérifications de l'intégration, des tests et de la stabilité de l'application.
-- **Blocage :** quelques ajustements de configuration et de validation des tests selon les environnements locaux.
-- **Décisions :** continuer les validations finales, créer les demandes de fusion nécessaires et préparer la revue des fonctionnalités avant la fusion sur la branche principale.
+- **Présences :** Emmanuella, Moussa. — absences : Imane, Lestyna, 
+- **Avancé :** Imane a terminé la synchronisation de l'inventaire en temps réel avec Socket.IO. 
+- **Blocage :** répartition du travail déséquilibrée, car Imane a dû prendre en charge plusieurs tâches supplémentaires. Certaines vérifications restent nécessaires pour s'assurer que les fonctionnalités fonctionnent sur tous les ordinateurs.
+- **Décisions :** Résolution du conflit, Moussa Et Lestyna ont complété leur propre partie.
+
