@@ -84,10 +84,10 @@ Finaliser l'application en ajoutant la recherche et la planification de repas, s
 
 | Récit |                        Description                        | Points |
 | :---: | --------------------------------------------------------- | :----: |
-|  #12  | Rechercher des recettes selon les ingrédients disponibles |    8   |
+|  #12  | Rechercher des recettes selon les ingrédients disponibles |    4   |
 |  #14  | Planifier un repas                                        |    5   |
-|  #16  | Voir la présence des membres                              |    5   |
-|  #17  | Gérer les modifications simultanées                       |    8   |
+|  #16  | Voir la présence des membres                              |  fait  |
+|  #17  | Gérer les modifications simultanées                       |  fait  |
 |  #18  | Publier une photo d'un plat                               |    5   |
 |  #19  | Consulter les publications                                |    3   |
 
