@@ -194,3 +194,86 @@ Si l'équipe prend du retard, les récits suivants seront retirés du Sprint 2 d
 2. **#07 — Gérer les membres d'une cuisine (5 points)** : les fonctionnalités avancées de gestion des membres peuvent être reportées, tout en conservant les permissions nécessaires à la bêta.
 
 Les priorités restent la connexion GitHub, les rôles et permissions, la création et le partage des cuisines, ainsi que la synchronisation de l'inventaire en temps réel.
+
+# Répartition des tâches — Sprint 3
+
+## 1. Emmanuella — Publications, photos et vidéos
+
+**Responsabilité : gestion des publications**
+
+| Tâche | Description |
+|---|---|
+| US-18 | Permettre aux utilisateurs de publier une photo ou une vidéo d'un plat. |
+| US-19 | Afficher les publications des membres. |
+| Stockage des médias | Gérer l'enregistrement et la récupération des photos et vidéos. |
+| Interface des publications | Créer la page permettant de consulter les publications. |
+| Informations des publications | Afficher l'auteur, la date et le contenu publié. |
+
+## 2. Moussa — Chat, tests et déploiement
+
+**Responsabilité : communication, qualité et mise en production**
+
+| Tâche | Description |
+|---|---|
+| US-20 | Configurer le chat entre les membres d'une cuisine partagée. |
+| Chat en temps réel | Permettre l'envoi et la réception de messages sans actualiser la page. |
+| Tests automatisés | Tester les fonctionnalités développées. |
+| Tests de sécurité | Vérifier les permissions, les protections CSRF, XSS et les injections SQL. |
+| Tests de concurrence | Vérifier les modifications simultanées. |
+| Tests WebSocket | Vérifier les permissions des événements Socket.IO. |
+| Intégration continue | Vérifier que GitHub Actions fonctionne correctement. |
+| Déploiement | Déployer RichCook en ligne. |
+| Configuration de production | Configurer le serveur, la base de données et GitHub OAuth. |
+| README | Documenter le démarrage local et l'adresse du site en ligne. |
+| Tests finaux | Vérifier l'application sur plusieurs navigateurs et réseaux. |
+
+## 3. Lestyna — Base de données et recherche
+
+**Responsabilité : données et gestion des recettes**
+
+| Tâche | Description |
+|---|---|
+| US-12 | Développer la recherche de recettes selon les ingrédients disponibles. |
+| Base de données des recettes | Importer et organiser le dataset de recettes. |
+| Base de données des repas | Préparer les tables et les relations nécessaires au planning. |
+| Recherche de recettes | Développer les requêtes permettant de trouver les recettes correspondantes aux ingrédients disponibles. |
+| Créer les routes permettant de récupérer les recettes. |
+| Optimisation | Vérifier la cohérence et les performances des requêtes. |
+
+## 4. Imane — Front-end et fonctionnement de l'application
+
+**Responsabilité : interfaces et intégration des fonctionnalités**
+
+| Tâche | Description |
+|---|---|
+| US-14 | Développer l'interface du calendrier et la planification des repas. |
+| US-16 | Afficher la présence des membres connectés. |
+| US-17 | Participer à la gestion des modifications simultanées. |
+| Notifications de présence | Afficher une notification lorsqu'un membre rejoint la cuisine ou se connecte. |
+| Notifications de déconnexion | Afficher une notification lorsqu'un membre quitte la cuisine ou passe hors ligne. |
+| Interface du chat | Intégrer le chat développé par Moussa dans l'application. |
+| Intégration générale | Connecter les interfaces aux API et aux événements Socket.IO. |
+| Navigation | Vérifier le fonctionnement des pages, des boutons et des interactions. |
+
+## 5. Travail commun à toute l'équipe
+
+- Vérifier les fonctionnalités réalisées pendant les sprints précédents.
+- Intégrer les différentes branches dans `main`.
+- Effectuer des revues de code entre coéquipiers.
+- Tester les fonctionnalités ensemble.
+- Mettre à jour le backlog et les statuts des récits.
+- Compléter `04-sprints.md` et `journal.md`.
+- Préparer la présentation orale et l'entretien d'équipe.
+- Vérifier que tous les critères d'acceptation sont respectés.
+- Créer le tag `finale-v1` sur `main`.
+
+## 6. Dépendances entre les membres
+
+Certaines tâches nécessitent une collaboration :
+
+- **Chat :** Moussa configure le fonctionnement du chat et Imane intègre son interface.
+- **Recherche de recettes :** Lestyna développe la base de données et la recherche, puis Imane intègre les résultats dans l'interface.
+- **Calendrier :** Lestyna prépare les données nécessaires et Imane développe l'interface et les interactions.
+- **Publications :** Emmanuella développe le stockage, la publication et l'affichage des médias.
+
+Chaque membre doit avoir une responsabilité identifiable et des commits associés à son travail.
