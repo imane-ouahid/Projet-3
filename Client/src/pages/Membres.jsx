@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../AuthContext.jsx";
+import PublicationsMembre from "./PublicationsMembre.jsx";
 
 export default function Membres({ onNavigate, cuisine }) {
   const { utilisateur } = useAuth();
@@ -7,6 +8,7 @@ export default function Membres({ onNavigate, cuisine }) {
   const [role, setRole] = useState(null);
   const [erreur, setErreur] = useState("");
   const [membreARetirer, setMembreARetirer] = useState(null);
+  const [membreVu, setMembreVu] = useState(null);
 
   const estProprietaire = role === "proprietaire";
 
@@ -102,7 +104,16 @@ export default function Membres({ onNavigate, cuisine }) {
 
       {erreur ? <div className="rc-alert rc-alert--error rc-mb-16">{erreur}</div> : null}
 
-      {estProprietaire && cuisine.codeInvitation ? (
+      {membreVu ? (
+        <PublicationsMembre
+          key={membreVu.id}
+          membre={membreVu}
+          estVous={membreVu.id === utilisateur?.id}
+          onRetour={() => setMembreVu(null)}
+        />
+      ) : null}
+
+      {!membreVu && estProprietaire && cuisine.codeInvitation ? (
         <div className="rc-card rc-card--pad rc-mb-24">
           <h3 style={{ marginTop: 0 }}>Code d’invitation</h3>
           <p className="rc-muted">Partagez ce code pour faire rejoindre un membre.</p>
@@ -119,7 +130,7 @@ export default function Membres({ onNavigate, cuisine }) {
         </div>
       ) : null}
 
-      {membres.length === 0 ? (
+      {membreVu ? null : membres.length === 0 ? (
         <div className="rc-empty">
           <h3>Aucun membre</h3>
         </div>
@@ -135,7 +146,24 @@ export default function Membres({ onNavigate, cuisine }) {
                       {(membre.nom || "?").trim().charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <strong>{membre.nom}</strong>
+                      <button
+                        type="button"
+                        title="Voir ses publications"
+                        aria-label={`Voir les publications de ${membre.nom}`}
+                        onClick={() => setMembreVu(membre)}
+                        style={{
+                          background: "none",
+                          border: "none",
+                          padding: 0,
+                          font: "inherit",
+                          color: "inherit",
+                          cursor: "pointer",
+                          textDecoration: "underline dotted",
+                          textUnderlineOffset: 4,
+                        }}
+                      >
+                        <strong>{membre.nom}</strong>
+                      </button>
                       <p className="rc-tiny">
                         {membre.courriel ? `${membre.courriel} · ` : ""}
                         {membre.role === "proprietaire" ? "Propriétaire" : "Membre"}

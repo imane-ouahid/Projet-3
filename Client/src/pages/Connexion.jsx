@@ -1,27 +1,28 @@
+
 import { useState } from "react";
 import { useAuth } from "../AuthContext.jsx";
-
+ 
 export default function Connexion({ onNavigate }) {
   const { connexion } = useAuth();
   const [courriel, setCourriel] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const [erreur, setErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
-
+ 
   async function soumettre(e) {
     e.preventDefault();
     setErreur("");
     setEnCours(true);
     try {
       await connexion({ courriel, motDePasse });
-      onNavigate?.("cuisines");
+      onNavigate?.("post");
     } catch (err) {
       setErreur(err.message);
     } finally {
       setEnCours(false);
     }
   }
-
+ 
   return (
     <div className="rc-split">
       <aside className="rc-auth-panel">
@@ -40,12 +41,12 @@ export default function Connexion({ onNavigate }) {
           Moins de gaspillage. Plus de repas partagés.
         </p>
       </aside>
-
+ 
       <section className="rc-auth-form">
         <p className="rc-kicker">Connexion</p>
         <h2 className="rc-title">Ouvrir une session</h2>
         <p className="rc-subtitle rc-mt-8">Entrez votre courriel et votre mot de passe.</p>
-
+ 
         <form className="rc-stack rc-stack-16 rc-mt-32" onSubmit={soumettre}>
           <label className="rc-field">
             <span className="rc-label">Courriel</span>
@@ -78,12 +79,12 @@ export default function Connexion({ onNavigate }) {
             {enCours ? "Connexion…" : "Se connecter"}
           </button>
         </form>
-
+ 
         <div className="rc-mt-24">
           <p className="rc-tiny" style={{ textAlign: "center" }}>
             Ou continuer avec
           </p>
-
+ 
           <button
             className="rc-btn rc-btn--outline rc-btn--lg rc-w-full"
             type="button"
@@ -94,7 +95,7 @@ export default function Connexion({ onNavigate }) {
             Se connecter avec GitHub
           </button>
         </div>
-
+ 
         <p className="rc-tiny rc-mt-24">
           Pas encore de compte ?{" "}
           <button className="rc-btn rc-btn--ghost rc-btn--sm" type="button" onClick={() => onNavigate?.("inscription")}>
