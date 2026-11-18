@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
-export default function Inventaire({ cuisine }) {
+export default function Inventaire({ cuisine, integre = false }) {
   const [ingredients, setIngredients] = useState([]);
   const [nom, setNom] = useState("");
   const [quantite, setQuantite] = useState("");
@@ -276,16 +276,27 @@ export default function Inventaire({ cuisine }) {
   }
 
   return (
-    <div className="rc-wrap rc-page">
+    <div className={integre ? "" : "rc-wrap rc-page"}>
       <div className="rc-row-between rc-mb-24">
-        <div>
-          <p className="rc-kicker">Inventaire</p>
-          <h1 className="rc-title">Inventaire</h1>
+        {integre ? (
+          <div>
+            <h2 className="rc-title" style={{ fontSize: 26 }}>
+              {cuisine?.type === "personnelle" ? "🏠" : "👥"} {cuisine?.nom}
+            </h2>
+            <p className="rc-muted rc-mt-8">
+              {cuisine?.type === "personnelle" ? "Cuisine privée" : "Cuisine partagée"}
+            </p>
+          </div>
+        ) : (
+          <div>
+            <p className="rc-kicker">Inventaire</p>
+            <h1 className="rc-title">Inventaire</h1>
 
-          <p className="rc-subtitle rc-mt-8">
-            Les ingrédients de votre cuisine apparaîtront ici.
-          </p>
-        </div>
+            <p className="rc-subtitle rc-mt-8">
+              Les ingrédients de votre cuisine apparaîtront ici.
+            </p>
+          </div>
+        )}
 
         <button
           className="rc-btn rc-btn--primary"
@@ -396,7 +407,23 @@ export default function Inventaire({ cuisine }) {
       ) : (
         <div
           className="rc-stack rc-stack-20"
-          style={{ maxWidth: "700px" }}
+          style={
+            integre
+              ? {
+                  maxWidth: "700px",
+                  maxHeight: "min(65vh, 600px)",
+                  overflowY: "auto",
+                  padding: "4px 10px 4px 4px",
+                }
+              : { maxWidth: "700px" }
+          }
+          {...(integre
+            ? {
+                tabIndex: 0,
+                role: "region",
+                "aria-label": `Ingrédients de ${cuisine?.nom ?? "la cuisine"}`,
+              }
+            : {})}
         >
           {ingredients.map((ingredient) => {
             const enEdition = ingredientEnEditionId === ingredient.id;

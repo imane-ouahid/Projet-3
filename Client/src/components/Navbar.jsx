@@ -2,6 +2,16 @@ import { useAuth } from "../AuthContext.jsx";
 
 const TABS = [
   {
+    id: "post",
+    label: "Accueil",
+    pages: ["post"],
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
     id: "cuisines",
     label: "Cuisines",
     pages: ["cuisines", "nouvelle", "rejoindre", "fiche", "membres"],
@@ -12,9 +22,9 @@ const TABS = [
     ),
   },
   {
-    id: "inventaire",
+    id: "inventaire-tout",
     label: "Inventaire",
-    pages: ["inventaire"],
+    pages: ["inventaire-tout", "inventaire"],
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M4.8 8.2h14.4M7 8.2 8.4 19h7.2L17 8.2M9.5 8.2V5.8A2.5 2.5 0 0 1 12 3.3h0a2.5 2.5 0 0 1 2.5 2.5v2.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -66,7 +76,7 @@ export default function Navbar({ page, onNavigate }) {
         <button
           className="rc-brand"
           type="button"
-          onClick={() => onNavigate(isVisitor ? "accueil" : "cuisines")}
+          onClick={() => onNavigate(isVisitor ? "accueil" : "post")}
         >
           <img src="/bonLogo.png" alt="" className="rc-logo" />
           RichCook
