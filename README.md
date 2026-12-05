@@ -97,17 +97,7 @@ Pour tester la connexion à l'application :
 
 - Courriel : imane@test.com
 - Mot de passe : imanetest
-  
-### Comptes de démonstration — Version Bêta
-
-Les comptes nécessaires à la démonstration des différents rôles seront ajoutés après leur création et leur vérification.
-
-| Rôle | Identifiant | Mot de passe |
-|---|---|---|
-| Propriétaire | À compléter | À compléter |
-| Membre | À compléter si nécessaire | À compléter si nécessaire |
-
-La connexion GitHub OAuth 2 sera également testée avec un nouvel utilisateur.
+- Connexion GitHub
 
 ## Fonctionnalités du Sprint 1
 
