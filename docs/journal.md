@@ -151,3 +151,23 @@ planification, collaboration temps réel, partage social.
 - **Blocage :** répartition du travail déséquilibrée, car Imane a dû prendre en charge plusieurs tâches supplémentaires. Certaines vérifications restent nécessaires pour s'assurer que les fonctionnalités fonctionnent sur tous les ordinateurs.
 - **Décisions :** Résolution du conflit, Moussa Et Lestyna ont complété leur propre partie.
 
+---
+
+# Sprint 3 — Version finale
+
+Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe doit les compléter.
+
+## Mercredi 18 novembre 2026
+
+- **Présences :** à confirmer.
+- **Avancé :** Emmanuella a développé les publications (récits #18 et #19). Publier un message, des photos et des vidéos (4 fichiers maximum) dans une cuisine partagée, dans une cuisine privée, dans toutes les cuisines d'un type ou dans toutes ses cuisines. Nouvel onglet Inventaire avec les cuisines partagées puis la privée, une liste défilante par cuisine. Un clic sur le nom d'un membre affiche ses publications visibles. Les 17 tests du serveur réussissent en local avec PostgreSQL, dont 7 nouveaux pour les publications. La branche `feature/publications` est poussée ; le pull request vers `main` sert à déclencher la CI (à confirmer : ouvert et fusionné).
+- **Blocage :** la ligne de commande Windows n'accepte pas `&&` et l'outil `gh` n'est pas installé : le pull request a été créé depuis le navigateur. Le fichier de test des publications a été enregistré dans `Client/` au lieu de `Server/test/` : il doit être déplacé pour que la CI l'exécute.
+- **Décisions :** les photos et vidéos sont enregistrées dans PostgreSQL plutôt que dans des fichiers sur le disque. Raison : un seul volume Docker à conserver et les mêmes règles d'accès que les cuisines. Prix : la base grossit vite avec les vidéos (limite de 50 Mo par vidéo et 4 fichiers par publication). Une publication faite dans plusieurs cuisines est affichée une seule fois à son auteur.
+
+## Vendredi 4 décembre 2026
+
+- **Présences :** à confirmer.
+- **Avancé :** Emmanuella a mis à jour le README, le plan des sprints et le journal d'après l'énoncé du Sprint 3 et l'état réel du dépôt. Chaque récit a maintenant un état vérifié dans `04-sprints.md`. La remise est le **mardi 8 décembre à 23 h 59**, étiquette `finale-v1`.
+- **Avancé (suite) :** Emmanuella a aussi corrigé `02-backlog.md` (ajout de US-20, US-12 à 4 points, suivi du Sprint 3), `03-conception.md` (tables et routes des publications, décision de stocker les médias dans PostgreSQL), `05-equipe.md` (ligne « Sprint 4 » retirée, contributions du Sprint 3) et `06-risques.md` (R4 réglé, nouveaux risques R11 à R15), pour que tous les documents disent la même chose.
+- **Blocage :** il reste quatre jours. Le déploiement en ligne (Moussa), la présence #16 et la concurrence #17 (Imane) ne sont pas terminés ou n'ont pas été retrouvés dans le dépôt. Le client appelle `http://localhost:3001` en dur dans plusieurs pages : le site en ligne ne peut pas fonctionner tant que ce n'est pas corrigé. Les onglets Planning et Plats (#14, Imane) mènent à une page vide.
+- **Décisions :** ne déclarer « fait » que ce qui est vérifiable, car l'énoncé exige qu'aucun récit à moitié fait ne soit présenté comme terminé. À valider : abandonner d'abord le chat #20 puis le planning #14, et retirer de l'interface les onglets des récits abandonnés, parce qu'un bouton sans effet est un bogue visible. Priorité à la mise en ligne, à la présence et à la concurrence, qui sont obligatoires.
