@@ -159,6 +159,14 @@ préparé afin de partager mon expérience culinaire avec les autres membres.
 En tant qu'utilisateur, je veux consulter les photos ou vidéos des plats publiées
 afin de voir ce que les autres membres ont préparé.
 
+### US-20 — Chat entre les membres d'une cuisine partagée
+
+En tant que membre d'une cuisine partagée, je veux échanger des messages avec
+les autres membres sans recharger la page afin de m'organiser avec eux.
+
+Ce récit a été ajouté au Sprint 3. Il n'est pas obligatoire pour la version finale
+et il peut être abandonné (voir l'ordre d'abandon dans `04-sprints.md`).
+
 
 # 3. Priorités, estimations et sprints
 
@@ -192,7 +200,7 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 | US-09 | Modifier un ingrédient | Must | 3 | Sprint 1 |
 | US-10 | Supprimer un ingrédient | Must | 2 | Sprint 1 |
 | US-11 | Gérer les quantités | Must | 3 | Sprint 1 |
-| US-12 | Rechercher des recettes selon les ingrédients disponibles | Should | 8 | Sprint 3 |
+| US-12 | Rechercher des recettes selon les ingrédients disponibles | Should | 4 | Sprint 3 |
 | US-13 | Consulter une recette | Must | 3 | Sprint 2 |
 | US-14 | Planifier un repas | Should | 5 | Sprint 3 |
 | US-15 | Voir les modifications de l'inventaire en temps réel | Must | 8 | Sprint 2 |
@@ -200,6 +208,7 @@ Pour les estimations, nous utilisons des **Story Points** avec les valeurs
 | US-17 | Gérer les modifications simultanées | Must | 8 | Sprint 3 |
 | US-18 | Publier une photo d'un plat | Could | 5 | Sprint 3 |
 | US-19 | Voir les publications  | Could | 3 | Sprint 3 |
+| US-20 | Chat entre les membres d'une cuisine partagée | Could | — | Sprint 3 |
 
 Les estimations représentent la difficulté relative des fonctionnalités et
 non un nombre d'heures de travail.
@@ -348,3 +357,20 @@ L'objectif du Sprint 2 est de permettre aux utilisateurs de collaborer dans une 
 - Améliorer la communication et le suivi du travail.
 - Vérifier les fonctionnalités sur plusieurs ordinateurs.
 - Continuer le développement des fonctionnalités prévues pour le Sprint 3.
+
+
+# 8. Suivi du Sprint 3 — Version finale
+
+La remise finale est le **mardi 8 décembre 2026 à 23 h 59** (Sprint 3 : 4 semaines). État établi le 4 décembre 2026 d'après le dépôt ; le détail est dans [`04-sprints.md`](04-sprints.md).
+
+| ID | Fonctionnalité | Points | Responsable | Statut au 4 décembre |
+|---|---|---:|---|---|
+| US-18 | Publier une photo ou une vidéo | 5 | Emmanuella | Terminé (tests dans `Server/test/`) |
+| US-19 | Voir les publications | 3 | Emmanuella | Terminé |
+| US-12 | Rechercher des recettes selon l'inventaire | 4 | Lestyna | À confirmer |
+| US-14 | Planifier un repas | 5 | Imane | Non commencé |
+| US-16 | Voir la présence des membres | — | Imane | À confirmer (aucun code trouvé) |
+| US-17 | Gérer les modifications simultanées | — | Imane, Moussa | À confirmer (aucun test trouvé) |
+| US-20 | Chat | — | Moussa | Non commencé |
+
+Les points de US-16 et US-17 ne sont pas comptés tant que leur statut n'est pas confirmé. Le bilan final du Sprint 3 (points engagés, livrés, vélocité, récits abandonnés) est dans `04-sprints.md`.
