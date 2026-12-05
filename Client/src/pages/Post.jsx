@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../AuthContext.jsx";
-import PublicationCarte from "./PublicationCarte.jsx";
+import PublicationCarte from "../components/PublicationCarte.jsx";
 
 const MAX = 1000;
 const MEDIAS_MAX = 4;

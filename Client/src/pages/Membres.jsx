@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../AuthContext.jsx";
-import PublicationsMembre from "./PublicationsMembre.jsx";
+import PublicationsMembre from "../components/PublicationsMembre.jsx";
 
 export default function Membres({ onNavigate, cuisine }) {
   const { utilisateur } = useAuth();
