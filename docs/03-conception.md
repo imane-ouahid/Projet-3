@@ -59,8 +59,7 @@ erDiagram
 Pour le Sprint 1, le modèle se concentre sur les utilisateurs, les cuisines
 personnelles et leur inventaire.
 
-Les entités liées aux cuisines partagées, aux recettes, au temps réel,
-à la planification et aux publications sont prévues pour les prochains sprints.
+Les entités liées aux cuisines partagées, aux recettes, à la planification et aux publications sont décrites dans les sections suivantes (Sprints 2 et 3).
 
 ### Sprint 1 — pages
 
@@ -273,8 +272,7 @@ Au départ, l'équipe prévoyait d'utiliser React Router en mode framework.
 
 Pendant le Sprint 1, nous avons finalement conservé React avec Vite pour le client et Express pour le serveur, car cette structure était déjà commencée et plus simple à intégrer.
 
-Ce choix a permis à l'équipe de développer la version Alpha tout en conservant Docker Compose et PostgreSQL.onception
-initiale qui prévoyait React Router en mode framework.
+Ce choix a permis à l'équipe de développer la version Alpha tout en conservant Docker Compose et PostgreSQL.
 ### Décision 5 — Connexion avec GitHub OAuth 2
 
 **Besoin :** permettre à un utilisateur de se connecter avec son compte GitHub, même s'il n'a jamais utilisé RichCook.
@@ -323,3 +321,57 @@ Les deux méthodes utiliseront le système de session de l'application.
 L'authentification sera gérée côté serveur. Les mots de passe locaux seront conservés sous forme de hachages sécurisés.
 
 L'équipe devra également prévoir la gestion des comptes existants afin d'éviter les doublons et les associations de comptes non autorisées.
+
+
+## 5. Publications, photos et vidéos — Sprint 3 (US-18 et US-19)
+
+### Entités
+
+| Entité | Clés / types / contraintes |
+|---|---|
+| Publication | `id` PK ; `cuisine_id` → cuisine ; `auteur_id` → utilisateur ; `contenu` texte (1000 caractères maximum) ; `date_creation` ; `groupe_id` UUID |
+| Media | `id` PK ; `auteur_id` → utilisateur ; `type_mime` ; `donnees` BYTEA (le fichier lui-même) |
+| Publication_media | `publication_id` → publication ; `media_id` → media ; `position` (ordre d'affichage) |
+
+Une publication faite dans plusieurs cuisines crée **une ligne par cuisine**, et toutes ces lignes partagent le même `groupe_id`. Le serveur les regroupe dans la réponse pour que l'utilisateur voie une seule publication.
+
+### Routes
+
+| Méthode | Point d'accès | Rôle |
+|---|---|---|
+| GET | `/api/publications` | Lister les publications des cuisines de l'utilisateur ; filtres `?type=partagee\|personnelle` et `?auteurId=` |
+| POST | `/api/publications` | Publier : `contenu`, `mediaIds`, et `toutes: true`, `cuisineIds` ou `cuisineId` |
+| DELETE | `/api/publications/:id` | Supprimer (l'auteur supprime tout le groupe ; le propriétaire d'une cuisine retire seulement la publication de sa cuisine) |
+| POST | `/api/medias` | Envoyer une photo ou une vidéo (corps brut, un fichier par requête) |
+| GET | `/api/medias/:id` | Lire un média (prise en charge des requêtes `Range` pour la vidéo) |
+| DELETE | `/api/medias/:id` | Supprimer un média non publié |
+
+### Règles et sécurité
+
+- Il faut être connecté. Un média n'est lisible que par son auteur et par les membres d'une cuisine où il est publié.
+- Un non-membre ne voit jamais les noms des autres cuisines d'une publication.
+- Formats acceptés : JPEG, PNG, GIF, WebP, MP4, MOV et WebM. Le type est vérifié sur les premiers octets du fichier, pas seulement sur l'en-tête envoyé par le client.
+- Limites : 4 fichiers par publication, 10 Mo par photo et 50 Mo par vidéo. Les médias abandonnés sont nettoyés.
+- Les tables sont créées ou mises à jour au démarrage du serveur, car Docker n'exécute `schema.sql` que lors de la première création du volume.
+
+### Décision 9 — Stocker les photos et vidéos dans PostgreSQL
+
+**Besoin :** conserver les médias sans service cloud payant (risque R4).
+
+**Décision :** stocker les fichiers dans PostgreSQL (colonne BYTEA), plutôt que dans un dossier du conteneur.
+
+**Raison :** les données restent dans le volume `postgres_data`. Un dossier du conteneur serait perdu à chaque reconstruction de l'image. Les permissions sont vérifiées par les mêmes requêtes SQL que les publications.
+
+**Limite connue :** ce choix alourdit la base pour de gros fichiers. Les limites de taille et de nombre de fichiers la gardent raisonnable pour ce projet.
+
+### Pages ajoutées au Sprint 3
+
+| Page | Rôle | Récit |
+|---|---|---|
+| Post (page d'accueil après connexion) | Publier et consulter, filtres Toutes / Partagées / Privées | US-18, US-19 |
+| Inventaire (onglet) | Inventaire des cuisines partagées et privées, avec liste défilante | US-08 à US-11 |
+| Publications d'un membre | Ouverte en cliquant sur le nom d'un membre | US-19 |
+
+## 6. Ce qui n'est pas encore décrit
+
+La présence en ligne (US-16), la concurrence (US-17), la planification (US-14) et le chat (US-20) restent à documenter ici une fois leur code fusionné. Les événements `member:online` et `member:offline` du tableau « Événements temps réel » sont **prévus**, pas confirmés dans le code au 4 décembre 2026.
