@@ -36,6 +36,7 @@ Le partage de photos ou de vidéos (US-18, US-19) donne une dimension sociale, m
 * **Probabilité** : moyenne.
 * **Impact** : moyen — le produit reste défendable sans le fil social ; le risque, c’est de sacrifier US-15 ou US-17 pour des photos.
 * **Signal d’alerte** : au planning du sprint 3, les récits photos sont encore en `must` alors que l’inventaire temps réel ou la concurrence n’est pas démontrable.
+* **État au Sprint 3** : ce risque est réglé. Les publications avec photos et vidéos sont réalisées (stockage dans PostgreSQL, voir `03-conception.md`) et n'ont pas retardé les récits obligatoires.
 * **Atténuation** : classer US-18 et US-19 en `could` (ou `won't` si le sprint 2 glisse). Ordre d’abandon : les photos sautent avant l’inventaire en direct, avant la concurrence, et avant les rôles. Pas de service cloud payant pour les fichiers : stockage local dans le conteneur, ou hors portée.
 * **Solution** : donner la priorité aux fonctionnalités principales de RichCook et rendre les photos et vidéos optionnelles. Si le temps permet leur développement, utiliser un stockage local dans le conteneur pour éviter la complexité et le coût d’un service cloud. Si les fonctionnalités principales ne sont pas terminées, US-18 et US-19 seront reportées.
 
@@ -146,4 +147,56 @@ Les nouveaux risques R8, R9 et R10 seront évalués pendant le développement et
 - **Risques matérialisés :** à compléter.
 - **Risques disparus ou réduits :** à compléter.
 - **Nouveaux risques :** à compléter.
+- **Mesures appliquées :** à compléter.
+
+
+---
+
+# Risques à surveiller — Sprint 3
+
+La remise finale est le mardi 8 décembre 2026 à 23 h 59. État établi le 4 décembre 2026 d'après le dépôt.
+
+## R11 — Le site n'est pas en ligne à la remise
+
+- **Probabilité :** élevée.
+- **Impact :** élevé — la version en ligne compte pour 35 % de la note.
+- **Risque :** plusieurs éléments du code empêchent une mise en ligne directe : adresses `http://localhost` écrites en dur dans certaines pages, origines CORS et Socket.IO limitées à localhost, serveurs de développement lancés dans Docker, secret de session par défaut.
+- **Signal d'alerte :** à deux jours de la remise, aucune adresse en ligne n'est indiquée dans le `README.md`.
+- **Atténuation :** utiliser des adresses relatives (`/api`) dans le client, lire les origines autorisées dans le `.env`, construire des images de production, déployer tôt et tester avec un compte inconnu. Le site doit rester en ligne jusqu'au 23 décembre.
+
+## R12 — La présence (#16) et la concurrence (#17) sont déclarées faites sans preuve
+
+- **Probabilité :** élevée.
+- **Impact :** élevé — ce sont des exigences obligatoires de la version finale.
+- **Risque :** les récits sont marqués « fait au Sprint 2 », mais aucun code de présence ni aucune protection des quantités n'ont été trouvés dans le dépôt.
+- **Signal d'alerte :** deux navigateurs sur la même cuisine ne montrent pas qui est en ligne ; deux retraits simultanés donnent une quantité fausse.
+- **Atténuation :** vérifier dans le code, puis écrire un test automatisé de concurrence (opération SQL atomique, voir R2) et un test de présence avant de déclarer ces récits terminés.
+
+## R13 — Des onglets visibles mènent à des pages vides
+
+- **Probabilité :** élevée.
+- **Impact :** moyen — « aucun bogue visible » est une exigence de la version finale.
+- **Risque :** les onglets Planning et Plats sont visibles mais leurs pages sont vides.
+- **Atténuation :** terminer ces pages, ou les cacher dans la barre de navigation si le récit #14 est abandonné.
+
+## R14 — Secrets et fichiers sensibles
+
+- **Probabilité :** moyenne.
+- **Impact :** élevé.
+- **Risque :** un fichier `.env` avec de vraies valeurs a pu être poussé dans l'historique Git.
+- **Atténuation :** vérifier avec `git log --all -- .env`. Si le fichier a été poussé, changer les secrets GitHub OAuth et le mot de passe de la base de données. Remettre le vrai `.env` à la professeure par MIO seulement.
+
+## R15 — Suivi du travail en fin de projet
+
+- **Probabilité :** élevée.
+- **Impact :** moyen — les traces de travail comptent pour 15 % de la note.
+- **Risque :** le journal n'a pas de bloc entre le 28 octobre et le 18 novembre, et les liens vers les demandes de tirage manquent.
+- **Atténuation :** une entrée de journal par bloc, le jour même ; des commits liés aux tickets (`Closes #n`).
+
+## Bilan des risques — Sprint 3
+
+*À compléter après la remise, avec ce qui s'est réellement passé.*
+
+- **Risques matérialisés :** à compléter.
+- **Risques réduits ou disparus :** R4 (photos et vidéos : réalisées).
 - **Mesures appliquées :** à compléter.
