@@ -17,8 +17,7 @@ rappelle la définition de « terminé » avant qu’on fusionne.
 |--------------------|--------------|---------------------------------------------------------------|                                                            
 | 1 (alpha)          |   emmanuella | Socle Docker / PostgreSQL / CI, parcours cuisine + inventaire |
 | 2 (bêta)           |   lestyna    | Comptes, rôles, première version du temps réel                |
-| 3 (version finale) |   imane      | Temps réel complet, concurrence, déploiement                  |
-| 4  verification    |   moussa     |  verification de bugs et faire des tests                      |
+| 3 (version finale) |   à confirmer | Version finale en ligne, présence, concurrence, tests         |
 
 
 
@@ -118,7 +117,7 @@ pas « avoir tout fait ».
 | emmanuella|  `docs/01-vision.md` ; `docs/02-backlog.md` ; `docs/03-conception.md` ; `docs/journal.md` .|
 | lestyna   |  `docs/04-sprints.md` .                                                         |
 | Imane     |  `docs/06-risques.md` ; `docs/05-equipe.md` ; `docs/journal.md` ; `/maquettes`. |
-| Moussa    |                                                                                 |
+| Moussa    | À compléter par Moussa (contributions réelles à confirmer d'après l'historique GitHub). |
 
 
 ## Contributions individuelles — Sprint 1
@@ -195,3 +194,37 @@ Les responsables de ces travaux techniques seront précisés avec l'équipe.
 À la fin du sprint, chaque membre indiquera les récits terminés, les tests réalisés, les autres contributions au projet et les demandes de tirage correspondantes.
 
 Les contributions devront correspondre à l'historique GitHub.
+
+---
+
+## Contributions individuelles — Sprint 3
+
+Le Sprint 3 dure 4 semaines. La remise finale est le **mardi 8 décembre 2026 à 23 h 59**, avec l'étiquette `finale-v1` sur `main`. Il n'y a pas de revue ni de rétrospective à la fin du Sprint 3 : il n'y a que trois sprints dans le cours.
+
+### Répartition des récits
+
+| Membre | Récits et travaux sous sa responsabilité | Points |
+|---|---|---|
+| Emmanuella | #18 Publier une photo ou une vidéo ; #19 Consulter les publications | 8 |
+| Lestyna | #12 Rechercher des recettes ; base de données des recettes et des repas | 4 |
+| Imane | #14 Planifier un repas ; #16 Présence ; #17 Concurrence (avec Moussa) ; intégration du chat | 5 + à confirmer |
+| Moussa | #20 Chat ; tests automatisés, de sécurité et de concurrence ; déploiement en ligne ; README | — |
+
+La répartition détaillée est dans [`04-sprints.md`](04-sprints.md), section « Répartition des tâches — Sprint 3 ».
+
+### Responsable de la mêlée — Sprint 3
+
+**À confirmer par l'équipe.** La personne choisie doit être inscrite ici et dans `04-sprints.md`.
+
+### Suivi des contributions réalisées — Sprint 3
+
+Mise à jour au 4 décembre 2026 d'après le dépôt. Les autres lignes sont à compléter par chaque membre, avec les liens vers ses demandes de tirage.
+
+| Membre | Réalisations effectives | Liens vers les PR |
+|---|---|---|
+| Emmanuella | Publications avec photos et vidéos (stockage dans PostgreSQL), publication dans une cuisine, dans toutes les cuisines d'un type ou dans toutes ses cuisines, page d'accueil Post, filtres, publications d'un membre, onglet Inventaire (cuisines partagées et privées), tests des publications. | À ajouter |
+| Lestyna | À compléter par Lestyna. | À ajouter |
+| Imane | À compléter par Imane. | À ajouter |
+| Moussa | À compléter par Moussa. | À ajouter |
+
+Les contributions doivent correspondre à l'historique GitHub : un récit n'est inscrit comme réalisé que si le code est fusionné dans `main`.
