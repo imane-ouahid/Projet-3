@@ -82,12 +82,29 @@ CREATE TABLE demande_ingredient (
 
 CREATE TABLE recette (
   id SERIAL PRIMARY KEY,
+  createur_id INT REFERENCES utilisateur(id) ON DELETE CASCADE,
+  cuisine_origine_id INT REFERENCES cuisine(id) ON DELETE SET NULL,
   nom VARCHAR NOT NULL,
   description TEXT,
   portions INT,
   duree_minutes INT,
   difficulte VARCHAR NOT NULL DEFAULT 'Facile',
   etapes TEXT NOT NULL
+);
+
+CREATE TABLE recette_partage (
+  recette_id INT NOT NULL,
+  cuisine_id INT NOT NULL,
+
+  PRIMARY KEY (recette_id, cuisine_id),
+
+  FOREIGN KEY (recette_id)
+    REFERENCES recette(id)
+    ON DELETE CASCADE,
+
+  FOREIGN KEY (cuisine_id)
+    REFERENCES cuisine(id)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE recette_ingredient (
@@ -100,6 +117,32 @@ CREATE TABLE recette_ingredient (
   FOREIGN KEY (recette_id)
     REFERENCES recette(id)
     ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS repas_planifie (
+  id SERIAL PRIMARY KEY,
+  utilisateur_id INT NOT NULL,
+  recette_catalogue_id INT,
+  recette_perso_id INT,
+  date_repas DATE NOT NULL,
+  moment_repas VARCHAR NOT NULL DEFAULT 'souper'
+    CHECK (moment_repas IN ('déjeuner', 'dîner', 'souper', 'collation')),
+  note TEXT,
+  date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (utilisateur_id)
+    REFERENCES utilisateur(id)
+    ON DELETE CASCADE,
+
+  FOREIGN KEY (recette_perso_id)
+    REFERENCES recette(id)
+    ON DELETE CASCADE,
+
+  CHECK (
+    (recette_catalogue_id IS NOT NULL AND recette_perso_id IS NULL)
+    OR
+    (recette_catalogue_id IS NULL AND recette_perso_id IS NOT NULL)
+  )
 );
 
 INSERT INTO recette (nom, description, portions, duree_minutes, difficulte, etapes)
@@ -140,3 +183,4 @@ VALUES
   (3, 'Pois chiches', 250, 'g'),
   (3, 'Concombre', 1, 'unité'),
   (3, 'Tomate', 1, 'unité');
+  

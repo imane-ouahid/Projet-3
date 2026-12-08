@@ -15,6 +15,7 @@ import RejoindreCuisine from "./pages/RejoindreCuisine.jsx";
 import Membres from "./pages/Membres.jsx";
 import Recettes from "./pages/Recettes.jsx";
 import RecetteDetail from "./pages/RecetteDetail.jsx";
+import Planning from "./pages/Planning.jsx";
 
 const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 
@@ -29,7 +30,6 @@ function AppShell() {
     if (!utilisateur && !PAGES_PUBLIQUES.includes(page)) {
       setPage("connexion");
     }
-    // Un utilisateur déjà connecté arrive directement sur son accueil
     if (utilisateur && page === "accueil") {
       setPage("post");
     }
@@ -42,6 +42,7 @@ function AppShell() {
     }
     setPage(cible);
   }
+
   function ouvrirCuisine(cuisine) {
     setCuisineSelectionnee(cuisine);
     setPage("fiche");
@@ -61,15 +62,32 @@ function AppShell() {
         {page === "post" && <Post onNavigate={aller} />}
         {page === "connexion" && <Connexion onNavigate={aller} />}
         {page === "inscription" && <Inscription onNavigate={aller} />}
-        {page === "cuisines" && (<MesCuisines onNavigate={aller} onOuvrirCuisine={ouvrirCuisine} />)}
+        {page === "cuisines" && (
+          <MesCuisines onNavigate={aller} onOuvrirCuisine={ouvrirCuisine} />
+        )}
         {page === "nouvelle" && <NouvelleCuisine onNavigate={aller} />}
-        {page === "fiche" && ( <FicheCuisine  onNavigate={aller} cuisine={cuisineSelectionnee} />)}
-        {page === "inventaire-tout" && <InventaireGlobal onNavigate={aller} />}
-        {page === "inventaire" && (<Inventaire onNavigate={aller} cuisine={cuisineSelectionnee}/>)}
+        {page === "fiche" && (
+          <FicheCuisine onNavigate={aller} cuisine={cuisineSelectionnee} />
+        )}
+        {page === "inventaire-tout" && (
+          <InventaireGlobal onNavigate={aller} />
+        )}
+        {page === "inventaire" && (
+          <Inventaire onNavigate={aller} cuisine={cuisineSelectionnee} />
+        )}
         {page === "rejoindre" && <RejoindreCuisine onNavigate={aller} />}
-        {page === "membres" && <Membres onNavigate={aller} cuisine={cuisineSelectionnee} />}
-        {page === "recettes" && <Recettes onNavigate={aller} onOuvrirRecette={ouvrirRecette} />}
-        {page === "recette" && <RecetteDetail onNavigate={aller} recetteId={recetteId} />}
+        {page === "membres" && (
+          <Membres onNavigate={aller} cuisine={cuisineSelectionnee} />
+        )}
+        {page === "recettes" && (
+          <Recettes onNavigate={aller} onOuvrirRecette={ouvrirRecette} />
+        )}
+        {page === "recette" && (
+          <RecetteDetail onNavigate={aller} recetteId={recetteId} />
+        )}
+        {page === "planning" && (
+          <Planning onNavigate={aller} onOuvrirRecette={ouvrirRecette} />
+        )}
       </div>
 
       {!isAuth && <Footer />}

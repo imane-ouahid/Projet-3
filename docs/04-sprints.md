@@ -178,13 +178,11 @@ La charge prévue dépasse la vélocité précédente. L'équipe devra donc suiv
 
 ### Bilan du Sprint 2
 
-*À compléter à la fin du sprint.*
-
-- **Points engagés :** 31 points, à confirmer selon l'engagement final.
-- **Points livrés :** à compléter.
-- **Vélocité réelle :** à compléter.
-- **Récits abandonnés :** à compléter.
-- **Bilan :** à rédiger selon les fonctionnalités réellement terminées et testées.
+- **Points engagés :** 31 points.
+- **Points livrés :** 31 points.
+- **Vélocité réelle :** 31 points.
+- **Récits abandonnés :** aucun.
+- **Bilan :** Les six récits engagés ont été terminés. L'équipe a livré la création et le partage de cuisines avec code d'invitation, la gestion des rôles et des membres, la consultation du catalogue de recettes, la connexion GitHub OAuth 2 ainsi que la synchronisation de l'inventaire en temps réel avec Socket.IO. La version Bêta fonctionne avec PostgreSQL, les tests automatisés et la CI. Cette vélocité de 31 points servira de référence pour le Sprint 3.
 
 ### Ordre d'abandon — Sprint 2
 
@@ -237,7 +235,7 @@ Les priorités restent la connexion GitHub, les rôles et permissions, la créat
 | Base de données des recettes | Importer et organiser le dataset de recettes. |
 | Base de données des repas | Préparer les tables et les relations nécessaires au planning. |
 | Recherche de recettes | Développer les requêtes permettant de trouver les recettes correspondantes aux ingrédients disponibles. |
-| Créer les routes permettant de récupérer les recettes. |
+| Routes et planification | Créer les routes permettant de récupérer les recettes et gérer la planification des repas. |
 | Optimisation | Vérifier la cohérence et les performances des requêtes. |
 
 ## 4. Imane — Front-end et fonctionnement de l'application
@@ -272,8 +270,8 @@ Les priorités restent la connexion GitHub, les rôles et permissions, la créat
 Certaines tâches nécessitent une collaboration :
 
 - **Chat :** Moussa configure le fonctionnement du chat et Imane intègre son interface.
-- **Recherche de recettes :** Lestyna développe la base de données et la recherche, puis Imane intègre les résultats dans l'interface.
-- **Calendrier :** Lestyna prépare les données nécessaires et Imane développe l'interface et les interactions.
+- **Recherche de recettes :** Lestyna développe la base de données et la recherche et intègre les résultats dans l'interface.
+- **Calendrier :** Lestyna prépare les données nécessaires et développe l'interface et les interactions.
 - **Publications :** Emmanuella développe le stockage, la publication et l'affichage des médias.
 
 Chaque membre doit avoir une responsabilité identifiable et des commits associés à son travail.

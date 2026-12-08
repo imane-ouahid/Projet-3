@@ -1,4 +1,3 @@
-
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +10,7 @@ import { creerRouteurIngredients } from "./routes/ingredients.js";
 import { creerRouteurGithub } from "./routes/github.js";
 import { creerRouteurRecettes } from "./routes/recettes.js";
 import { creerRouteurPublications } from "./routes/Publications.js";
+import { creerRouteurPlanning } from "./routes/planning.js";
  
 export function creerApp() {
   const store = creerStoreUtilisateurs();
@@ -61,6 +61,7 @@ export function creerApp() {
   app.use("/api", creerRouteurIngredients());
   app.use("/api", creerRouteurRecettes());
   app.use("/api", creerRouteurPublications());
+  app.use("/api", creerRouteurPlanning());
  
   if (process.env.NODE_ENV === "production") {
     const dossierClient = fileURLToPath(
