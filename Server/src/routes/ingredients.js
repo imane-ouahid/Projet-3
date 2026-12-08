@@ -167,20 +167,49 @@ export function creerRouteurIngredients() {
           });
         }
 
+        const quantiteInitiale = Number(req.body.quantiteInitiale);
+
+        if (
+          req.body.quantiteInitiale === undefined ||
+          req.body.quantiteInitiale === null ||
+          req.body.quantiteInitiale === "" ||
+          !Number.isFinite(quantiteInitiale) ||
+          quantiteInitiale < 0
+        ) {
+          return res.status(400).json({
+            erreur: "La quantité initiale est obligatoire.",
+          });
+        }
+
         const resultat = await db.query(
           `UPDATE ingredient
            SET quantite = $1
-           WHERE id = $2 AND cuisine_id = $3
+           WHERE id = $2 AND cuisine_id = $3 AND quantite = $4
            RETURNING id, cuisine_id, nom, quantite,
                      unite, date_expiration`,
-          [quantiteNombre, ingredientId, cuisineId]
+          [quantiteNombre, ingredientId, cuisineId, quantiteInitiale]
         );
 
         if (resultat.rows.length === 0) {
-          return res.status(404).json({
-            erreur: "Ingrédient introuvable.",
+          const actuel = await db.query(
+            `SELECT id, cuisine_id, nom, quantite, unite, date_expiration
+             FROM ingredient
+             WHERE id = $1 AND cuisine_id = $2`,
+            [ingredientId, cuisineId]
+          );
+
+          if (actuel.rows.length === 0) {
+            return res.status(404).json({
+              erreur: "Ingrédient introuvable.",
+            });
+          }
+
+          return res.status(409).json({
+            erreur: "La quantité a été modifiée par un autre utilisateur.",
+            ingredient: convertirIngredient(actuel.rows[0]),
           });
         }
+
 
         const ingredient = convertirIngredient(resultat.rows[0]);
         diffuser(req, cuisineId, "ingredient:updated", ingredient);
@@ -223,13 +252,27 @@ export function creerRouteurIngredients() {
           });
         }
 
+        const quantiteInitiale = Number(req.body.quantiteInitiale);
+
+        if (
+          req.body.quantiteInitiale === undefined ||
+          req.body.quantiteInitiale === null ||
+          req.body.quantiteInitiale === "" ||
+          !Number.isFinite(quantiteInitiale) ||
+          quantiteInitiale < 0
+        ) {
+          return res.status(400).json({
+            erreur: "La quantité initiale est obligatoire.",
+          });
+        }
+
         const resultat = await db.query(
           `UPDATE ingredient
            SET nom = $1,
                quantite = $2,
                unite = $3,
                date_expiration = $4
-           WHERE id = $5 AND cuisine_id = $6
+           WHERE id = $5 AND cuisine_id = $6 AND quantite = $7
            RETURNING id, cuisine_id, nom, quantite,
                      unite, date_expiration`,
           [
@@ -239,14 +282,30 @@ export function creerRouteurIngredients() {
             dateExpiration,
             ingredientId,
             cuisineId,
+            quantiteInitiale,
           ]
         );
 
         if (resultat.rows.length === 0) {
-          return res.status(404).json({
-            erreur: "Ingrédient introuvable.",
+          const actuel = await db.query(
+            `SELECT id, cuisine_id, nom, quantite, unite, date_expiration
+             FROM ingredient
+             WHERE id = $1 AND cuisine_id = $2`,
+            [ingredientId, cuisineId]
+          );
+
+          if (actuel.rows.length === 0) {
+            return res.status(404).json({
+              erreur: "Ingrédient introuvable.",
+            });
+          }
+
+          return res.status(409).json({
+            erreur: "La quantité a été modifiée par un autre utilisateur.",
+            ingredient: convertirIngredient(actuel.rows[0]),
           });
         }
+
 
         const ingredient = convertirIngredient(resultat.rows[0]);
         diffuser(req, cuisineId, "ingredient:updated", ingredient);
