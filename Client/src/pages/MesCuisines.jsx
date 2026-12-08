@@ -10,7 +10,7 @@ export default function MesCuisines({ onNavigate, onOuvrirCuisine }) {
     async function chargerCuisines() {
       try {
         const reponse = await fetch(
-          "http://localhost:3001/api/cuisines",
+          "/api/cuisines",
           {
             credentials: "include",
           },

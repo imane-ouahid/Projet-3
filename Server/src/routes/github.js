@@ -145,7 +145,7 @@ export function creerRouteurGithub(store) {
           }
 
           // Retourne vers RichCook
-          return res.redirect("http://localhost:5173/");
+          return res.redirect(process.env.APP_URL || "http://localhost:5173/");
         });
       });
     } catch (erreur) {

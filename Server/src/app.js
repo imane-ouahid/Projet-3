@@ -1,5 +1,7 @@
 
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import session from "express-session";
 import { creerStoreUtilisateurs } from "./utilisateurs-store.js";
@@ -14,12 +16,23 @@ export function creerApp() {
   const store = creerStoreUtilisateurs();
  
   const app = express();
+
+  const production = process.env.NODE_ENV === "production";
+
+  if (production) {
+    app.set("trust proxy", 1);
+
+    if (!process.env.SESSION_SECRET) {
+      throw new Error("SESSION_SECRET est obligatoire en production.");
+    }
+  }
  
   app.use(
     cors({
       origin: [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        process.env.APP_URL,
       ],
       credentials: true,
     }),
@@ -33,6 +46,7 @@ export function creerApp() {
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
+      secure: production,
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
@@ -48,5 +62,18 @@ export function creerApp() {
   app.use("/api", creerRouteurRecettes());
   app.use("/api", creerRouteurPublications());
  
+  if (process.env.NODE_ENV === "production") {
+    const dossierClient = fileURLToPath(
+      new URL("../../Client/dist/", import.meta.url)
+    );
+
+    app.use(express.static(dossierClient));
+
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/api/")) return next();
+      res.sendFile(path.join(dossierClient, "index.html"));
+    });
+  }
+
   return app;
 }

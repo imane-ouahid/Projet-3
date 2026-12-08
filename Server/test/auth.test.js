@@ -60,18 +60,19 @@ function cookieSid(cookies) {
 }
 
 test("US-01 crée un compte et refuse un courriel déjà pris", async () => {
+  const courriel = `imane-${crypto.randomUUID()}@richcook.app`;
   const fichier = fichierTemp();
   const app = creerApp({ fichierUtilisateurs: fichier });
   const compte = {
     nom: "Imane",
-    courriel: "imane@richcook.app",
+    courriel: courriel,
     motDePasse: "motdepasse",
   };
 
   const cree = await json(app, "POST", "/api/inscription", compte);
   assert.equal(cree.status, 201);
   assert.equal(cree.body.utilisateur.nom, "Imane");
-  assert.equal(cree.body.utilisateur.courriel, "imane@richcook.app");
+  assert.equal(cree.body.utilisateur.courriel, courriel);
   assert.equal(cree.body.utilisateur.mot_de_passe_hash, undefined);
 
   const double = await json(app, "POST", "/api/inscription", compte);
@@ -82,23 +83,24 @@ test("US-01 crée un compte et refuse un courriel déjà pris", async () => {
 });
 
 test("US-02 connecte un compte et refuse un mauvais mot de passe", async () => {
+  const courriel = `imane-${crypto.randomUUID()}@richcook.app`;
   const fichier = fichierTemp();
   const app = creerApp({ fichierUtilisateurs: fichier });
   await json(app, "POST", "/api/inscription", {
     nom: "Imane",
-    courriel: "imane@richcook.app",
+    courriel: courriel,
     motDePasse: "motdepasse",
   });
 
   const mauvais = await json(app, "POST", "/api/connexion", {
-    courriel: "imane@richcook.app",
+    courriel: courriel,
     motDePasse: "incorrect",
   });
   assert.equal(mauvais.status, 400);
   assert.equal(mauvais.body.message, "Courriel ou mot de passe incorrect.");
 
   const ok = await json(app, "POST", "/api/connexion", {
-    courriel: "imane@richcook.app",
+    courriel: courriel,
     motDePasse: "motdepasse",
   });
   assert.equal(ok.status, 200);
@@ -107,7 +109,7 @@ test("US-02 connecte un compte et refuse un mauvais mot de passe", async () => {
   const sid = cookieSid(ok.cookies);
   const moi = await json(app, "GET", "/api/moi", null, sid);
   assert.equal(moi.status, 200);
-  assert.equal(moi.body.utilisateur.courriel, "imane@richcook.app");
+  assert.equal(moi.body.utilisateur.courriel, courriel);
 
   fs.rmSync(fichier, { force: true });
 });

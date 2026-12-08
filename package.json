@@ -2,18 +2,20 @@
     "name": "richcook",
     "private": true,
     "workspaces": [
-      "Client",
-      "Server"
+        "Client",
+        "Server"
     ],
     "scripts": {
-      "dev": "concurrently -n client,server -c cyan,green \"npm run dev -w client\" \"npm run dev -w server\"",
-      "dev:client": "npm run dev -w client",
-      "dev:server": "npm run dev -w server",
-      "build": "npm run build -w client",
-      "test": "npm test -w server"
+        "dev": "concurrently -n client,server -c cyan,green \"npm run dev -w client\" \"npm run dev -w server\"",
+        "dev:client": "npm run dev -w client",
+        "dev:server": "npm run dev -w server",
+        "build": "npm run build -w client",
+        "test": "npm test -w server"
     },
     "devDependencies": {
-      "concurrently": "^9.2.1"
+        "concurrently": "^9.2.1"
+    },
+    "overrides": {
+        "ws": "8.23.1"
     }
-  }
-  
+}

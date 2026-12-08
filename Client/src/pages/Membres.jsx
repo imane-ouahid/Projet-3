@@ -19,7 +19,7 @@ export default function Membres({ onNavigate, cuisine }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/membres`,
+        `/api/cuisines/${cuisine.id}/membres`,
         { credentials: "include" },
       );
 
@@ -48,7 +48,7 @@ export default function Membres({ onNavigate, cuisine }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/membres/${membreARetirer.id}`,
+        `/api/cuisines/${cuisine.id}/membres/${membreARetirer.id}`,
         {
           method: "DELETE",
           credentials: "include",
