@@ -178,3 +178,11 @@ Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe 
 - **Avancé :** Emmanuella a déplacé `PublicationCarte.jsx` et `PublicationsMembre.jsx` de `pages/` vers `components/` (ce sont des composants réutilisables, pas des pages) et corrigé les trois imports (`Post.jsx`, `Membres.jsx`, `PublicationsMembre.jsx`). `npm run build` réussit. La demande de tirage #9 (tests des publications, formats MOV et MP4, #18 et #19) a une CI verte et attend l'approbation d'un coéquipier. Elle a aussi découvert que le fichier `.env` avait été poussé par erreur dans le commit `94daded` et l'a retiré du suivi Git (demande de tirage `securite/retire-env`) ; il reste dans `.gitignore` et le modèle `.env.example` contient de fausses valeurs.
 - **Blocage :** les imports déplacés avaient deux fautes de frappe, trouvées par le build. Le `.env` poussé contenait de vraies valeurs (secret GitHub OAuth et secret de session). Il reste quatre jours avant la remise et le déploiement en ligne n'est pas encore fait.
 - **Décisions :** garder les secrets actuels pour le développement local, parce que le dépôt est privé ; ils restent lisibles dans l'historique et seront remplacés par de nouvelles valeurs si le dépôt devient public. Le site en ligne utilisera sa propre application OAuth GitHub et ses propres secrets. Chaque membre garde son `.env` local, jamais envoyé sur GitHub. Avant leur `git pull`, les membres doivent copier leur `.env` ailleurs pour ne pas le perdre.
+
+
+## Mardi 8 décembre 2026
+
+- **Présences :** Lestyna. Autres membres : à confirmer.
+- **Avancé :** Finalisation de la recherche de recettes dans l'interface (#12) et de la planification des repas (#14) incluant la table `repas_planifie` (avec colonne `note`), la route `/api/planning`, les vues `RecetteDetail.jsx` et `Planning.jsx`, vérifiées dans le navigateur. Démarrage de la base PostgreSQL via Docker Compose (`projet-3-database-1`), application du schéma et exécution de la suite de tests automatisés (`26/26` tests réussis). 
+- **Blocage :** aucun.
+- **Décisions :** Maintenir la planification des repas (#14) comme livrée puisque la fonctionnalité et les vues sont en place et vérifiées, et procéder à la mise à jour documentaire finale, à la revue/fusion des PR et à la préparation de l'étiquette `finale-v1` sur `main` avant la remise du 8 décembre à 23 h 59.

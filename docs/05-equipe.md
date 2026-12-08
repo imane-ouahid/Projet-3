@@ -180,14 +180,12 @@ Les responsables de ces travaux techniques seront précisés avec l'équipe.
 
 ### Suivi des contributions réalisées
 
-*À compléter pendant le Sprint 2 selon le travail réellement effectué.*
-
-| Membre | Réalisations effectives | Liens vers les PR |
-|---|---|---|
-| Moussa | À compléter | À ajouter |
-| Emmanuella | À compléter | À ajouter |
-| Lestyna | À compléter | À ajouter |
-| Imane | À compléter | À ajouter |
+| Membre | Réalisations effectives | 
+|---|---|
+| Moussa | Travail sur les permissions et rôles d'une cuisine (#03) ; vérifications et ajustements selon l'historique GitHub. | 
+| Emmanuella | Création de cuisines partagées (#05), adhésion avec code d'invitation (#06), connexion GitHub OAuth 2, intégration PostgreSQL et tests automatisés. | 
+| Lestyna | Travail sur la gestion des membres (#07) et la consultation des recettes (#13). | 
+| Imane | Synchronisation de l'inventaire en temps réel avec Socket.IO (#15) et soutien sur l'intégration des fonctionnalités du Sprint 2. | 
 
 ### Bilan des contributions — Sprint 2
 
@@ -206,8 +204,8 @@ Le Sprint 3 dure 4 semaines. La remise finale est le **mardi 8 décembre 2026 à
 | Membre | Récits et travaux sous sa responsabilité | Points |
 |---|---|---|
 | Emmanuella | #18 Publier une photo ou une vidéo ; #19 Consulter les publications | 8 |
-| Lestyna | #12 Rechercher des recettes ; base de données des recettes et des repas | 4 |
-| Imane | #14 Planifier un repas ; #16 Présence ; #17 Concurrence (avec Moussa) ; intégration du chat | 5 + à confirmer |
+| Lestyna | #12 Rechercher des recettes ; base de données des recettes et des repas, #14 Planifier un repas | 4 + 5 |
+| Imane | #16 Présence ; #17 Concurrence (avec Moussa) ; intégration du chat | 5 + à confirmer |
 | Moussa | #20 Chat ; tests automatisés, de sécurité et de concurrence ; déploiement en ligne ; README | — |
 
 La répartition détaillée est dans [`04-sprints.md`](04-sprints.md), section « Répartition des tâches — Sprint 3 ».
@@ -218,12 +216,12 @@ La répartition détaillée est dans [`04-sprints.md`](04-sprints.md), section �
 
 ### Suivi des contributions réalisées — Sprint 3
 
-Mise à jour au 4 décembre 2026 d'après le dépôt. Les autres lignes sont à compléter par chaque membre, avec les liens vers ses demandes de tirage.
+Mise à jour au 8 décembre 2026 d'après le dépôt. Les autres lignes sont à compléter par chaque membre, avec les liens vers ses demandes de tirage.
 
 | Membre | Réalisations effectives | Liens vers les PR |
 |---|---|---|
 | Emmanuella | Publications avec photos et vidéos (stockage dans PostgreSQL), publication dans une cuisine, dans toutes les cuisines d'un type ou dans toutes ses cuisines, page d'accueil Post, filtres, publications d'un membre, onglet Inventaire (cuisines partagées et privées), tests des publications. | À ajouter |
-| Lestyna | À compléter par Lestyna. | À ajouter |
+| Lestyna | Recherche de recettes dans l'interface (#12), base de données/routes liées aux recettes et à la planification des repas, exécution des tests.  | À ajouter |
 | Imane | À compléter par Imane. | À ajouter |
 | Moussa | À compléter par Moussa. | À ajouter |
 
