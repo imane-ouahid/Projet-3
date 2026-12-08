@@ -89,7 +89,7 @@ export default function Connexion({ onNavigate }) {
             className="rc-btn rc-btn--outline rc-btn--lg rc-w-full"
             type="button"
             onClick={() => {
-              window.location.href = "http://localhost:3001/api/auth/github";
+              window.location.href = "/api/auth/github";
             }}
           >
             Se connecter avec GitHub

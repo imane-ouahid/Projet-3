@@ -18,6 +18,7 @@ export default function Inventaire({ cuisine, integre = false }) {
   const [ingredientASupprimer, setIngredientASupprimer] = useState(null);
   const [ingredientQuantiteId, setIngredientQuantiteId] = useState(null);
   const [quantiteSeule, setQuantiteSeule] = useState("");
+  const [quantiteInitiale, setQuantiteInitiale] = useState(null);
 
   useEffect(() => {
     async function chargerIngredients() {
@@ -27,7 +28,7 @@ export default function Inventaire({ cuisine, integre = false }) {
 
       try {
         const reponse = await fetch(
-          `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients`,
+          `/api/cuisines/${cuisine.id}/ingredients`,
           {
             credentials: "include",
           },
@@ -52,7 +53,7 @@ export default function Inventaire({ cuisine, integre = false }) {
       return;
     }
 
-    const socket = io("http://localhost:3001", { withCredentials: true });
+    const socket = io(window.location.origin, { withCredentials: true });
     socket.on("connect", () => {
       socket.emit("cuisine:join", cuisine.id);
     });
@@ -95,7 +96,7 @@ export default function Inventaire({ cuisine, integre = false }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients`,
+        `/api/cuisines/${cuisine.id}/ingredients`,
         {
           method: "POST",
           headers: {
@@ -146,7 +147,7 @@ export default function Inventaire({ cuisine, integre = false }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientId}/quantite`,
+        `/api/cuisines/${cuisine.id}/ingredients/${ingredientId}/quantite`,
         {
           method: "PATCH",
           headers: {
@@ -155,9 +156,28 @@ export default function Inventaire({ cuisine, integre = false }) {
           credentials: "include",
           body: JSON.stringify({
             quantite: quantiteNombre,
+            quantiteInitiale,
           }),
         },
       );
+
+      if (reponse.status === 409) {
+        const conflit = await reponse.json();
+
+        setIngredients((actuels) =>
+          actuels.map((item) =>
+            item.id === conflit.ingredient.id
+              ? conflit.ingredient
+              : item
+          )
+        );
+
+        setIngredientQuantiteId(null);
+        setIngredientEnEditionId(null);
+
+        alert("Un autre utilisateur a modifié la quantité. Veuillez recommencer avec la quantité actualisée.");
+        return;
+      }
 
       if (!reponse.ok) {
         throw new Error("Impossible de modifier la quantité.");
@@ -188,7 +208,7 @@ export default function Inventaire({ cuisine, integre = false }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientId}`,
+        `/api/cuisines/${cuisine.id}/ingredients/${ingredientId}`,
         {
           method: "PUT",
           headers: {
@@ -198,11 +218,30 @@ export default function Inventaire({ cuisine, integre = false }) {
           body: JSON.stringify({
             nom: nomEdit,
             quantite: quantiteEdit,
+            quantiteInitiale,
             unite: uniteEdit,
             dateExpiration: dateExpirationEdit,
           }),
         },
       );
+
+      if (reponse.status === 409) {
+        const conflit = await reponse.json();
+
+        setIngredients((actuels) =>
+          actuels.map((item) =>
+            item.id === conflit.ingredient.id
+              ? conflit.ingredient
+              : item
+          )
+        );
+
+        setIngredientQuantiteId(null);
+        setIngredientEnEditionId(null);
+
+        alert("Un autre utilisateur a modifié la quantité. Veuillez recommencer avec la quantité actualisée.");
+        return;
+      }
 
       if (!reponse.ok) {
         throw new Error("Impossible de modifier l'ingrédient.");
@@ -232,7 +271,7 @@ export default function Inventaire({ cuisine, integre = false }) {
 
     try {
       const reponse = await fetch(
-        `http://localhost:3001/api/cuisines/${cuisine.id}/ingredients/${ingredientASupprimer.id}`,
+        `/api/cuisines/${cuisine.id}/ingredients/${ingredientASupprimer.id}`,
         {
           method: "DELETE",
           credentials: "include",
@@ -594,6 +633,7 @@ export default function Inventaire({ cuisine, integre = false }) {
                             setIngredientEnEditionId(null);
                             setIngredientQuantiteId(ingredient.id);
                             setQuantiteSeule(String(ingredient.quantite));
+                            setQuantiteInitiale(ingredient.quantite);
                           }}
                         >
                           Modifier la quantité
@@ -607,6 +647,7 @@ export default function Inventaire({ cuisine, integre = false }) {
                             setIngredientEnEditionId(ingredient.id);
                             setNomEdit(ingredient.nom);
                             setQuantiteEdit(ingredient.quantite);
+                            setQuantiteInitiale(ingredient.quantite);
                             setUniteEdit(ingredient.unite);
                             setDateExpirationEdit(
                               datePourInput(ingredient.dateExpiration),

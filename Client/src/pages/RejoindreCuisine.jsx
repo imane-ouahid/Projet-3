@@ -13,7 +13,7 @@ export default function RejoindreCuisine({ onNavigate }) {
 
     try {
       const reponse = await fetch(
-        "http://localhost:3001/api/cuisines/rejoindre",
+        "/api/cuisines/rejoindre",
         {
           method: "POST",
           credentials: "include",

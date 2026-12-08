@@ -19,7 +19,7 @@ export default function NouvelleCuisine({ onNavigate }) {
         onSubmit={async (e) => {
           e.preventDefault();
           try {
-            const reponse = await fetch("http://localhost:3001/api/cuisines", {
+            const reponse = await fetch("/api/cuisines", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
