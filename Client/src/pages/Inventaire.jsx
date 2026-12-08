@@ -117,7 +117,12 @@ export default function Inventaire({ cuisine, integre = false }) {
       }
 
       const nouvelIngredient = await reponse.json();
-      setIngredients([...ingredients, nouvelIngredient]);
+      // Le socket a pu l'ajouter avant la réponse : éviter le doublon.
+      setIngredients((actuels) =>
+        actuels.some((item) => item.id === nouvelIngredient.id)
+          ? actuels
+          : [...actuels, nouvelIngredient],
+      );
 
       setNom("");
       setQuantite("");

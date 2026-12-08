@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "./AuthContext.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import { PresenceProvider } from "./PresenceContext.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import Post from "./pages/Post.jsx";
 import Connexion from "./pages/Connexion.jsx";
@@ -54,6 +55,7 @@ function AppShell() {
   }
 
   return (
+    <PresenceProvider page={page}>
     <div className="rc-app">
       {!isAuth && <Navbar page={page} onNavigate={aller} />}
 
@@ -92,6 +94,7 @@ function AppShell() {
 
       {!isAuth && <Footer />}
     </div>
+    </PresenceProvider>
   );
 }
 
