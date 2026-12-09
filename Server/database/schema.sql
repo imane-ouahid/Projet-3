@@ -145,6 +145,16 @@ CREATE TABLE IF NOT EXISTS repas_planifie (
   )
 );
 
+CREATE TABLE IF NOT EXISTS message (
+  id SERIAL PRIMARY KEY,
+  cuisine_id INT NOT NULL REFERENCES cuisine(id) ON DELETE CASCADE,
+  auteur_id INT NOT NULL REFERENCES utilisateur(id) ON DELETE CASCADE,
+  contenu TEXT NOT NULL CHECK (char_length(contenu) <= 1000),
+  date_creation TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_message_cuisine ON message (cuisine_id, id);
+
 INSERT INTO recette (nom, description, portions, duree_minutes, difficulte, etapes)
 VALUES
 (

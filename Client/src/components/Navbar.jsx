@@ -14,7 +14,7 @@ const TABS = [
   {
     id: "cuisines",
     label: "Cuisines",
-    pages: ["cuisines", "nouvelle", "rejoindre", "fiche", "membres"],
+    pages: ["cuisines", "nouvelle", "rejoindre", "fiche", "membres", "chat"],
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -50,17 +50,6 @@ const TABS = [
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3.5" y="5" width="17" height="15.5" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
         <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    id: "plats",
-    label: "Plats",
-    pages: ["plats"],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 15.5c1.8 3 4.7 4.6 8 4.6s6.2-1.6 8-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M12 4.2c2.6 0 4.8 2.6 4.8 5.2S14.6 14 12 14 7.2 12 7.2 9.4 9.4 4.2 12 4.2Z" stroke="currentColor" strokeWidth="1.8" />
       </svg>
     ),
   },

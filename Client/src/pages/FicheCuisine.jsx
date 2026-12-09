@@ -138,6 +138,24 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
 
           {cuisine?.type === "partagee" && (
             <div className="rc-card rc-card--pad">
+              <div className="rc-icon-box">💬</div>
+
+              <h3>Chat</h3>
+
+              <p className="rc-muted">Discutez avec les membres de cette cuisine.</p>
+
+              <button
+                className="rc-btn rc-btn--outline"
+                type="button"
+                onClick={() => onNavigate("chat")}
+              >
+                Ouvrir le chat
+              </button>
+            </div>
+          )}
+
+          {cuisine?.type === "partagee" && (
+            <div className="rc-card rc-card--pad">
               <div className="rc-icon-box rc-icon-box--butter">
                 👥
               </div>

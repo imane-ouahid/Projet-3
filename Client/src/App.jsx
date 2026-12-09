@@ -17,6 +17,7 @@ import Membres from "./pages/Membres.jsx";
 import Recettes from "./pages/Recettes.jsx";
 import RecetteDetail from "./pages/RecetteDetail.jsx";
 import Planning from "./pages/Planning.jsx";
+import Chat from "./pages/Chat.jsx";
 
 const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 
@@ -80,6 +81,9 @@ function AppShell() {
         {page === "rejoindre" && <RejoindreCuisine onNavigate={aller} />}
         {page === "membres" && (
           <Membres onNavigate={aller} cuisine={cuisineSelectionnee} />
+        )}
+        {page === "chat" && (
+          <Chat onNavigate={aller} cuisine={cuisineSelectionnee} />
         )}
         {page === "recettes" && (
           <Recettes onNavigate={aller} onOuvrirRecette={ouvrirRecette} />
