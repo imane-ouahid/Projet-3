@@ -53,17 +53,6 @@ const TABS = [
       </svg>
     ),
   },
-  {
-    id: "plats",
-    label: "Plats",
-    pages: ["plats"],
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 15.5c1.8 3 4.7 4.6 8 4.6s6.2-1.6 8-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M12 4.2c2.6 0 4.8 2.6 4.8 5.2S14.6 14 12 14 7.2 12 7.2 9.4 9.4 4.2 12 4.2Z" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    ),
-  },
 ];
 
 export default function Navbar({ page, onNavigate }) {
