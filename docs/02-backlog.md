@@ -367,6 +367,6 @@ L'objectif du Sprint 2 est de permettre aux utilisateurs de collaborer dans une 
 | US-19 | Voir les publications | 3 | Emmanuella | Terminé |
 | US-12 | Rechercher des recettes selon l'inventaire | 4 | Lestyna | Terminé |
 | US-14 | Planifier un repas | 5 | Lestyna, Imane | Terminé (`planning.test.js`) |
-| US-16 | Voir la présence des membres | [?] | Imane | Terminé (sans test automatisé) |
-| US-17 | Gérer les modifications simultanées | [?] | Moussa, Imane | Terminé (`concurrence.test.js`) |
+| US-16 | Voir la présence des membres | 5 | Imane | Terminé (sans test automatisé) |
+| US-17 | Gérer les modifications simultanées | 8 | Moussa, Imane | Terminé (`concurrence.test.js`) |
 | US-20 | Chat | — | Moussa | Terminé (`messages.test.js`) |
