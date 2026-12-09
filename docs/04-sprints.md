@@ -86,12 +86,12 @@ Finaliser l'application en ajoutant la recherche et la planification de repas, s
 | :---: | --------------------------------------------------------- | :------:  |
 |  #12  | Rechercher des recettes selon les ingrédients disponibles |    4      |
 |  #14  | Planifier un repas                                        |    5      |
-|  #16  | Voir la présence des membres                              | fait spr2 |
-|  #17  | Gérer les modifications simultanées                       | fait spr2 |
+|  #16  | Voir la présence des membres                              |    5      |
+|  #17  | Gérer les modifications simultanées                       |    8      |
 |  #18  | Publier une photo ou une vidéo d'un plat                  |    5      |
 |  #19  | Consulter les publications                                |    3      |
 
-**Total : 34 points**
+**Total : 30 points**
 
 ### Travail technique prévu
 
@@ -126,7 +126,7 @@ Finaliser l'application en ajoutant la recherche et la planification de repas, s
 | :-----:  | -------------------------------------------------------------------- | :----: |
 | Sprint 1 | Version Alpha : Authentification, cuisine personnelle et inventaire  |   20   |
 | Sprint 2 | Version Bêta  : Cuisines partagées, rôles et temps réel              |   31   |
-| Sprint 3 | Version finale : Fonctionnalités avancées,concurrence et déploiement |   34   |
+| Sprint 3 | Version finale : Fonctionnalités avancées, concurrence et déploiement|   30   |
 
 **Total : 85 points**
 
@@ -277,8 +277,8 @@ Certaines tâches nécessitent une collaboration :
 
 ### Bilan du Sprint 3
 
-- **Points engagés :** 34 points.
-- **Points livrés :** 34 points.
-- **Vélocité réelle :** 34 points.
+- **Points engagés :** 30 points.
+- **Points livrés :** 30 points.
+- **Vélocité réelle :** 30 points.
 - **Récits abandonnés :** aucun. Le chat (US-20), non compté dans les points, a été livré en plus.
 - **Bilan :** Les six récits engagés sont terminés : la recherche de recettes selon l'inventaire (#12), la planification des repas (#14), la présence des membres (#16), la gestion des modifications simultanées (#17), la publication de photos et de vidéos (#18) et la consultation des publications (#19). Les modifications simultanées reposent sur un verrouillage optimiste testé automatiquement. L'application est en ligne sur Render avec PostgreSQL sur Neon. La présence a été terminée le dernier jour et n'a pas de test automatisé ; le planning et les publications ont leurs tests.
