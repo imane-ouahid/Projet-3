@@ -182,7 +182,9 @@ Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe 
 
 ## Mardi 8 décembre 2026
 
-- **Présences :** Lestyna. Autres membres : à confirmer.
-- **Avancé :** Finalisation de la recherche de recettes dans l'interface (#12) et de la planification des repas (#14) incluant la table `repas_planifie` (avec colonne `note`), la route `/api/planning`, les vues `RecetteDetail.jsx` et `Planning.jsx`, vérifiées dans le navigateur. Démarrage de la base PostgreSQL via Docker Compose (`projet-3-database-1`), application du schéma et exécution de la suite de tests automatisés (`26/26` tests réussis). 
+- **Présences :** Lestyna, Imane. Autres membres : à confirmer.
+- **Avancé (Imane) :** présence des membres en ligne (#16) avec Socket.IO : statut en ligne ou hors ligne sur la page des membres et la fiche de la cuisine, notifications quand un membre se connecte, rejoint, quitte ou passe hors ligne. Un membre retiré d'une cuisine ne reçoit plus ses événements en temps réel. Chat entre les membres d'une cuisine partagée (#20), d'abord prévu pour Moussa : messages en temps réel et enregistrés dans PostgreSQL. Retrait de l'onglet Plats, qui menait à une page vide. Les 30 tests du serveur et le build du client réussissent en local. Fusionné dans `main` (demande de tirage #17).
+- **Aide à l'équipe (Imane) :** autorisation donnée à l'application Render sur le dépôt GitHub et aide à Moussa pour le déploiement.
+- **Avancé (Lestyna) :** Finalisation de la recherche de recettes dans l'interface (#12) et de la planification des repas (#14) incluant la table `repas_planifie` (avec colonne `note`), la route `/api/planning`, les vues `RecetteDetail.jsx` et `Planning.jsx`, vérifiées dans le navigateur. Démarrage de la base PostgreSQL via Docker Compose (`projet-3-database-1`), application du schéma et exécution de la suite de tests automatisés (`26/26` tests réussis). 
 - **Blocage :** aucun.
 - **Décisions :** Maintenir la planification des repas (#14) comme livrée puisque la fonctionnalité et les vues sont en place et vérifiées, et procéder à la mise à jour documentaire finale, à la revue/fusion des PR et à la préparation de l'étiquette `finale-v1` sur `main` avant la remise du 8 décembre à 23 h 59.
