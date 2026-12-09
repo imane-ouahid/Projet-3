@@ -16,95 +16,6 @@ Le frontend React et le backend Node.js / Express sont hébergés sur le même s
 L'hébergement gratuit peut entraîner un délai de chargement lors de la première connexion après une période d'inactivité.
 
 
-## Objectif
-
-L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
-
-## État du projet
-
-La **Version Alpha — Sprint 1** est terminée.
-
-L'équipe travaille maintenant sur la **Version Bêta — Sprint 2**.
-
-La version Alpha comprend l'inscription, la connexion, la création d'une cuisine personnelle et la gestion des ingrédients.
-
-Le Sprint 2 prévoit :
-- la connexion avec GitHub OAuth 2 ;
-- la création et l'adhésion aux cuisines partagées ;
-- la gestion des rôles et permissions ;
-- la gestion des membres ;
-- la consultation des recettes ;
-- la première synchronisation de l'inventaire en temps réel avec Socket.IO.
-
-Ces fonctionnalités sont en cours de préparation ou de développement. Elles ne sont pas toutes disponibles dans la version actuelle.
-
-## Technologies utilisées
-
-- Node.js
-- Express
-- React
-- React Router
-- PostgreSQL
-- Docker
-- Socket.IO
-- GitHub Actions
-
-## Démarrage de l'application
-
-Pour démarrer RichCook, il faut avoir **Docker Desktop** installé et démarré.
-
-À la racine du projet, exécuter :
-
-```bash
-docker compose up --build
-```
-
-Docker démarre automatiquement :
-
-- le client React ;
-- le serveur Node.js / Express ;
-- la base de données PostgreSQL.
-
-Une fois les services démarrés, ouvrir l'application à l'adresse :
-
-http://localhost:5173
-
-L'API fonctionne sur le port `3001`.
-
-## Configuration de l'environnement
-
-Le projet utilise un fichier `.env` pour certaines informations de configuration.
-
-Un fichier `.env.example` est fourni avec le projet pour présenter les variables nécessaires.
-
-Avant de démarrer l'application :
-
-1. Copier `.env.example` et renommer la copie `.env`.
-2. Remplir les variables avec les valeurs nécessaires.
-3. Vérifier que Docker Desktop est démarré.
-
-Les identifiants et secrets GitHub OAuth 2 doivent être placés dans `.env`.
-
-Le fichier `.env` réel ne doit jamais être envoyé sur GitHub. Il est transmis au professeur par le moyen privé demandé.
-
-L'adresse de retour OAuth doit correspondre à celle configurée dans l'application GitHub OAuth.
-
-**Remarque :** les noms exacts des variables doivent correspondre à ceux utilisés dans le code et dans Docker Compose.
-
-## Base de données
-
-La base de données PostgreSQL est créée automatiquement lors du premier démarrage avec Docker.
-
-Le fichier utilisé pour créer les tables est :
-
-```text
-Server/database/schema.sql
-```
-
-Les données enregistrées dans PostgreSQL sont conservées grâce à un volume Docker.
-
-Cela permet de conserver les cuisines et les ingrédients même après l'arrêt et le redémarrage de l'application.
-
 ## Compte de démonstration
 
 Pour tester l'application en ligne :
@@ -114,46 +25,54 @@ Pour tester l'application en ligne :
 - Courriel : demo@richcook.test
 - Mot de passe : RichCookDemo2026!
 
-Une cuisine personnelle nommée demo.my est disponible
-avec un inventaire de démonstration.
+Une cuisine personnelle nommée demo.my est disponible avec un inventaire de démonstration.
 
-La connexion, la reconnexion, l'ajout d'ingrédients
-et la conservation des données ont été vérifiés.
+La connexion avec GitHub est aussi disponible en ligne.
 
 
-## Fonctionnalités du Sprint 1
+## Objectif
 
-Le Sprint 1 comprend notamment :
+L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
 
-- création d'un compte ;
-- connexion ;
-- création d'une cuisine personnelle ;
-- ajout d'un ingrédient dans une cuisine ;
-- modification d'un ingrédient ;
-- modification d'une quantité ;
-- suppression d'un ingrédient ;
-- gestion des quantités.
 
-  
-## Démonstration prévue — Sprint 2
+## État du projet
 
-Pour la Version Bêta, l'équipe devra pouvoir démontrer :
+La **Version finale — Sprint 3** est terminée et disponible en ligne.
 
-1. Le démarrage de l'application à partir d'un nouveau clone du dépôt avec Docker Compose.
-2. La connexion avec un compte GitHub jamais utilisé dans RichCook.
-3. La création automatique de l'utilisateur et l'attribution de son rôle par défaut.
-4. Le respect des permissions selon le rôle de l'utilisateur.
-5. Une modification de l'inventaire visible dans deux navigateurs sans recharger la page.
-6. La conservation des modifications dans PostgreSQL après un redémarrage.
-7. La réussite des tests automatisés et de GitHub Actions.
+Les versions Alpha (Sprint 1) et Bêta (Sprint 2) sont terminées.
 
-Les fonctionnalités qui ne sont pas encore disponibles ne doivent pas être présentées comme terminées.
 
-### Simulations
+## Fonctionnalités
 
-Les éventuelles fonctionnalités simulées seront indiquées explicitement ici et dans l'interface de l'application.
+- inscription et connexion, par courriel ou avec GitHub (OAuth 2) ;
+- cuisines personnelles et cuisines partagées avec code d'invitation, rôles et permissions ;
+- gestion des ingrédients et des quantités ;
+- recherche de recettes selon les ingrédients disponibles ;
+- planification des repas ;
+- publications avec photos ou vidéos de plats ;
+- présence des membres connectés ;
+- chat entre les membres d'une cuisine partagée ;
+- mise à jour en temps réel de l'inventaire avec Socket.IO ;
+- modifications simultanées : si deux membres changent la même quantité en même temps, le second reçoit un message d'erreur (409) et voit la valeur à jour.
 
-**Simulations actuellement déclarées :** à confirmer avec l'équipe.
+
+## Démonstration
+
+1. Démarrage depuis un nouveau clone avec `docker compose up --build` (après avoir créé `.env` à partir de `.env.example`).
+2. Connexion avec un compte GitHub jamais utilisé dans RichCook.
+3. Une modification d'inventaire visible dans deux navigateurs sans recharger la page.
+4. Deux modifications simultanées de la même quantité : la seconde est refusée avec un message clair.
+5. Publication d'une photo dans une cuisine partagée.
+6. Réussite des tests automatisés et de GitHub Actions.
+
+**Simulations déclarées :** aucune.
+
+
+## Limites connues
+
+- Le site gratuit sur Render peut mettre une minute à se réveiller après une période d'inactivité.
+- La présence n'a pas de test automatisé.
+
 
 ## Tests
 
@@ -165,10 +84,16 @@ npm test
 
 Les tests automatisés vérifient notamment :
 
-- la création d'un compte ;
-- la connexion d'un utilisateur.
+- la création d'un compte et la connexion ;
+- les permissions selon le rôle ;
+- les cuisines et les ingrédients ;
+- les modifications simultanées (concurrence) ;
+- les recettes et la planification des repas ;
+- les publications (photos et vidéos) ;
+- les messages du chat.
 
 Les tests sont également exécutés automatiquement avec **GitHub Actions** lors des Pull Requests vers `main`.
+
 
 ## Arrêter l'application
 
@@ -186,6 +111,7 @@ Pour redémarrer l'application :
 docker compose up
 ```
 
+
 ## Structure du projet
 
 - `Client/` : interface de l'application
@@ -194,6 +120,7 @@ docker compose up
 - `docs/` : documentation du projet
 - `tests/` : tests automatisés
 - `.github/workflows/` : automatisation des tests avec GitHub Actions
+
 
 ## Documentation
 
