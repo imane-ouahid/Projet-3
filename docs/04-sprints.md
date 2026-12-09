@@ -274,4 +274,11 @@ Certaines tâches nécessitent une collaboration :
 - **Calendrier :** Lestyna prépare les données nécessaires et développe l'interface et les interactions.
 - **Publications :** Emmanuella développe le stockage, la publication et l'affichage des médias.
 
-Chaque membre doit avoir une responsabilité identifiable et des commits associés à son travail.
+
+### Bilan du Sprint 3
+
+- **Points engagés :** 34 points.
+- **Points livrés :** 34 points.
+- **Vélocité réelle :** 34 points.
+- **Récits abandonnés :** aucun. Le chat (US-20), non compté dans les points, a été livré en plus.
+- **Bilan :** Les six récits engagés sont terminés : la recherche de recettes selon l'inventaire (#12), la planification des repas (#14), la présence des membres (#16), la gestion des modifications simultanées (#17), la publication de photos et de vidéos (#18) et la consultation des publications (#19). Les modifications simultanées reposent sur un verrouillage optimiste testé automatiquement. L'application est en ligne sur Render avec PostgreSQL sur Neon. La présence a été terminée le dernier jour et n'a pas de test automatisé ; le planning et les publications ont leurs tests.
