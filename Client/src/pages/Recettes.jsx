@@ -47,6 +47,33 @@ function couperTexte(text) {
   return text.length > 130 ? text.substring(0, 130) + "..." : text;
 }
 
+// Chaque filtre regroupe les variantes présentes dans le catalogue.
+const CATEGORIES = {
+  "Plat principal": ["plat principal", "plats principaux"],
+  Entrées: ["entrées"],
+  Soupes: ["soupes"],
+  Desserts: ["desserts"],
+  Déjeuner: ["déjeuner"],
+  Végétarien: ["végétarien"],
+  Poulet: ["poulet"],
+  Bœuf: ["bœuf"],
+  Poisson: ["poisson"],
+  "Fruits de mer": ["fruits de mer"],
+  Pâtes: ["pâtes"],
+  Mexicain: ["mexicain"],
+  Grec: ["grec"],
+};
+
+function correspondCategorie(recette, choix) {
+  if (!choix) return true;
+  // Les recettes personnelles n'ont pas de catégorie.
+  if (recette.source === "perso") return false;
+
+  return String(recette.categorie || "")
+    .split(/[,;]/)
+    .some((c) => CATEGORIES[choix].includes(c.trim().toLowerCase()));
+}
+
 function correspondRecherche(recette, terme) {
   const q = terme.toLowerCase().trim();
   if (!q) return true;
@@ -80,6 +107,7 @@ export default function Recettes({ onOuvrirRecette }) {
   const [onglet, setOnglet] = useState("toutes");
   const [filtrePerso, setFiltrePerso] = useState("toutes");
   const [recherche, setRecherche] = useState("");
+  const [categorie, setCategorie] = useState("");
 
   const [afficherCreation, setAfficherCreation] = useState(false);
   const [nom, setNom] = useState("");
@@ -388,8 +416,13 @@ export default function Recettes({ onOuvrirRecette }) {
         ? [...mesRecettesInventaire, ...recettesInventaire]
         : [...mesRecettes, ...recettesCatalogue];
 
-  const listeAffichee = listeBase.filter((recette) =>
-    correspondRecherche(recette, recherche)
+  // Le filtre par catégorie ne s'applique pas à l'onglet « Mes recettes ».
+  const categorieActive = onglet === "mes-recettes" ? "" : categorie;
+
+  const listeAffichee = listeBase.filter(
+    (recette) =>
+      correspondRecherche(recette, recherche) &&
+      correspondCategorie(recette, categorieActive)
   );
 
   return (
@@ -409,6 +442,22 @@ export default function Recettes({ onOuvrirRecette }) {
           onChange={(e) => setRecherche(e.target.value)}
           placeholder="Rechercher une recette par nom, ingrédient ou catégorie..."
         />
+        {onglet !== "mes-recettes" && (
+          <select
+            className="rc-input"
+            style={{ maxWidth: 220 }}
+            aria-label="Filtrer par catégorie"
+            value={categorie}
+            onChange={(e) => setCategorie(e.target.value)}
+          >
+            <option value="">Toutes les catégories</option>
+            {Object.keys(CATEGORIES).map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        )}
         {recherche && (
           <button
             type="button"
