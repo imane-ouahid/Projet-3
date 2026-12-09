@@ -2,6 +2,20 @@
 
 RichCook est une application web collaborative permettant de gérer les ingrédients disponibles dans des cuisines personnelles ou partagées et de trouver des recettes selon les ingrédients disponibles.
 
+
+## Application en ligne
+
+RichCook est accessible à l'adresse suivante :
+
+**https://projet-3-euig.onrender.com**
+
+L'application est déployée sur Render et utilise une base de données PostgreSQL hébergée sur Neon.
+
+Le frontend React et le backend Node.js / Express sont hébergés sur le même service web.
+
+L'hébergement gratuit peut entraîner un délai de chargement lors de la première connexion après une période d'inactivité.
+
+
 ## Objectif
 
 L'objectif de RichCook est d'aider les utilisateurs à mieux utiliser les aliments qu'ils possèdent, à réduire le gaspillage alimentaire et à faciliter la cuisine collaborative.
@@ -93,11 +107,19 @@ Cela permet de conserver les cuisines et les ingrédients même après l'arrêt 
 
 ## Compte de démonstration
 
-Pour tester la connexion à l'application :
+Pour tester l'application en ligne :
 
-- Courriel : imane@test.com
-- Mot de passe : imanetest
-- Connexion GitHub
+- Site : https://projet-3-euig.onrender.com
+- Nom : Demo RichCook
+- Courriel : demo@richcook.test
+- Mot de passe : RichCookDemo2026!
+
+Une cuisine personnelle nommée demo.my est disponible
+avec un inventaire de démonstration.
+
+La connexion, la reconnexion, l'ajout d'ingrédients
+et la conservation des données ont été vérifiés.
+
 
 ## Fonctionnalités du Sprint 1
 
