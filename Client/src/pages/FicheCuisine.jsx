@@ -1,4 +1,9 @@
+import { usePresence } from "../PresenceContext.jsx";
+
 export default function FicheCuisine({ onNavigate, cuisine }) {
+  const { enLigne } = usePresence();
+  const presents = enLigne[cuisine?.id] || [];
+
   return (
     <div className="rc-wrap rc-page">
       <div className="rc-row-between rc-mb-24">
@@ -60,6 +65,13 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
               ? "Cuisine personnelle"
               : "Cuisine partagée"}
           </p>
+
+          {cuisine?.type === "partagee" && presents.length > 0 && (
+            <p className="rc-mt-8" style={{ marginBottom: 0 }}>
+              <span className="rc-badge rc-badge--green">● En ligne</span>{" "}
+              {presents.map((membre) => membre.nom).join(", ")}
+            </p>
+          )}
         </div>
 
         <div className="rc-choice">
@@ -123,6 +135,24 @@ export default function FicheCuisine({ onNavigate, cuisine }) {
             </button>
           </div>
           
+
+          {cuisine?.type === "partagee" && (
+            <div className="rc-card rc-card--pad">
+              <div className="rc-icon-box">💬</div>
+
+              <h3>Chat</h3>
+
+              <p className="rc-muted">Discutez avec les membres de cette cuisine.</p>
+
+              <button
+                className="rc-btn rc-btn--outline"
+                type="button"
+                onClick={() => onNavigate("chat")}
+              >
+                Ouvrir le chat
+              </button>
+            </div>
+          )}
 
           {cuisine?.type === "partagee" && (
             <div className="rc-card rc-card--pad">

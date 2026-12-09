@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "./AuthContext.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import { PresenceProvider } from "./PresenceContext.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import Post from "./pages/Post.jsx";
 import Connexion from "./pages/Connexion.jsx";
@@ -16,6 +17,7 @@ import Membres from "./pages/Membres.jsx";
 import Recettes from "./pages/Recettes.jsx";
 import RecetteDetail from "./pages/RecetteDetail.jsx";
 import Planning from "./pages/Planning.jsx";
+import Chat from "./pages/Chat.jsx";
 
 const PAGES_PUBLIQUES = ["accueil", "connexion", "inscription"];
 
@@ -54,6 +56,7 @@ function AppShell() {
   }
 
   return (
+    <PresenceProvider page={page}>
     <div className="rc-app">
       {!isAuth && <Navbar page={page} onNavigate={aller} />}
 
@@ -79,6 +82,9 @@ function AppShell() {
         {page === "membres" && (
           <Membres onNavigate={aller} cuisine={cuisineSelectionnee} />
         )}
+        {page === "chat" && (
+          <Chat onNavigate={aller} cuisine={cuisineSelectionnee} />
+        )}
         {page === "recettes" && (
           <Recettes onNavigate={aller} onOuvrirRecette={ouvrirRecette} />
         )}
@@ -92,6 +98,7 @@ function AppShell() {
 
       {!isAuth && <Footer />}
     </div>
+    </PresenceProvider>
   );
 }
 

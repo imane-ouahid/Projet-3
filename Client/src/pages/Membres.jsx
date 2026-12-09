@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../AuthContext.jsx";
+import { usePresence } from "../PresenceContext.jsx";
 import PublicationsMembre from "../components/PublicationsMembre.jsx";
 
 export default function Membres({ onNavigate, cuisine }) {
@@ -9,6 +10,8 @@ export default function Membres({ onNavigate, cuisine }) {
   const [erreur, setErreur] = useState("");
   const [membreARetirer, setMembreARetirer] = useState(null);
   const [membreVu, setMembreVu] = useState(null);
+  const { enLigne, versionMembres } = usePresence();
+  const idsEnLigne = new Set((enLigne[cuisine?.id] || []).map((m) => m.id));
 
   const estProprietaire = role === "proprietaire";
 
@@ -39,7 +42,7 @@ export default function Membres({ onNavigate, cuisine }) {
 
   useEffect(() => {
     chargerMembres();
-  }, [cuisine?.id]);
+  }, [cuisine?.id, versionMembres]);
 
   async function retirerMembre() {
     if (!cuisine?.id || !membreARetirer) {
@@ -164,6 +167,12 @@ export default function Membres({ onNavigate, cuisine }) {
                       >
                         <strong>{membre.nom}</strong>
                       </button>
+                      <span
+                        className={`rc-badge ${idsEnLigne.has(membre.id) ? "rc-badge--green" : ""}`}
+                        style={{ marginLeft: 8 }}
+                      >
+                        {idsEnLigne.has(membre.id) ? "● En ligne" : "Hors ligne"}
+                      </span>
                       <p className="rc-tiny">
                         {membre.courriel ? `${membre.courriel} · ` : ""}
                         {membre.role === "proprietaire" ? "Propriétaire" : "Membre"}

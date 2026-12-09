@@ -191,6 +191,18 @@ export function creerRouteurCuisines() {
           });
         }
 
+        // Avertit les membres connectés
+        const nouveau = await db.query(
+          "SELECT nom FROM utilisateur WHERE id = $1",
+          [utilisateurId]
+        );
+        req.app.get("io")?.to(`cuisine:${cuisine.id}`).emit("membre:rejoint", {
+          cuisineId: cuisine.id,
+          cuisineNom: cuisine.nom,
+          utilisateurId,
+          nom: nouveau.rows[0].nom,
+        });
+
         // Retourne les informations de la cuisine rejointe
         return res.status(200).json({
           id: cuisine.id,
@@ -217,6 +229,34 @@ export function creerRouteurCuisines() {
       [utilisateurId, cuisineId],
     );
     return resultat.rows[0]?.role || null;
+  }
+
+  // Avertit la cuisine, puis coupe l'accès temps réel du membre retiré.
+  async function retirerDuTempsReel(io, cuisineId, utilisateurId) {
+    if (!io) {
+      return;
+    }
+
+    const salon = `cuisine:${cuisineId}`;
+    const infos = await db.query(
+      `SELECT u.nom, c.nom AS cuisine_nom
+       FROM utilisateur u, cuisine c
+       WHERE u.id = $1 AND c.id = $2`,
+      [utilisateurId, cuisineId],
+    );
+
+    io.to(salon).emit("membre:retire", {
+      cuisineId,
+      cuisineNom: infos.rows[0]?.cuisine_nom,
+      utilisateurId,
+      nom: infos.rows[0]?.nom,
+    });
+
+    for (const socket of await io.in(salon).fetchSockets()) {
+      if (socket.data.utilisateurId === utilisateurId) {
+        socket.leave(salon);
+      }
+    }
   }
 
   routeur.get("/cuisines/:id/membres", verifierConnexion, async (req, res) => {
@@ -301,6 +341,8 @@ export function creerRouteurCuisines() {
            WHERE utilisateur_id = $1 AND cuisine_id = $2`,
           [cibleId, cuisineId],
         );
+
+        await retirerDuTempsReel(req.app.get("io"), cuisineId, cibleId);
 
         return res.status(204).end();
       } catch (erreur) {

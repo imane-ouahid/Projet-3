@@ -11,6 +11,7 @@ import { creerRouteurGithub } from "./routes/github.js";
 import { creerRouteurRecettes } from "./routes/recettes.js";
 import { creerRouteurPublications } from "./routes/Publications.js";
 import { creerRouteurPlanning } from "./routes/planning.js";
+import { creerRouteurMessages } from "./routes/messages.js";
  
 export function creerApp() {
   const store = creerStoreUtilisateurs();
@@ -62,6 +63,7 @@ export function creerApp() {
   app.use("/api", creerRouteurRecettes());
   app.use("/api", creerRouteurPublications());
   app.use("/api", creerRouteurPlanning());
+  app.use("/api", creerRouteurMessages());
  
   if (process.env.NODE_ENV === "production") {
     const dossierClient = fileURLToPath(
