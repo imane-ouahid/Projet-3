@@ -155,18 +155,16 @@ planification, collaboration temps réel, partage social.
 
 # Sprint 3 — Version finale
 
-Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe doit les compléter.
-
 ## Mercredi 18 novembre 2026
 
-- **Présences :** à confirmer.
-- **Avancé :** Emmanuella a développé les publications (récits #18 et #19). Publier un message, des photos et des vidéos (4 fichiers maximum) dans une cuisine partagée, dans une cuisine privée, dans toutes les cuisines d'un type ou dans toutes ses cuisines. Nouvel onglet Inventaire avec les cuisines partagées puis la privée, une liste défilante par cuisine. Un clic sur le nom d'un membre affiche ses publications visibles. Les 17 tests du serveur réussissent en local avec PostgreSQL, dont 7 nouveaux pour les publications. La branche `feature/publications` est poussée ; le pull request vers `main` sert à déclencher la CI (à confirmer : ouvert et fusionné).
+- **Présences :**Emmanuella  .
+- **Avancé :** développé les publications (récits #18 et #19). Publier un message, des photos et des vidéos (4 fichiers maximum) dans une cuisine partagée, dans une cuisine privée, dans toutes les cuisines d'un type ou dans toutes ses cuisines. Nouvel onglet Inventaire avec les cuisines partagées puis la privée, une liste défilante par cuisine. Un clic sur le nom d'un membre affiche ses publications visibles. Les 17 tests du serveur réussissent en local avec PostgreSQL, dont 7 nouveaux pour les publications. La branche `feature/publications` est poussée ; le pull request vers `main` sert à déclencher la CI (à confirmer : ouvert et fusionné).
 - **Blocage :** la ligne de commande Windows n'accepte pas `&&` et l'outil `gh` n'est pas installé : le pull request a été créé depuis le navigateur. Le fichier de test des publications a été enregistré dans `Client/` au lieu de `Server/test/` : il doit être déplacé pour que la CI l'exécute.
 - **Décisions :** les photos et vidéos sont enregistrées dans PostgreSQL plutôt que dans des fichiers sur le disque. Raison : un seul volume Docker à conserver et les mêmes règles d'accès que les cuisines. Prix : la base grossit vite avec les vidéos (limite de 50 Mo par vidéo et 4 fichiers par publication). Une publication faite dans plusieurs cuisines est affichée une seule fois à son auteur.
 
 ## Vendredi 4 décembre 2026
-
-- **Présences :** à confirmer.
+ 
+- **Présences :** absence.
 - **Avancé :** Emmanuella a mis à jour le README, le plan des sprints et le journal d'après l'énoncé du Sprint 3 et l'état réel du dépôt. Chaque récit a maintenant un état vérifié dans `04-sprints.md`. La remise est le **mardi 8 décembre à 23 h 59**, étiquette `finale-v1`.
 - **Avancé (suite) :** Emmanuella a aussi corrigé `02-backlog.md` (ajout de US-20, US-12 à 4 points, suivi du Sprint 3), `03-conception.md` (tables et routes des publications, décision de stocker les médias dans PostgreSQL), `05-equipe.md` (ligne « Sprint 4 » retirée, contributions du Sprint 3) et `06-risques.md` (R4 réglé, nouveaux risques R11 à R15), pour que tous les documents disent la même chose.
 - **Blocage :** il reste quatre jours. Le déploiement en ligne (Moussa), la présence #16 et la concurrence #17 (Imane) ne sont pas terminés ou n'ont pas été retrouvés dans le dépôt. Le client appelle `http://localhost:3001` en dur dans plusieurs pages : le site en ligne ne peut pas fonctionner tant que ce n'est pas corrigé. Les onglets Planning et Plats (#14, Imane) mènent à une page vide.
@@ -174,7 +172,7 @@ Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe 
 
 ## Samedi 5 décembre 2026
 
-- **Présences :** Emmanuella. Autres membres : à confirmer.
+- **Présences :** Emmanuella.
 - **Avancé :** Emmanuella a déplacé `PublicationCarte.jsx` et `PublicationsMembre.jsx` de `pages/` vers `components/` (ce sont des composants réutilisables, pas des pages) et corrigé les trois imports (`Post.jsx`, `Membres.jsx`, `PublicationsMembre.jsx`). `npm run build` réussit. La demande de tirage #9 (tests des publications, formats MOV et MP4, #18 et #19) a une CI verte et attend l'approbation d'un coéquipier. Elle a aussi découvert que le fichier `.env` avait été poussé par erreur dans le commit `94daded` et l'a retiré du suivi Git (demande de tirage `securite/retire-env`) ; il reste dans `.gitignore` et le modèle `.env.example` contient de fausses valeurs.
 - **Blocage :** les imports déplacés avaient deux fautes de frappe, trouvées par le build. Le `.env` poussé contenait de vraies valeurs (secret GitHub OAuth et secret de session). Il reste quatre jours avant la remise et le déploiement en ligne n'est pas encore fait.
 - **Décisions :** garder les secrets actuels pour le développement local, parce que le dépôt est privé ; ils restent lisibles dans l'historique et seront remplacés par de nouvelles valeurs si le dépôt devient public. Le site en ligne utilisera sa propre application OAuth GitHub et ses propres secrets. Chaque membre garde son `.env` local, jamais envoyé sur GitHub. Avant leur `git pull`, les membres doivent copier leur `.env` ailleurs pour ne pas le perdre.
@@ -182,7 +180,7 @@ Les présences ne sont pas confirmées dans les entrées ci-dessous : l'équipe 
 
 ## Mardi 8 décembre 2026
 
-- **Présences :** Lestyna, Imane. Autres membres : à confirmer.
+- **Présences :** Lestyna, Imane, Emmanuella, Moussa
 - **Avancé (Imane) :** présence des membres en ligne (#16) avec Socket.IO : statut en ligne ou hors ligne sur la page des membres et la fiche de la cuisine, notifications quand un membre se connecte, rejoint, quitte ou passe hors ligne. Un membre retiré d'une cuisine ne reçoit plus ses événements en temps réel. Chat entre les membres d'une cuisine partagée (#20), d'abord prévu pour Moussa : messages en temps réel et enregistrés dans PostgreSQL. Retrait de l'onglet Plats, qui menait à une page vide. Les 30 tests du serveur et le build du client réussissent en local. Fusionné dans `main` (demande de tirage #17).
 - **Aide à l'équipe (Imane) :** autorisation donnée à l'application Render sur le dépôt GitHub et aide à Moussa pour le déploiement.
 - **Avancé (Lestyna) :** Finalisation de la recherche de recettes dans l'interface (#12) et de la planification des repas (#14) incluant la table `repas_planifie` (avec colonne `note`), la route `/api/planning`, les vues `RecetteDetail.jsx` et `Planning.jsx`, vérifiées dans le navigateur. Démarrage de la base PostgreSQL via Docker Compose (`projet-3-database-1`), application du schéma et exécution de la suite de tests automatisés (`26/26` tests réussis). 
