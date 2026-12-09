@@ -11,7 +11,6 @@ const SCREENS = [
   ["recettes", "Recettes"],
   ["recette", "Détail recette"],
   ["planning", "Planning"],
-  ["plats", "Plats"],
 ];
 
 export default function PreviewBar({ page, onNavigate }) {
